@@ -1,0 +1,363 @@
+body.auth-page {
+    background-color: #F9F7F2;
+    color: #171615;
+    min-height: 100vh;
+}
+
+/* Quitar la animación genérica del main de style.css en esta vista */
+body.auth-page main {
+    animation: none;
+}
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 46% 54%;
+    min-height: 100vh;
+}
+
+/* --- Panel Fotográfico Izquierdo --- */
+.auth-visual {
+    position: relative;
+    padding: 1.75rem;
+    background:
+        linear-gradient(180deg, rgba(18, 17, 16, 0.35) 0%, rgba(18, 17, 16, 0.84) 100%),
+        url("../img/salon.jpg") center / cover no-repeat,
+        #1e1c1a;
+    color: #F9F7F2;
+    display: flex;
+}
+
+.auth-visual-frame {
+    flex: 1;
+    border: 1px solid rgba(249, 247, 242, 0.24);
+    padding: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.auth-visual-kicker {
+    align-self: flex-start;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #E5CFA3;
+}
+
+.auth-quote {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    line-height: 1.45;
+    font-weight: 400;
+    color: #fff;
+    max-width: 26ch;
+    margin-bottom: 1.5rem;
+}
+
+.auth-visual-brands {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* --- Panel Derecho (Formulario) --- */
+.auth-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem clamp(1.5rem, 6vw, 5rem) 3rem;
+}
+
+.auth-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 2rem;
+}
+
+.auth-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6E6A63;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.auth-back:hover {
+    color: #171615;
+    transform: translateX(-3px);
+}
+
+.auth-brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #171615;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+}
+
+/* --- Pestañas minimalistas --- */
+.auth-tabs {
+    display: flex;
+    gap: 1.75rem;
+    border-bottom: 1px solid rgba(23, 22, 21, 0.12);
+    margin-bottom: 2.25rem;
+}
+
+.auth-tab {
+    position: relative;
+    padding: 0 0 0.85rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #858077;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.auth-tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: #B89352;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.auth-tab:hover,
+.auth-tab.is-active {
+    color: #171615;
+}
+
+.auth-tab.is-active::after {
+    transform: scaleX(1);
+}
+
+/* --- Encabezado --- */
+.auth-heading {
+    margin-bottom: 2rem;
+}
+
+.auth-heading h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #171615;
+    margin-bottom: 0.6rem;
+}
+
+.auth-heading h1 em {
+    font-style: italic;
+    color: #9A7638;
+}
+
+.auth-heading p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #6E6A63;
+}
+
+/* --- Campos estilo Atelier (solo línea inferior) --- */
+.field-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1.5rem;
+}
+
+.field-line {
+    margin-bottom: 1.65rem;
+}
+
+.field-line label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #4A4742;
+    margin-bottom: 0.35rem;
+}
+
+.field-line .opt {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #8E8980;
+}
+
+.field-line input {
+    width: 100%;
+    padding: 0.65rem 0;
+    font-family: var(--font-body);
+    font-size: 0.96rem;
+    color: #171615;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(23, 22, 21, 0.24);
+    border-radius: 0;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.field-line input::placeholder {
+    color: #ABA59B;
+    font-weight: 300;
+}
+
+.field-line input:focus {
+    border-bottom-color: #B89352;
+}
+
+.password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrap input {
+    padding-right: 2.2rem;
+}
+
+.toggle-pass {
+    position: absolute;
+    right: 0;
+    background: none;
+    border: none;
+    color: #7D7870;
+    cursor: pointer;
+    padding: 0.25rem;
+    display: inline-flex;
+    transition: color 0.2s ease;
+}
+
+.toggle-pass:hover {
+    color: #171615;
+}
+
+/* --- Botón principal --- */
+.btn-atelier {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 1.05rem 1.5rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #F9F7F2;
+    background-color: #171615;
+    border: 1px solid #171615;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-atelier:hover {
+    background-color: #B89352;
+    border-color: #B89352;
+    color: #fff;
+}
+
+.auth-footnote {
+    margin-top: 1.75rem;
+    font-size: 0.88rem;
+    color: #6E6A63;
+}
+
+.link-inline {
+    font: inherit;
+    font-weight: 600;
+    color: #171615;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #B89352;
+    padding: 0 0 1px;
+    margin-left: 0.25rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.link-inline:hover {
+    color: #9A7638;
+}
+
+/* --- Avisos integrados --- */
+.auth-mensaje {
+    display: none;
+    margin-bottom: 1.5rem;
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    border-left: 3px solid transparent;
+}
+
+.auth-mensaje.error {
+    display: block;
+    background-color: #FDF2F2;
+    color: #9B2C2C;
+    border-left-color: #C53030;
+}
+
+.auth-mensaje.exito {
+    display: block;
+    background-color: #F2F8F4;
+    color: #22543D;
+    border-left-color: #2F855A;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-visual {
+        min-height: 190px;
+        padding: 1rem;
+    }
+
+    .auth-visual-frame {
+        padding: 1.25rem;
+    }
+
+    .auth-quote {
+        font-size: 1.15rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .auth-panel {
+        padding-top: 1.5rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .field-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/nosotros.css">
+    <link rel="icon" type="image/png" href="img/logo2.png">
+    <title>Nosotros | YADY ESTUDIO</title>
+</head>
+<body>
+    <!-- HEADER Y NAVEGACIÓN -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <h1>YADY ESTUDIO</h1>
+                <span class="subtitle">Tu salón exclusivo en el centro de la ciudad</span>
+            </a>
+        </div>
+
+        <nav class="nav-menu" id="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="servicios.html">Servicios</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="servicios.html" class="ver-todos">VER TODOS LOS SERVICIOS</a></li>
+                        <li><a href="servicios.html#corte-dama">CORTE DE DAMA</a></li>
+                        <li><a href="servicios.html#rayos">RAYOS</a></li>
+                        <li><a href="servicios.html#mechas">MECHAS</a></li>
+                        <li><a href="servicios.html#tratamientos">TRATAMIENTOS CAPILARES</a></li>
+                        <li><a href="servicios.html#tintes">TINTES</a></li>
+                        <li><a href="servicios.html#depilaciones">DEPILACIONES</a></li>
+                        <li><a href="servicios.html#pedicure">PEDICURE</a></li>
+                        <li><a href="servicios.html#maquillaje">DISEÑO DE MAQUILLAJE</a></li>
+                        <li><a href="servicios.html#peinados">PEINADOS PARA OCASIONES ESPECIALES</a></li>
+                    </ul>
+                </li>
+                <li><a href="lookbook.html">Lookbook</a></li>
+                <li><a href="boutique.html">Boutique</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="nosotros.html" class="active">Nosotros</a></li>
+                <li class="nav-mobile-cta">
+                    <a href="contacto.html#reservar" class="btn btn-primary">Reservar Cita</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="icon-login" aria-label="Iniciar Sesión">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </a>
+            <a href="contacto.html#reservar" class="btn btn-primary nav-desktop-cta">Reservar Cita</a>
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                aria-controls="nav-menu"
+                type="button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- PORTADA NOSOTROS -->
+        <section class="nosotros-hero">
+            <div class="nosotros-hero-content">
+                <span class="nosotros-kicker">Sobre el estudio</span>
+                <h2>Pasión por el arte de <em>realzar tu belleza</em></h2>
+                <p>Un espacio creado en el centro de Zitácuaro donde la técnica profesional, la calma y el trato cercano se unen en cada cita.</p>
+            </div>
+        </section>
+
+        <!-- NUESTRA HISTORIA -->
+        <section class="nosotros-historia">
+            <div class="historia-grid">
+                <div class="historia-media">
+                    <img src="img/salon.jpg" alt="Instalaciones de YADY ESTUDIO">
+                </div>
+                <div class="historia-texto">
+                    <span class="section-eyebrow">Nuestra esencia</span>
+                    <h3>Un refugio pensado para ti</h3>
+                    <p>En <strong>YADY ESTUDIO</strong> creemos que visitar el salón debe ser mucho más que un cambio de imagen: es una pausa para consentirte y renovar tu confianza.</p>
+                    <p>Especializados en colorimetría, diseño de corte, tratamientos capilares y maquillaje social, evaluamos cada detalle de tu cabello y estilo personal antes de iniciar cualquier procedimiento, garantizando resultados saludables y duraderos.</p>
+                    <div class="historia-firma">
+                        <span class="firma-nombre">Yadira Darío</span>
+                        <span class="firma-cargo">Fundadora &amp; Estilista Principal</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PILARES DEL ESTUDIO -->
+        <section class="nosotros-valores">
+            <div class="container">
+                <span class="section-eyebrow">Lo que nos distingue</span>
+                <h3>Nuestros pilares</h3>
+                <div class="valores-grid">
+                    <article class="valor-card">
+                        <div class="valor-icon">
+                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                        </div>
+                        <h4>Diagnóstico personalizado</h4>
+                        <p>Analizamos la estructura, porosidad e historial de tu cabello para recomendarte la técnica exacta que mejor te favorece.</p>
+                    </article>
+
+                    <article class="valor-card">
+                        <div class="valor-icon">
+                            <i class="fa-solid fa-gem" aria-hidden="true"></i>
+                        </div>
+                        <h4>Líneas de alta gama</h4>
+                        <p>Trabajamos exclusivamente con fórmulas profesionales de <strong>A.V.Y.N.A</strong> y <strong>Marcel Carré París</strong> para proteger la fibra capilar.</p>
+                    </article>
+
+                    <article class="valor-card">
+                        <div class="valor-icon">
+                            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                        </div>
+                        <h4>Atención sin prisas</h4>
+                        <p>Agendamos cada cita con el tiempo necesario para brindarte comodidad, asesoría honesta y acabados impecables.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- LLAMADO A LA ACCIÓN -->
+        <section class="nosotros-cta">
+            <div class="nosotros-cta-box">
+                <h3>¿Lista para vivir la experiencia YADY ESTUDIO?</h3>
+                <p>Agenda tu cita en el estudio o explora nuestro catálogo completo de servicios.</p>
+                <div class="cta-botones">
+                    <a href="contacto.html#reservar" class="btn btn-primary">Reservar cita</a>
+                    <a href="servicios.html" class="btn btn-ghost-dark">Ver servicios</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>YADY ESTUDIO</h4>
+                <p>Tu refugio de belleza en la ciudad.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Horarios</h4>
+                <p>Lun - Sáb: 10:00 AM - 8:00 PM</p>
+                <p>Dom: 11:00 AM - 5:00 PM</p>
+                <p>Contamos con servicio a domicilio</p>
+                <p>y citas fuera de horario sujetas a disponibilidad</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>WhatsApp: +52 715-305-00-47</p>
+
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Snapchat"><i class="fab fa-snapchat-ghost"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 YADY ESTUDIO. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/modernizr.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/navbar.js" defer></script>
+</body>
+</html>

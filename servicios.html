@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/servicios.css">
+    <link rel="icon" type="image/png" href="img/logo2.png">
+    <title>Servicios | YADY ESTUDIO</title>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <h1>YADY ESTUDIO</h1>
+                <span class="subtitle">Tu salón exclusivo en el centro de la ciudad</span>
+            </a>
+        </div>
+
+        <nav class="nav-menu" id="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="servicios.html" class="active">Servicios</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="servicios.html" class="ver-todos">Ver todos los servicios</a></li>
+                        <li><a href="servicios.html#corte-dama">Corte de dama</a></li>
+                        <li><a href="servicios.html#rayos">Rayos</a></li>
+                        <li><a href="servicios.html#mechas">Mechas</a></li>
+                        <li><a href="servicios.html#tratamientos">Tratamientos capilares</a></li>
+                        <li><a href="servicios.html#tintes">Tintes</a></li>
+                        <li><a href="servicios.html#depilaciones">Depilaciones</a></li>
+                        <li><a href="servicios.html#pedicure">Pedicure</a></li>
+                        <li><a href="servicios.html#maquillaje">Diseño de maquillaje</a></li>
+                        <li><a href="servicios.html#peinados">Peinados para ocasiones especiales</a></li>
+                    </ul>
+                </li>
+                <li><a href="lookbook.html">Lookbook</a></li>
+                <li><a href="boutique.html">Boutique</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li class="nav-mobile-cta">
+                    <a href="contacto.html#reservar" class="btn btn-primary">Reservar Cita</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="icon-login" aria-label="Iniciar Sesión">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </a>
+            <a href="contacto.html#reservar" class="btn btn-primary nav-desktop-cta">Reservar Cita</a>
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                aria-controls="nav-menu"
+                type="button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="servicios-hero">
+            <div class="servicios-hero-content">
+                <h2>Nuestro menú de servicios</h2>
+                <p>Déjate consentir por nuestros expertos con productos de alta gama.</p>
+            </div>
+        </section>
+
+        <nav class="servicios-subnav" aria-label="Categorías de servicios">
+            <div class="subnav-inner">
+                <a href="#cat-cabello" class="subnav-link">Corte, color y tratamientos</a>
+                <a href="#cat-maquillaje" class="subnav-link">Maquillaje y peinado</a>
+                <a href="#cat-cuidado" class="subnav-link">Manos, pies y depilación</a>
+            </div>
+        </nav>
+
+        <!-- Categoría 1: Cabello -->
+        <section class="categoria" id="cat-cabello" aria-labelledby="titulo-cabello">
+            <div class="categoria-head">
+                <h3 id="titulo-cabello">Corte, color y tratamientos</h3>
+                <p>Diseño de imagen, coloración y cuidado profundo del cabello.</p>
+            </div>
+            <ul class="servicio-lista">
+                <li id="corte-dama" class="servicio">
+                    <div class="servicio-foto"><img src="img/corte-dama.jpg" alt="Corte de dama" loading="lazy"></div>
+                    <div class="servicio-cuerpo">
+                        <h4>Corte de dama</h4>
+                        <p>Diseño de imagen personalizado según tus facciones y estilo de vida.</p>
+                    </div>
+                    <div class="servicio-precio">
+                        <span class="precio-etiqueta">Desde</span>
+                        <span class="precio-valor">$350</span>
+                    </div>
+                    <a href="contacto.html?servicio=corte-dama#reservar" class="btn-reservar" aria-label="Agendar corte de dama">Agendar</a>
+                </li>
+
+                <li id="mechas" class="servicio">
+                    <div class="servicio-foto"><img src="img/mechas.jpg" alt="Mechas" loading="lazy"></div>
+                    <div class="servicio-cuerpo">
+                        <h4>Mechas</h4>
+                        <p>Técnicas en tendencia para iluminar tu rostro con productos A.V.Y.N.A.</p>
+                    </div>
+                    <div class="servicio-precio servicio-precio--valoracion">
+                        <span class="precio-etiqueta">Precio</span>
+                        <span class="precio-valor">Previa valoración</span>
+                    </div>
+                    <a href="contacto.html?servicio=mechas#reservar" class="btn-reservar" aria-label="Agendar mechas">Agendar</a>
+                </li>
+
+                <li id="rayos" class="servicio">
+                    <div class="servicio-foto"><img src="img/rayos.jpg" alt="Rayos" loading="lazy"></div>
+                    <div class="servicio-cuerpo">
+                        <h4>Rayos</h4>
+                        <p>Iluminación sutil y elegante para darle dimensión a tu cabello.</p>
+                    </div>
+                    <div class="servicio-precio servicio-precio--valoracion">
+                        <span class="precio-etiqueta">Precio</span>
+                        <span class="precio-valor">Previa valoración</span>
+                    </div>
+                    <a href="contacto.html?servicio=rayos#reservar" class="btn-reservar" aria-label="Agendar rayos">Agendar</a>
+                </li>
+
+                <li id="tintes" class="servicio">
+                    <div class="servicio-foto"><img src="img/tintes.jpg" alt="Tintes" loading="lazy"></div>
+                    <div class="servicio-cuerpo">
+                        <h4>Tintes</h4>
+                        <p>Coloración profesional con máxima cobertura y cuidado de la hebra capilar.</p>
+                    </div>
+                    <div class="servicio-precio">
+                        <span class="precio-etiqueta">Desde</span>
+                        <span class="precio-valor">$600</span>
+                    </div>
+                    <a href="contacto.html?servicio=tintes#reservar" class="btn-reservar" aria-label="Agendar tintes">Agendar</a>
+                </li>
+
+                <li id="tratamientos" class="servicio">
+                    <div class="servicio-foto"><img src="img/tratamientos.jpg" alt="Tratamientos capilares" loading="lazy"></div>
+                    <div class="servicio-cuerpo">
+                        <h4>Tratamientos capilares</h4>
+                        <p>Restauración profunda, hidratación y brillo para cabellos procesados.</p>
+                    </div>
+                    <div class="servicio-precio">
+                        <span class="precio-etiqueta">Desde</span>
+                        <span class="precio-valor">$450</span>
+                    </div>
+                    <a href="contacto.html?servicio=tratamientos#reservar" class="btn-reservar" aria-label="Agendar tratamientos capilares">Agendar</a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Categoría 2: Maquillaje y peinado -->
+        <section class="categoria" id="cat-maquillaje" aria-labelledby="titulo-maquillaje">
+            <div class="categoria-head">
+                <h3 id="titulo-maquillaje">Maquillaje y peinado</h3>
+                <p>Para eventos sociales y ocasiones especiales.</p>
+            </div>
+            <ul class="servicio-lista">
+                <li id="maquillaje" class="servicio">
+                    <div class="servicio-foto"><img src="img/maquillaje-pro.jpg" alt="Maquillaje profesional" loading="lazy"></div>
+                    <div class="servicio-cuerpo">
+                        <h4>Maquillaje profesional</h4>
+                        <p>Ideal para eventos sociales. Larga duración y acabado HD.</p>
+                    </div>
+                    <div class="servicio-precio">
+                        <span class="precio-etiqueta">Desde</span>
+                        <span class="precio-valor">$800</span>
+                    </div>
+                    <a href="contacto.html?servicio=maquillaje#reservar" class="btn-reservar" aria-label="Agendar maquillaje profesional">Agendar</a>
+                </li>
+
+                <li id="peinados" class="servicio">
+                    <div class="servicio-foto"><img src="img/especiales.jpg" alt="Peinados para ocasiones especiales" loading="lazy"></div>
+                    <div class="servicio-cuerpo">
+                        <h4>Peinados para ocasiones especiales</h4>
+                        <p>Recogidos, ondas glam y estilos en tendencia para tu evento.</p>
+                    </div>
+                    <div class="servicio-precio">
+                        <span class="precio-etiqueta">Desde</span>
+                        <span class="precio-valor">$400</span>
+                    </div>
+                    <a href="contacto.html?servicio=peinados#reservar" class="btn-reservar" aria-label="Agendar peinado para ocasión especial">Agendar</a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Categoría 3: Cuidado personal -->
+        <section class="categoria" id="cat-cuidado" aria-labelledby="titulo-cuidado">
+            <div class="categoria-head">
+                <h3 id="titulo-cuidado">Manos, pies y depilación</h3>
+                <p>Cuidado de la piel y de los pies con técnicas suaves.</p>
+            </div>
+            <ul class="servicio-lista">
+                <li id="pedicure" class="servicio">
+                    <div class="servicio-foto"><img src="img/pedicure.jpg" alt="Pedicure spa" loading="lazy"></div>
+                    <div class="servicio-cuerpo">
+                        <h4>Pedicure spa</h4>
+                        <p>Cuidado profundo, exfoliación y esmaltado para lucir unos pies perfectos.</p>
+                    </div>
+                    <div class="servicio-precio">
+                        <span class="precio-etiqueta">Desde</span>
+                        <span class="precio-valor">$350</span>
+                    </div>
+                    <a href="contacto.html?servicio=pedicure#reservar" class="btn-reservar" aria-label="Agendar pedicure spa">Agendar</a>
+                </li>
+
+                <li id="depilaciones" class="servicio">
+                    <div class="servicio-foto"><img src="img/depilacion.jpg" alt="Depilaciones" loading="lazy"></div>
+                    <div class="servicio-cuerpo">
+                        <h4>Depilación</h4>
+                        <p>Técnicas suaves para el cuidado de tu piel. Ceja, bozo y más.</p>
+                    </div>
+                    <div class="servicio-precio">
+                        <span class="precio-etiqueta">Desde</span>
+                        <span class="precio-valor">$100</span>
+                    </div>
+                    <a href="contacto.html?servicio=depilaciones#reservar" class="btn-reservar" aria-label="Agendar depilación">Agendar</a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="servicios-cta">
+            <h3>¿No sabes qué servicio elegir?</h3>
+            <p>Cuéntanos qué buscas y te ayudamos a encontrar la mejor opción. Para mechas y rayos, agenda una valoración previa.</p>
+            <div class="cta-botones">
+                <a href="contacto.html#reservar" class="btn btn-gold">Reservar cita</a>
+                <a href="lookbook.html" class="btn btn-outline">Ver el lookbook</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>YADY ESTUDIO</h4>
+                <p>Tu refugio de belleza en la ciudad.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Horarios</h4>
+                <p>Lun - Sáb: 10:00 AM - 8:00 PM</p>
+                <p>Dom: 11:00 AM - 5:00 PM</p>
+                <p>Contamos con servicio a domicilio</p>
+                <p>y citas fuera de horario sujetas a disponibilidad</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>WhatsApp: +52 715-305-00-47</p>
+
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Snapchat"><i class="fab fa-snapchat-ghost"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 YADY ESTUDIO. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/modernizr.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/navbar.js" defer></script>
+    <script src="js/servicios.js" defer></script>
+</body>
+</html>

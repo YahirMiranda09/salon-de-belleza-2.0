@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/boutique.css">
+    <link rel="icon" type="image/png" href="img/logo2.png">
+    <title>Boutique | YADY ESTUDIO</title>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <h1>YADY ESTUDIO</h1>
+                <span class="subtitle">Tu salón exclusivo en el centro de la ciudad</span>
+            </a>
+        </div>
+
+        <nav class="nav-menu" id="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="servicios.html">Servicios</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="servicios.html" class="ver-todos">VER TODOS LOS SERVICIOS</a></li>
+                        <li><a href="servicios.html#corte-dama">CORTE DE DAMA</a></li>
+                        <li><a href="servicios.html#rayos">RAYOS</a></li>
+                        <li><a href="servicios.html#mechas">MECHAS</a></li>
+                        <li><a href="servicios.html#tratamientos">TRATAMIENTOS CAPILARES</a></li>
+                        <li><a href="servicios.html#tintes">TINTES</a></li>
+                        <li><a href="servicios.html#depilaciones">DEPILACIONES</a></li>
+                        <li><a href="servicios.html#pedicure">PEDICURE</a></li>
+                        <li><a href="servicios.html#maquillaje">DISEÑO DE MAQUILLAJE</a></li>
+                        <li><a href="servicios.html#peinados">PEINADOS PARA OCASIONES ESPECIALES</a></li>
+                    </ul>
+                </li>
+                <li><a href="lookbook.html">Lookbook</a></li>
+                <li><a href="boutique.html" class="active">Boutique</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li class="nav-mobile-cta">
+                    <a href="contacto.html#reservar" class="btn btn-primary">Reservar Cita</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="icon-login" aria-label="Iniciar Sesión">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </a>
+            <a href="contacto.html#reservar" class="btn btn-primary nav-desktop-cta">Reservar Cita</a>
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                aria-controls="nav-menu"
+                type="button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- PORTADA BOUTIQUE -->
+        <section class="boutique-hero">
+            <div class="boutique-hero-content">
+                <span class="boutique-kicker">Cuidado Profesional en Casa</span>
+                <h2>Prolonga los resultados <em>del salón</em></h2>
+                <p>Fórmulas originales de <strong>A.V.Y.N.A</strong> y <strong>Marcel Carré París</strong> seleccionadas por nuestras estilistas para mantener tu color, brillo e hidratación.</p>
+                <div class="boutique-hero-actions">
+                    <a href="#catalogo" class="btn btn-primary">Explorar productos</a>
+                    <button type="button" class="btn-bolsa-hero" id="btn-abrir-carrito-hero">
+                        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                        <span>Ver bolsa (<span class="js-cart-count">0</span>)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARRA DE FILTROS Y BUSCADOR -->
+        <section class="boutique-catalogo" id="catalogo">
+            <div class="boutique-head">
+                <div>
+                    <span class="section-eyebrow">Colección de salón</span>
+                    <h3>Nuestra Boutique</h3>
+                </div>
+
+                <div class="boutique-controles">
+                    <div class="boutique-search">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" id="boutique-buscar" placeholder="Buscar producto o marca..." aria-label="Buscar producto">
+                    </div>
+
+                    <button type="button" class="btn-bolsa-barra" id="btn-abrir-carrito" aria-label="Abrir bolsa de compras">
+                        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                        <span>Bolsa</span>
+                        <span class="bolsa-badge js-cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="boutique-filtros" role="group" aria-label="Filtrar productos por categoría">
+                <button type="button" class="b-filter-btn is-active" data-filter="todos">Todos</button>
+                <button type="button" class="b-filter-btn" data-filter="shampoo">Shampoo y limpieza</button>
+                <button type="button" class="b-filter-btn" data-filter="tratamientos">Mascarillas y ampolletas</button>
+                <button type="button" class="b-filter-btn" data-filter="estilizado">Sérums y termoprotectores</button>
+                <button type="button" class="b-filter-btn" data-filter="color">Mantenimiento de color</button>
+            </div>
+
+            <!-- CUADRÍCULA DE PRODUCTOS -->
+            <div class="productos-grid" id="productos-grid">
+                <article class="producto-card"
+                    data-id="prod-1"
+                    data-category="shampoo"
+                    data-brand="A.V.Y.N.A"
+                    data-name="Shampoo Hidratación Profunda de Argán"
+                    data-price="380"
+                    data-img="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=85">
+                    <div class="producto-media">
+                        <span class="producto-marca">A.V.Y.N.A</span>
+                        <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=85" alt="Shampoo Hidratación Profunda de Argán" loading="lazy">
+                    </div>
+                    <div class="producto-body">
+                        <span class="producto-cat">Shampoo &bull; 300 ml</span>
+                        <h4>Shampoo Hidratación Profunda de Argán</h4>
+                        <p>Limpieza libre de sulfatos que devuelve suavidad y elasticidad al cabello seco o procesado.</p>
+                        <div class="producto-footer">
+                            <span class="producto-precio">$380 <small>MXN</small></span>
+                            <button type="button" class="btn-agregar">
+                                <i class="fa-solid fa-plus" aria-hidden="true"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto-card"
+                    data-id="prod-2"
+                    data-category="color"
+                    data-brand="Marcel Carré París"
+                    data-name="Shampoo Matizador Violeta Platino"
+                    data-price="420"
+                    data-img="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85">
+                    <div class="producto-media">
+                        <span class="producto-marca">Marcel Carré París</span>
+                        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85" alt="Shampoo Matizador Violeta Platino" loading="lazy">
+                    </div>
+                    <div class="producto-body">
+                        <span class="producto-cat">Color &bull; 300 ml</span>
+                        <h4>Shampoo Matizador Violeta Platino</h4>
+                        <p>Neutraliza reflejos amarillos y naranjas en balayage, mechas y tonos rubios fríos.</p>
+                        <div class="producto-footer">
+                            <span class="producto-precio">$420 <small>MXN</small></span>
+                            <button type="button" class="btn-agregar">
+                                <i class="fa-solid fa-plus" aria-hidden="true"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto-card"
+                    data-id="prod-3"
+                    data-category="tratamientos"
+                    data-brand="A.V.Y.N.A"
+                    data-name="Mascarilla Reconstructora de Keratina"
+                    data-price="490"
+                    data-img="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=700&q=85">
+                    <div class="producto-media">
+                        <span class="producto-marca">A.V.Y.N.A</span>
+                        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=700&q=85" alt="Mascarilla Reconstructora de Keratina" loading="lazy">
+                    </div>
+                    <div class="producto-body">
+                        <span class="producto-cat">Tratamiento &bull; 250 g</span>
+                        <h4>Mascarilla Reconstructora de Keratina</h4>
+                        <p>Nutrición intensiva que repara puntas abiertas y sella la cutícula desde la primera aplicación.</p>
+                        <div class="producto-footer">
+                            <span class="producto-precio">$490 <small>MXN</small></span>
+                            <button type="button" class="btn-agregar">
+                                <i class="fa-solid fa-plus" aria-hidden="true"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto-card"
+                    data-id="prod-4"
+                    data-category="estilizado"
+                    data-brand="Marcel Carré París"
+                    data-name="Elixir Capilar Brillo de Seda"
+                    data-price="360"
+                    data-img="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=85">
+                    <div class="producto-media">
+                        <span class="producto-marca">Marcel Carré París</span>
+                        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=85" alt="Elixir Capilar Brillo de Seda" loading="lazy">
+                    </div>
+                    <div class="producto-body">
+                        <span class="producto-cat">Sérum &bull; 100 ml</span>
+                        <h4>Elixir Capilar Brillo de Seda</h4>
+                        <p>Controla el frizz al instante sin dejar sensación pesada y aporta luminosidad espejo.</p>
+                        <div class="producto-footer">
+                            <span class="producto-precio">$360 <small>MXN</small></span>
+                            <button type="button" class="btn-agregar">
+                                <i class="fa-solid fa-plus" aria-hidden="true"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto-card"
+                    data-id="prod-5"
+                    data-category="estilizado"
+                    data-brand="A.V.Y.N.A"
+                    data-name="Spray Termoprotector Escudo Térmico"
+                    data-price="340"
+                    data-img="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=700&q=85">
+                    <div class="producto-media">
+                        <span class="producto-marca">A.V.Y.N.A</span>
+                        <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=700&q=85" alt="Spray Termoprotector Escudo Térmico" loading="lazy">
+                    </div>
+                    <div class="producto-body">
+                        <span class="producto-cat">Estilizado &bull; 200 ml</span>
+                        <h4>Spray Termoprotector Escudo Térmico</h4>
+                        <p>Protege la fibra capilar hasta 230 °C antes del uso de secadora, plancha o tenaza.</p>
+                        <div class="producto-footer">
+                            <span class="producto-precio">$340 <small>MXN</small></span>
+                            <button type="button" class="btn-agregar">
+                                <i class="fa-solid fa-plus" aria-hidden="true"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto-card"
+                    data-id="prod-6"
+                    data-category="tratamientos"
+                    data-brand="Marcel Carré París"
+                    data-name="Caja de Ampolletas Botox Capilar (6 pzas)"
+                    data-price="580"
+                    data-img="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=700&q=85">
+                    <div class="producto-media">
+                        <span class="producto-marca">Marcel Carré París</span>
+                        <img src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=700&q=85" alt="Caja de Ampolletas Botox Capilar" loading="lazy">
+                    </div>
+                    <div class="producto-body">
+                        <span class="producto-cat">Tratamiento &bull; 6 &times; 15 ml</span>
+                        <h4>Caja de Ampolletas Botox Capilar</h4>
+                        <p>Choque concentrado de ácido hialurónico y colágeno para cabellos debilitados.</p>
+                        <div class="producto-footer">
+                            <span class="producto-precio">$580 <small>MXN</small></span>
+                            <button type="button" class="btn-agregar">
+                                <i class="fa-solid fa-plus" aria-hidden="true"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Estado vacío de búsqueda -->
+            <div class="boutique-vacio" id="boutique-vacio" hidden>
+                <i class="fa-solid fa-spa" aria-hidden="true"></i>
+                <p>No encontramos productos que coincidan con tu búsqueda.</p>
+                <button type="button" class="btn btn-primary" id="btn-limpiar-boutique">Ver todo el catálogo</button>
+            </div>
+        </section>
+
+        <!-- ASESORÍA PERSONALIZADA -->
+        <section class="boutique-asesoria">
+            <div class="asesoria-card">
+                <span class="section-eyebrow">Recomendación experta</span>
+                <h3>¿No sabes qué rutina necesita tu cabello?</h3>
+                <p>Escríbenos por WhatsApp y te ayudamos a armar tu kit ideal según tu tipo de cabello y los servicios que te hayas realizado en el salón.</p>
+                <a href="https://wa.me/527153050047?text=Hola%2C%20me%20gustar%C3%ADa%20asesor%C3%ADa%20para%20elegir%20productos%20de%20la%20boutique."
+                   class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- BOLSA DE COMPRAS LATERAL -->
+    <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+        <div class="cart-header">
+            <div>
+                <span class="cart-eyebrow">YADY ESTUDIO</span>
+                <h3 id="cart-title">Tu bolsa de compra</h3>
+            </div>
+            <button type="button" class="cart-close" id="cart-close" aria-label="Cerrar bolsa">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="cart-body">
+            <div class="cart-empty" id="cart-empty">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                <p>Tu bolsa está vacía. Agrega tus productos favoritos para apartarlos en el salón o pedirlos por WhatsApp.</p>
+            </div>
+            <ul class="cart-items" id="cart-items"></ul>
+        </div>
+
+        <div class="cart-footer" id="cart-footer" hidden>
+            <div class="cart-subtotal-row">
+                <span>Subtotal estimado</span>
+                <strong id="cart-subtotal">$0 MXN</strong>
+            </div>
+            <p class="cart-nota">Entrega en sucursal Centro, Zitácuaro o envío local coordinado por WhatsApp.</p>
+            <div class="cart-actions">
+                <a href="#" class="btn btn-primary cart-btn-wa" id="cart-whatsapp" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp"></i> Apartar pedido por WhatsApp
+                </a>
+                <button type="button" class="cart-btn-clear" id="cart-clear">Vaciar bolsa</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Notificación flotante al agregar -->
+    <div class="boutique-toast" id="boutique-toast" role="status" aria-live="polite"></div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>YADY ESTUDIO</h4>
+                <p>Tu refugio de belleza en la ciudad.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Horarios</h4>
+                <p>Lun - Sáb: 10:00 AM - 8:00 PM</p>
+                <p>Dom: 11:00 AM - 5:00 PM</p>
+                <p>Contamos con servicio a domicilio</p>
+                <p>y citas fuera de horario sujetas a disponibilidad</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>WhatsApp: +52 715-305-00-47</p>
+
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Snapchat"><i class="fab fa-snapchat-ghost"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 YADY ESTUDIO. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/modernizr.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/navbar.js" defer></script>
+    <script src="js/boutique.js" defer></script>
+</body>
+</html>

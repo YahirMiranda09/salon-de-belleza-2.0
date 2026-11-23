@@ -1,0 +1,278 @@
+/* 1. PORTADA EDITORIAL */
+.nosotros-hero {
+    min-height: 56vh;
+    background:
+        linear-gradient(180deg, rgba(20, 18, 17, 0.56) 0%, rgba(20, 18, 17, 0.78) 100%),
+        url('../img/salon.jpg') center / cover no-repeat,
+        #262320;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 4.5rem 5%;
+}
+
+.nosotros-hero-content {
+    max-width: 700px;
+}
+
+.nosotros-kicker {
+    display: inline-block;
+    padding: 0.4rem 1.15rem;
+    margin-bottom: 1.35rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #F4EFE6;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+}
+
+.nosotros-hero h2 {
+    font-size: clamp(2.3rem, 4.8vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.14;
+    margin-bottom: 1.15rem;
+}
+
+.nosotros-hero h2 em {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    color: #E5CFA3;
+}
+
+.nosotros-hero p {
+    font-size: 1.02rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 56ch;
+    margin: 0 auto;
+}
+
+/* 2. NUESTRA HISTORIA */
+.nosotros-historia {
+    padding: 5.5rem 5%;
+    background-color: #fff;
+}
+
+.historia-grid {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.historia-media {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background-color: #EAE5DC;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+}
+
+.historia-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.section-eyebrow {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-accent-ink);
+    margin-bottom: 0.65rem;
+}
+
+.historia-texto h3 {
+    font-size: clamp(2rem, 3.4vw, 2.6rem);
+    line-height: 1.18;
+    color: var(--color-primary);
+    margin-bottom: 1.35rem;
+}
+
+.historia-texto p {
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 1.15rem;
+}
+
+.historia-texto strong {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.historia-firma {
+    margin-top: 2rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--color-line);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.firma-nombre {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.45rem;
+    color: var(--color-primary);
+}
+
+.firma-cargo {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent-ink);
+}
+
+/* 3. PILARES DEL ESTUDIO */
+.nosotros-valores {
+    padding: 5.5rem 5%;
+    background-color: #F4F1EA;
+    text-align: center;
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+}
+
+.nosotros-valores h3 {
+    font-size: clamp(2rem, 3.4vw, 2.5rem);
+    color: var(--color-primary);
+    margin-bottom: 3rem;
+}
+
+.valores-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    text-align: left;
+}
+
+.valor-card {
+    background-color: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+    padding: 2.25rem 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.valor-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.06);
+}
+
+.valor-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #F9F6EE;
+    border: 1px solid var(--color-line);
+    color: var(--color-accent-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    margin-bottom: 1.35rem;
+}
+
+.valor-card h4 {
+    font-size: 1.3rem;
+    color: var(--color-primary);
+    margin-bottom: 0.7rem;
+}
+
+.valor-card p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #666;
+}
+
+/* 4. LLAMADO A LA ACCIÓN */
+.nosotros-cta {
+    padding: 5rem 5%;
+    background-color: var(--color-bg);
+}
+
+.nosotros-cta-box {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem;
+    text-align: center;
+    background-color: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+}
+
+.nosotros-cta-box h3 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    color: var(--color-primary);
+    margin-bottom: 0.85rem;
+}
+
+.nosotros-cta-box p {
+    font-size: 0.98rem;
+    color: #555;
+    max-width: 52ch;
+    margin: 0 auto;
+}
+
+.cta-botones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.85rem;
+}
+
+.btn-ghost-dark {
+    background-color: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn-ghost-dark:hover {
+    background-color: var(--color-primary);
+    color: #fff;
+}
+
+/* 5. RESPONSIVE */
+@media (max-width: 900px) {
+    .historia-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .historia-media {
+        aspect-ratio: 16 / 11;
+        max-height: 400px;
+    }
+
+    .valores-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .nosotros-historia,
+    .nosotros-valores,
+    .nosotros-cta {
+        padding: 3.75rem 5%;
+    }
+
+    .nosotros-cta-box {
+        padding: 2.5rem 1.35rem;
+    }
+}

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/contacto.css">
+    <link rel="icon" type="image/png" href="img/logo2.png">
+    <title>Contacto y Citas | YADY ESTUDIO</title>
+</head>
+<body>
+    <!-- HEADER Y NAVEGACIÓN -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <h1>YADY ESTUDIO</h1>
+                <span class="subtitle">Tu salón exclusivo en el centro de la ciudad</span>
+            </a>
+        </div>
+
+        <nav class="nav-menu" id="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="servicios.html">Servicios</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="servicios.html" class="ver-todos">VER TODOS LOS SERVICIOS</a></li>
+                        <li><a href="servicios.html#corte-dama">CORTE DE DAMA</a></li>
+                        <li><a href="servicios.html#rayos">RAYOS</a></li>
+                        <li><a href="servicios.html#mechas">MECHAS</a></li>
+                        <li><a href="servicios.html#tratamientos">TRATAMIENTOS CAPILARES</a></li>
+                        <li><a href="servicios.html#tintes">TINTES</a></li>
+                        <li><a href="servicios.html#depilaciones">DEPILACIONES</a></li>
+                        <li><a href="servicios.html#pedicure">PEDICURE</a></li>
+                        <li><a href="servicios.html#maquillaje">DISEÑO DE MAQUILLAJE</a></li>
+                        <li><a href="servicios.html#peinados">PEINADOS PARA OCASIONES ESPECIALES</a></li>
+                    </ul>
+                </li>
+                <li><a href="lookbook.html">Lookbook</a></li>
+                <li><a href="boutique.html">Boutique</a></li>
+                <li><a href="contacto.html" class="active">Contacto</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li class="nav-mobile-cta">
+                    <a href="#reservar" class="btn btn-primary">Reservar Cita</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="icon-login" aria-label="Iniciar Sesión">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </a>
+            <a href="#reservar" class="btn btn-primary nav-desktop-cta">Reservar Cita</a>
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                aria-controls="nav-menu"
+                type="button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- PORTADA CONTACTO -->
+        <section class="contacto-hero">
+            <div class="contacto-hero-content">
+                <span class="contacto-kicker">Ubicación &amp; Reservaciones</span>
+                <h2>Agenda tu <em>próxima cita</em></h2>
+                <p>Visítanos en el corazón de Zitácuaro o solicita atención a domicilio. Estamos listos para brindarte asesoría personalizada.</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN PRINCIPAL: DATOS + FORMULARIO DE CITA -->
+        <section class="contacto-seccion" id="reservar">
+            <div class="contacto-grid">
+                <!-- Columna Izquierda: Información y Mapa -->
+                <div class="contacto-info">
+                    <span class="section-eyebrow">Encuéntranos</span>
+                    <h3>Información del estudio</h3>
+                    <p class="contacto-intro">Para trabajos de colorimetría (mechas, rayos o balayage), te recomendamos solicitar una valoración previa para cuidar al máximo la salud de tu cabello.</p>
+
+                    <div class="info-lista">
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h4>Dirección</h4>
+                                <p>Zona Centro, C.P. 61500, Heroica Zitácuaro, Michoacán.</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h4>Horarios de atención</h4>
+                                <p>Lunes a Sábado: 10:00 AM – 8:00 PM</p>
+                                <p>Domingo: 11:00 AM – 5:00 PM</p>
+                                <span class="info-nota">Citas fuera de horario y servicio a domicilio sujetos a disponibilidad.</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h4>WhatsApp y llamadas</h4>
+                                <p>+52 715-305-00-47</p>
+                                <a href="https://wa.me/527153050047?text=Hola%20YADY%20ESTUDIO%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20una%20cita."
+                                   class="link-wa-directo" target="_blank" rel="noopener noreferrer">
+                                    Enviar mensaje directo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mapa de ubicación -->
+                    <div class="contacto-mapa">
+                        <iframe
+                            title="Ubicación de YADY ESTUDIO en Centro, Zitácuaro"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=-100.3665%2C19.4310%2C-100.3510%2C19.4415&amp;layer=mapnik&amp;marker=19.4362%2C-100.3588"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formulario de Reservación -->
+                <div class="contacto-form-card">
+                    <span class="section-eyebrow">Reservación en línea</span>
+                    <h3>Reserva tu lugar</h3>
+                    <p class="form-sub">Completa tus datos y confirma tu cita directamente o envíala por WhatsApp.</p>
+
+                    <div id="cita-mensaje" class="cita-mensaje" role="alert" aria-live="polite"></div>
+
+                    <form id="form-cita" class="cita-form" novalidate>
+                        <div class="form-grupo">
+                            <label for="cita-nombre">Nombre completo *</label>
+                            <input type="text" id="cita-nombre" placeholder="Ej. Sofía Ramírez" required>
+                        </div>
+
+                        <div class="form-fila-2">
+                            <div class="form-grupo">
+                                <label for="cita-telefono">Teléfono / WhatsApp *</label>
+                                <input type="tel" id="cita-telefono" placeholder="715 000 0000" required>
+                            </div>
+                            <div class="form-grupo">
+                                <label for="cita-correo">Correo electrónico <span class="opt">(opcional)</span></label>
+                                <input type="email" id="cita-correo" placeholder="nombre@correo.com">
+                            </div>
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="cita-servicio">Servicio deseado *</label>
+                            <select id="cita-servicio" required>
+                                <option value="">Selecciona un servicio...</option>
+                                <optgroup label="Corte, color y tratamientos">
+                                    <option value="corte-dama">Corte de dama — Desde $350 MXN</option>
+                                    <option value="mechas">Mechas — Previa valoración</option>
+                                    <option value="rayos">Rayos — Previa valoración</option>
+                                    <option value="tintes">Tintes — Desde $600 MXN</option>
+                                    <option value="tratamientos">Tratamientos capilares — Desde $450 MXN</option>
+                                </optgroup>
+                                <optgroup label="Maquillaje y peinado">
+                                    <option value="maquillaje">Maquillaje profesional — Desde $800 MXN</option>
+                                    <option value="peinados">Peinados para ocasiones especiales — Desde $400 MXN</option>
+                                </optgroup>
+                                <optgroup label="Manos, pies y depilación">
+                                    <option value="pedicure">Pedicure spa — Desde $350 MXN</option>
+                                    <option value="depilaciones">Depilación — Desde $100 MXN</option>
+                                </optgroup>
+                                <optgroup label="Asesoría">
+                                    <option value="valoracion">Valoración / Diagnóstico capilar</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="form-fila-2">
+                            <div class="form-grupo">
+                                <label for="cita-estilista">Especialista</label>
+                                <select id="cita-estilista">
+                                    <option value="Sin preferencia">Sin preferencia (primera disponible)</option>
+                                    <option value="Yadira Darío">Yadira Darío — Colorimetría y Corte</option>
+                                    <option value="Carlos Mendoza">Carlos Mendoza — Tratamientos y Estilizado</option>
+                                </select>
+                            </div>
+                            <div class="form-grupo">
+                                <label for="cita-modalidad">Modalidad</label>
+                                <select id="cita-modalidad">
+                                    <option value="En sucursal (Centro)">En sucursal (Centro, Zitácuaro)</option>
+                                    <option value="Servicio a domicilio">Servicio a domicilio</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-fila-2">
+                            <div class="form-grupo">
+                                <label for="cita-fecha">Fecha preferida *</label>
+                                <input type="date" id="cita-fecha" required>
+                            </div>
+                            <div class="form-grupo">
+                                <label for="cita-hora">Horario preferido *</label>
+                                <select id="cita-hora" required>
+                                    <option value="">Selecciona hora...</option>
+                                    <option value="10:00 AM">10:00 AM</option>
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="12:00 PM">12:00 PM</option>
+                                    <option value="01:00 PM">01:00 PM</option>
+                                    <option value="02:00 PM">02:00 PM</option>
+                                    <option value="03:00 PM">03:00 PM</option>
+                                    <option value="04:00 PM">04:00 PM</option>
+                                    <option value="05:00 PM">05:00 PM</option>
+                                    <option value="06:00 PM">06:00 PM</option>
+                                    <option value="07:00 PM">07:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="cita-notas">Notas adicionales <span class="opt">(largo de cabello, procesos previos, domicilio...)</span></label>
+                            <textarea id="cita-notas" rows="3" placeholder="Cuéntanos algún detalle que debamos considerar para tu cita..."></textarea>
+                        </div>
+
+                        <div class="form-acciones">
+                            <button type="submit" class="btn btn-primary btn-full">Solicitar cita</button>
+                            <button type="button" id="btn-cita-whatsapp" class="btn-wa-outline">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i> Enviar solicitud por WhatsApp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>YADY ESTUDIO</h4>
+                <p>Tu refugio de belleza en la ciudad.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Horarios</h4>
+                <p>Lun - Sáb: 10:00 AM - 8:00 PM</p>
+                <p>Dom: 11:00 AM - 5:00 PM</p>
+                <p>Contamos con servicio a domicilio</p>
+                <p>y citas fuera de horario sujetas a disponibilidad</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>WhatsApp: +52 715-305-00-47</p>
+
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Snapchat"><i class="fab fa-snapchat-ghost"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 YADY ESTUDIO. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/modernizr.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/navbar.js" defer></script>
+    <script src="js/contacto.js" defer></script>
+</body>
+</html>
