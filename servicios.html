@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/servicios.css">
+    <link rel="stylesheet" href="css/servicios-catalogo.css?v=1">
     <link rel="icon" type="image/png" href="img/logo2.png">
     <title>Servicios | YADY ESTUDIO</title>
 </head>
@@ -28,15 +29,15 @@
                     <a href="servicios.html" class="active">Servicios</a>
                     <ul class="dropdown-menu">
                         <li><a href="servicios.html" class="ver-todos">Ver todos los servicios</a></li>
-                        <li><a href="servicios.html#corte-dama">Corte de dama</a></li>
-                        <li><a href="servicios.html#rayos">Rayos</a></li>
-                        <li><a href="servicios.html#mechas">Mechas</a></li>
-                        <li><a href="servicios.html#tratamientos">Tratamientos capilares</a></li>
-                        <li><a href="servicios.html#tintes">Tintes</a></li>
-                        <li><a href="servicios.html#depilaciones">Depilaciones</a></li>
-                        <li><a href="servicios.html#pedicure">Pedicure</a></li>
-                        <li><a href="servicios.html#maquillaje">Diseño de maquillaje</a></li>
-                        <li><a href="servicios.html#peinados">Peinados para ocasiones especiales</a></li>
+                        <li><a href="contacto.html?servicio=corte-dama#reservar">Corte de dama</a></li>
+                        <li><a href="contacto.html?servicio=rayos#reservar">Rayos</a></li>
+                        <li><a href="contacto.html?servicio=mechas#reservar">Mechas</a></li>
+                        <li><a href="contacto.html?servicio=tratamientos#reservar">Tratamientos capilares</a></li>
+                        <li><a href="contacto.html?servicio=tintes#reservar">Tintes</a></li>
+                        <li><a href="contacto.html?servicio=depilaciones#reservar">Depilaciones</a></li>
+                        <li><a href="contacto.html?servicio=pedicure#reservar">Pedicure</a></li>
+                        <li><a href="contacto.html?servicio=maquillaje#reservar">Diseño de maquillaje</a></li>
+                        <li><a href="contacto.html?servicio=peinados#reservar">Peinados para ocasiones especiales</a></li>
                     </ul>
                 </li>
                 <li><a href="lookbook.html">Lookbook</a></li>
@@ -80,157 +81,8 @@
             </div>
         </section>
 
-        <nav class="servicios-subnav" aria-label="Categorías de servicios">
-            <div class="subnav-inner">
-                <a href="#cat-cabello" class="subnav-link">Corte, color y tratamientos</a>
-                <a href="#cat-maquillaje" class="subnav-link">Maquillaje y peinado</a>
-                <a href="#cat-cuidado" class="subnav-link">Manos, pies y depilación</a>
-            </div>
-        </nav>
-
-        <!-- Categoría 1: Cabello -->
-        <section class="categoria" id="cat-cabello" aria-labelledby="titulo-cabello">
-            <div class="categoria-head">
-                <h3 id="titulo-cabello">Corte, color y tratamientos</h3>
-                <p>Diseño de imagen, coloración y cuidado profundo del cabello.</p>
-            </div>
-            <ul class="servicio-lista">
-                <li id="corte-dama" class="servicio">
-                    <div class="servicio-foto"><img src="img/corte-dama.jpg" alt="Corte de dama" loading="lazy"></div>
-                    <div class="servicio-cuerpo">
-                        <h4>Corte de dama</h4>
-                        <p>Diseño de imagen personalizado según tus facciones y estilo de vida.</p>
-                    </div>
-                    <div class="servicio-precio">
-                        <span class="precio-etiqueta">Desde</span>
-                        <span class="precio-valor">$350</span>
-                    </div>
-                    <a href="contacto.html?servicio=corte-dama#reservar" class="btn-reservar" aria-label="Agendar corte de dama">Agendar</a>
-                </li>
-
-                <li id="mechas" class="servicio">
-                    <div class="servicio-foto"><img src="img/mechas.jpg" alt="Mechas" loading="lazy"></div>
-                    <div class="servicio-cuerpo">
-                        <h4>Mechas</h4>
-                        <p>Técnicas en tendencia para iluminar tu rostro con productos A.V.Y.N.A.</p>
-                    </div>
-                    <div class="servicio-precio servicio-precio--valoracion">
-                        <span class="precio-etiqueta">Precio</span>
-                        <span class="precio-valor">Previa valoración</span>
-                    </div>
-                    <a href="contacto.html?servicio=mechas#reservar" class="btn-reservar" aria-label="Agendar mechas">Agendar</a>
-                </li>
-
-                <li id="rayos" class="servicio">
-                    <div class="servicio-foto"><img src="img/rayos.jpg" alt="Rayos" loading="lazy"></div>
-                    <div class="servicio-cuerpo">
-                        <h4>Rayos</h4>
-                        <p>Iluminación sutil y elegante para darle dimensión a tu cabello.</p>
-                    </div>
-                    <div class="servicio-precio servicio-precio--valoracion">
-                        <span class="precio-etiqueta">Precio</span>
-                        <span class="precio-valor">Previa valoración</span>
-                    </div>
-                    <a href="contacto.html?servicio=rayos#reservar" class="btn-reservar" aria-label="Agendar rayos">Agendar</a>
-                </li>
-
-                <li id="tintes" class="servicio">
-                    <div class="servicio-foto"><img src="img/tintes.jpg" alt="Tintes" loading="lazy"></div>
-                    <div class="servicio-cuerpo">
-                        <h4>Tintes</h4>
-                        <p>Coloración profesional con máxima cobertura y cuidado de la hebra capilar.</p>
-                    </div>
-                    <div class="servicio-precio">
-                        <span class="precio-etiqueta">Desde</span>
-                        <span class="precio-valor">$600</span>
-                    </div>
-                    <a href="contacto.html?servicio=tintes#reservar" class="btn-reservar" aria-label="Agendar tintes">Agendar</a>
-                </li>
-
-                <li id="tratamientos" class="servicio">
-                    <div class="servicio-foto"><img src="img/tratamientos.jpg" alt="Tratamientos capilares" loading="lazy"></div>
-                    <div class="servicio-cuerpo">
-                        <h4>Tratamientos capilares</h4>
-                        <p>Restauración profunda, hidratación y brillo para cabellos procesados.</p>
-                    </div>
-                    <div class="servicio-precio">
-                        <span class="precio-etiqueta">Desde</span>
-                        <span class="precio-valor">$450</span>
-                    </div>
-                    <a href="contacto.html?servicio=tratamientos#reservar" class="btn-reservar" aria-label="Agendar tratamientos capilares">Agendar</a>
-                </li>
-            </ul>
-        </section>
-
-        <!-- Categoría 2: Maquillaje y peinado -->
-        <section class="categoria" id="cat-maquillaje" aria-labelledby="titulo-maquillaje">
-            <div class="categoria-head">
-                <h3 id="titulo-maquillaje">Maquillaje y peinado</h3>
-                <p>Para eventos sociales y ocasiones especiales.</p>
-            </div>
-            <ul class="servicio-lista">
-                <li id="maquillaje" class="servicio">
-                    <div class="servicio-foto"><img src="img/maquillaje-pro.jpg" alt="Maquillaje profesional" loading="lazy"></div>
-                    <div class="servicio-cuerpo">
-                        <h4>Maquillaje profesional</h4>
-                        <p>Ideal para eventos sociales. Larga duración y acabado HD.</p>
-                    </div>
-                    <div class="servicio-precio">
-                        <span class="precio-etiqueta">Desde</span>
-                        <span class="precio-valor">$800</span>
-                    </div>
-                    <a href="contacto.html?servicio=maquillaje#reservar" class="btn-reservar" aria-label="Agendar maquillaje profesional">Agendar</a>
-                </li>
-
-                <li id="peinados" class="servicio">
-                    <div class="servicio-foto"><img src="img/especiales.jpg" alt="Peinados para ocasiones especiales" loading="lazy"></div>
-                    <div class="servicio-cuerpo">
-                        <h4>Peinados para ocasiones especiales</h4>
-                        <p>Recogidos, ondas glam y estilos en tendencia para tu evento.</p>
-                    </div>
-                    <div class="servicio-precio">
-                        <span class="precio-etiqueta">Desde</span>
-                        <span class="precio-valor">$400</span>
-                    </div>
-                    <a href="contacto.html?servicio=peinados#reservar" class="btn-reservar" aria-label="Agendar peinado para ocasión especial">Agendar</a>
-                </li>
-            </ul>
-        </section>
-
-        <!-- Categoría 3: Cuidado personal -->
-        <section class="categoria" id="cat-cuidado" aria-labelledby="titulo-cuidado">
-            <div class="categoria-head">
-                <h3 id="titulo-cuidado">Manos, pies y depilación</h3>
-                <p>Cuidado de la piel y de los pies con técnicas suaves.</p>
-            </div>
-            <ul class="servicio-lista">
-                <li id="pedicure" class="servicio">
-                    <div class="servicio-foto"><img src="img/pedicure.jpg" alt="Pedicure spa" loading="lazy"></div>
-                    <div class="servicio-cuerpo">
-                        <h4>Pedicure spa</h4>
-                        <p>Cuidado profundo, exfoliación y esmaltado para lucir unos pies perfectos.</p>
-                    </div>
-                    <div class="servicio-precio">
-                        <span class="precio-etiqueta">Desde</span>
-                        <span class="precio-valor">$350</span>
-                    </div>
-                    <a href="contacto.html?servicio=pedicure#reservar" class="btn-reservar" aria-label="Agendar pedicure spa">Agendar</a>
-                </li>
-
-                <li id="depilaciones" class="servicio">
-                    <div class="servicio-foto"><img src="img/depilacion.jpg" alt="Depilaciones" loading="lazy"></div>
-                    <div class="servicio-cuerpo">
-                        <h4>Depilación</h4>
-                        <p>Técnicas suaves para el cuidado de tu piel. Ceja, bozo y más.</p>
-                    </div>
-                    <div class="servicio-precio">
-                        <span class="precio-etiqueta">Desde</span>
-                        <span class="precio-valor">$100</span>
-                    </div>
-                    <a href="contacto.html?servicio=depilaciones#reservar" class="btn-reservar" aria-label="Agendar depilación">Agendar</a>
-                </li>
-            </ul>
-        </section>
+        <!-- Catálogo dinámico conectado a MySQL (filtros por categoría + buscador + tarjetas) -->
+        <div id="catalogo-servicios-dinamico"></div>
 
         <section class="servicios-cta">
             <h3>¿No sabes qué servicio elegir?</h3>
@@ -277,6 +129,6 @@
     <script src="js/modernizr.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/navbar.js" defer></script>
-    <script src="js/servicios.js" defer></script>
+    <script src="js/servicios-catalogo.js" defer></script>
 </body>
 </html>

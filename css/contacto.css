@@ -350,3 +350,12 @@
         gap: 1.25rem;
     }
 }
+
+/* Estado de error en el campo enfocado */
+.form-grupo input.is-invalid,
+.form-grupo select.is-invalid,
+.form-grupo textarea.is-invalid {
+    border-color: #C53030;
+    background-color: #FFF8F8;
+    box-shadow: 0 0 0 3px rgba(197, 48, 48, 0.14);
+}

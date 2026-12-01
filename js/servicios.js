@@ -80,4 +80,48 @@
 
     window.addEventListener("hashchange", resaltarServicioDesdeHash);
     resaltarServicioDesdeHash();
+
+    // Sincronizar precios y descripciones con MySQL (api/catalogo.php)
+    const sincronizarServiciosBD = async () => {
+        try {
+            const res = await fetch("api/catalogo.php");
+            if (!res.ok) return;
+            const data = await res.json();
+            if (!data.ok || !Array.isArray(data.servicios)) return;
+
+            const mapa = new Map(data.servicios.map((s) => [s.clave, s]));
+
+            document.querySelectorAll('a[href*="contacto.html?servicio="]').forEach((enlace) => {
+                const url = new URL(enlace.href, window.location.origin);
+                const clave = url.searchParams.get("servicio");
+                const card = enlace.closest("article, .servicio-card, .service-card, .servicio-item");
+                if (!clave || !card) return;
+
+                const serv = mapa.get(clave);
+                if (!serv) {
+                    // Si el administrador lo marcó como "Oculto", esconder la tarjeta
+                    card.style.display = "none";
+                    return;
+                }
+
+                card.style.display = "";
+                const tituloEl = card.querySelector("h3, h4");
+                const descEl = card.querySelector("p:not(.servicio-precio):not(.precio)");
+                const precioEl = card.querySelector(".servicio-precio, .precio, .tarifa, strong");
+
+                if (tituloEl) tituloEl.textContent = serv.nombre;
+                if (descEl && serv.descripcion) descEl.textContent = serv.descripcion;
+                if (precioEl) {
+                    precioEl.textContent = Number(serv.es_valoracion)
+                        ? "Previa valoración"
+                        : `Desde $${Number(serv.precio).toLocaleString("es-MX")} MXN`;
+                }
+            });
+        } catch {
+            // Si se abre en modo estático sin PHP, conserva el HTML original
+        }
+    };
+
+    sincronizarServiciosBD();
 })();
+

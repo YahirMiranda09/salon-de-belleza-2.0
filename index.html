@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/servicios-catalogo.css">
     <link rel="icon" type="image/png" href="img/logo2.png">
     <title>YADI ESTUDIO | Salón de Belleza Profesional</title>
 </head>
@@ -28,15 +29,15 @@
                     <a href="servicios.html">Servicios</a>
                     <ul class="dropdown-menu">
                         <li><a href="servicios.html" class="ver-todos">VER TODOS LOS SERVICIOS</a></li>
-                        <li><a href="servicios.html#corte-dama">CORTE DE DAMA</a></li>
-                        <li><a href="servicios.html#rayos">RAYOS</a></li>
-                        <li><a href="servicios.html#mechas">MECHAS</a></li>
-                        <li><a href="servicios.html#tratamientos">TRATAMIENTOS CAPILARES</a></li>
-                        <li><a href="servicios.html#tintes">TINTES</a></li>
-                        <li><a href="servicios.html#depilaciones">DEPILACIONES</a></li>
-                        <li><a href="servicios.html#pedicure">PEDICURE</a></li>
-                        <li><a href="servicios.html#maquillaje">DISEÑO DE MAQUILLAJE</a></li>
-                        <li><a href="servicios.html#peinados">PEINADOS PARA OCASIONES ESPECIALES</a></li>
+                        <li><a href="contacto.html?servicio=corte-dama#reservar">CORTE DE DAMA</a></li>
+                        <li><a href="contacto.html?servicio=rayos#reservar">RAYOS</a></li>
+                        <li><a href="contacto.html?servicio=mechas#reservar">MECHAS</a></li>
+                        <li><a href="contacto.html?servicio=tratamientos#reservar">TRATAMIENTOS CAPILARES</a></li>
+                        <li><a href="contacto.html?servicio=tintes#reservar">TINTES</a></li>
+                        <li><a href="contacto.html?servicio=depilaciones#reservar">DEPILACIONES</a></li>
+                        <li><a href="contacto.html?servicio=pedicure#reservar">PEDICURE</a></li>
+                        <li><a href="contacto.html?servicio=maquillaje#reservar">DISEÑO DE MAQUILLAJE</a></li>
+                        <li><a href="contacto.html?servicio=peinados#reservar">PEINADOS PARA OCASIONES ESPECIALES</a></li>
                     </ul>
                 </li>
                 <li><a href="lookbook.html">Lookbook</a></li>
@@ -105,35 +106,13 @@
             </div>
         </section>
 
-        <!-- SECCIÓN SERVICIOS DESTACADOS -->
+        <!-- SECCIÓN SERVICIOS DESTACADOS (Conectado a MySQL) -->
         <section id="servicios" class="services-section">
             <div class="container">
                 <h3>Nuestros Servicios</h3>
-                <div class="services-grid">
-                    <!-- Tarjeta 1 -->
-                    <div class="service-card">
-                        <div class="service-img">
-                            <img src="img/Balayage.jpg" alt="Colorimetría y Balayage">
-                        </div>
-                        <h4>Colorimetría y Balayage</h4>
-                        <a href="servicios.html#mechas" class="link-more">Ver detalles</a>
-                    </div>
-                    <!-- Tarjeta 2 -->
-                    <div class="service-card">
-                        <div class="service-img">
-                            <img src="img/tratamiento-capilar.jpg" alt="Tratamientos Capilares">
-                        </div>
-                        <h4>Tratamientos Capilares</h4>
-                        <a href="servicios.html#tratamientos" class="link-more">Ver detalles</a>
-                    </div>
-                    <!-- Tarjeta 3 -->
-                    <div class="service-card">
-                        <div class="service-img">
-                            <img src="img/maquillaje-profesional.jpg" alt="Maquillaje Profesional">
-                        </div>
-                        <h4>Maquillaje Profesional</h4>
-                        <a href="servicios.html#maquillaje" class="link-more">Ver detalles</a>
-                    </div>
+                <div id="catalogo-servicios-dinamico" data-modo="destacados"></div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <a href="servicios.html" class="btn btn-outline">Ver menú completo de servicios</a>
                 </div>
             </div>
         </section>
@@ -175,5 +154,6 @@
     <script src="js/modernizr.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/navbar.js" defer></script>
+    <script src="js/servicios-catalogo.js" defer></script>
 </body>
 </html>

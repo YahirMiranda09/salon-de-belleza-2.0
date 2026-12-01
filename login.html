@@ -3,155 +3,216 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso al Estudio | YADY ESTUDIO</title>
+    <link rel="icon" type="image/png" href="img/logo2.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="css/login.css">
-    <link rel="icon" type="image/png" href="img/logo2.png">
-    <title>Acceso | YADI ESTUDIO</title>
 </head>
-<body class="auth-page">
-    <main class="auth-layout">
-        <!-- Columna Editorial Izquierda -->
-        <aside class="auth-visual" aria-label="Imagen editorial de YADY ESTUDIO">
-            <div class="auth-visual-frame">
-                <span class="auth-visual-kicker">Zitácuaro · Centro</span>
-                <div class="auth-visual-copy">
-                    <p class="auth-quote">“Un espacio pensado para realzar tu esencia con calma, técnica y detalle.”</p>
-                    <div class="auth-visual-brands">
-                        <span>A.V.Y.N.A</span>
-                        <span aria-hidden="true">·</span>
-                        <span>Marcel Carré París</span>
+<body>
+    <main class="auth-universe">
+        <!-- LADO IZQUIERDO: ESCENARIO 3D EDITORIAL -->
+        <section class="stage-3d" id="stage-3d" aria-label="Presentación visual Yady Estudio">
+            <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+            <div class="stage-ambient-glow" aria-hidden="true"></div>
+
+            <div class="stage-inner">
+                <!-- Tarjeta Espejo Arqueado 3D -->
+                <div class="mirror-3d-wrapper" id="mirror-3d-card">
+                    <div class="mirror-frame">
+                        <img
+                            src="img/logo2.jpg"
+                            onerror="this.src='https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85'"
+                            alt="Interior de Yady Estudio en Zitácuaro"
+                            class="mirror-photo"
+                        >
+                        <div class="mirror-tint"></div>
+                        <div class="mirror-glare" id="mirror-glare"></div>
+                    </div>
+
+                    <!-- Capa flotante superior (Profundidad Z1) -->
+                    <div class="float-pill float-pill--top">
+                        <span class="pulse-dot"></span>
+                        <span>ZITÁCUARO &bull; CENTRO</span>
+                    </div>
+
+                    <!-- Capa flotante lateral (Profundidad Z2) -->
+                    <div class="float-pill float-pill--side">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Alta Peluquería &amp; Spa</span>
+                    </div>
+
+                    <!-- Tarjeta de frase dinámica (Profundidad Z3) -->
+                    <div class="quote-3d-card" id="quote-3d-card">
+                        <div class="quote-top-bar">
+                            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+                            <button type="button" class="btn-next-quote" id="btn-next-quote" title="Ver otra inspiración">
+                                <i class="fa-solid fa-rotate"></i>
+                            </button>
+                        </div>
+                        <blockquote class="quote-text" id="dynamic-quote-text">
+                            &ldquo;Un espacio pensado para realzar tu esencia con calma, técnica y detalle.&rdquo;
+                        </blockquote>
+                        <div class="quote-footer">
+                            <span class="quote-line"></span>
+                            <span class="quote-brand" id="dynamic-quote-brand">A.V.Y.N.A &bull; MARCEL CARRÉ PARÍS</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </aside>
+        </section>
 
-        <!-- Columna de Formulario Derecha -->
-        <section class="auth-panel">
-            <header class="auth-topbar">
-                <a href="index.html" id="btn-volver" class="auth-back">
-                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
-                        <path d="M19 12H5"></path>
-                        <polyline points="12 19 5 12 12 5"></polyline>
-                    </svg>
-                    <span>Volver</span>
-                </a>
+        <!-- LADO DERECHO: CONSOLA DE ACCESO Y REGISTRO -->
+        <section class="auth-console">
+            <div class="auth-console-inner">
+                <header class="auth-topbar">
+                    <a href="index.html" class="btn-back-home">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>VOLVER</span>
+                    </a>
+                    <a href="index.html" class="brand-wordmark">YADY ESTUDIO</a>
+                </header>
 
-                <a href="index.html" class="auth-brand">
-                    <span class="auth-brand-name">YADY ESTUDIO</span>
-                </a>
-            </header>
-
-            <div class="auth-box">
-                <!-- Selector superior -->
-                <div class="auth-tabs" role="tablist" aria-label="Tipo de acceso">
-                    <button type="button" id="tab-login" class="auth-tab is-active" onclick="mostrarLogin()">Iniciar sesión</button>
-                    <button type="button" id="tab-registro" class="auth-tab" onclick="mostrarRegistro()">Crear cuenta</button>
+                <!-- Selector animado de pestañas -->
+                <div class="auth-tabs" role="tablist" aria-label="Modo de acceso">
+                    <button type="button" class="auth-tab is-active" data-tab="login" role="tab" aria-selected="true">
+                        INICIAR SESIÓN
+                    </button>
+                    <button type="button" class="auth-tab" data-tab="registro" role="tab" aria-selected="false">
+                        CREAR CUENTA
+                    </button>
+                    <span class="auth-tab-indicator" id="auth-tab-indicator"></span>
                 </div>
 
-                <!-- Mensaje integrado de error o confirmación -->
-                <div id="auth-mensaje" class="auth-mensaje" role="alert" aria-live="polite"></div>
+                <!-- Notificaciones de estado / despedida / error -->
+                <div class="auth-alert" id="auth-alert" hidden role="alert"></div>
 
-                <!-- FORMULARIO: INICIAR SESIÓN -->
-                <form id="form-login" class="auth-form" novalidate>
-                    <div class="auth-heading">
-                        <h1>Bienvenida <em>de nuevo</em></h1>
-                        <p>Ingresa tus datos para gestionar tus citas, favoritos y servicios.</p>
-                    </div>
-
-                    <div class="field-line">
-                        <label for="login-email">Correo electrónico</label>
-                        <input type="email" id="login-email" autocomplete="email" placeholder="nombre@correo.com" required>
-                    </div>
-
-                    <div class="field-line">
-                        <label for="login-password">Contraseña</label>
-                        <div class="password-wrap">
-                            <input type="password" id="login-password" autocomplete="current-password" placeholder="••••••••" minlength="6" required>
-                            <button type="button" class="toggle-pass" data-target="login-password" aria-label="Mostrar contraseña">
-                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.6" fill="none">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                    <circle cx="12" cy="12" r="3"></circle>
-                                </svg>
-                            </button>
+                <!-- Escenario 3D de formularios -->
+                <div class="forms-3d-stage">
+                    <!-- FORMULARIO 1: INICIAR SESIÓN -->
+                    <form id="form-login" class="auth-form is-active" autocomplete="on" novalidate>
+                        <div class="form-heading">
+                            <h1>Bienvenida <em>de nuevo</em></h1>
+                            <p>Ingresa tus datos para gestionar tus citas, favoritos y servicios.</p>
                         </div>
-                    </div>
 
-                    <button type="submit" class="btn-atelier">Entrar al estudio</button>
-
-                    <p class="auth-footnote">
-                        ¿Primera vez en YADY ESTUDIO?
-                        <button type="button" class="link-inline" onclick="mostrarRegistro()">Regístrate aquí</button>
-                    </p>
-                </form>
-
-                <!-- FORMULARIO: CREAR CUENTA -->
-                <form id="form-registro" class="auth-form" style="display: none;" novalidate>
-                    <div class="auth-heading">
-                        <h1>Crea tu <em>perfil</em></h1>
-                        <p>Reserva en línea, consulta disponibilidad y guarda tus servicios favoritos.</p>
-                    </div>
-
-                    <div class="field-line">
-                        <label for="reg-nombre">Nombre(s)</label>
-                        <input type="text" id="reg-nombre" autocomplete="given-name" placeholder="Ej. Sofía" required>
-                    </div>
-
-                    <div class="field-grid-2">
-                        <div class="field-line">
-                            <label for="reg-apellido-p">Apellido paterno</label>
-                            <input type="text" id="reg-apellido-p" autocomplete="family-name" placeholder="Ej. Ramírez" required>
+                        <div class="input-group-3d">
+                            <label for="login-correo">CORREO ELECTRÓNICO</label>
+                            <div class="input-field-wrap">
+                                <i class="fa-regular fa-envelope field-icon"></i>
+                                <input
+                                    type="email"
+                                    id="login-correo"
+                                    name="correo"
+                                    placeholder="tu@correo.com"
+                                    required
+                                    autocomplete="email"
+                                >
+                            </div>
                         </div>
-                        <div class="field-line">
-                            <label for="reg-apellido-m">Apellido materno <span class="opt">(opcional)</span></label>
-                            <input type="text" id="reg-apellido-m" autocomplete="additional-name" placeholder="Ej. Soto">
-                        </div>
-                    </div>
 
-                    <div class="field-grid-2">
-                        <div class="field-line">
-                            <label for="reg-telefono">Teléfono / WhatsApp</label>
-                            <input type="tel" id="reg-telefono" autocomplete="tel" placeholder="715 000 0000" required>
-                        </div>
-                        <div class="field-line">
-                            <label for="reg-email">Correo electrónico</label>
-                            <input type="email" id="reg-email" autocomplete="email" placeholder="nombre@correo.com" required>
-                        </div>
-                    </div>
-
-                    <div class="field-grid-2">
-                        <div class="field-line">
-                            <label for="reg-password">Contraseña</label>
-                            <div class="password-wrap">
-                                <input type="password" id="reg-password" autocomplete="new-password" placeholder="Mín. 6 caracteres" minlength="6" required>
-                                <button type="button" class="toggle-pass" data-target="reg-password" aria-label="Mostrar contraseña">
-                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.6" fill="none">
-                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                        <circle cx="12" cy="12" r="3"></circle>
-                                    </svg>
+                        <div class="input-group-3d">
+                            <label for="login-pass">CONTRASEÑA</label>
+                            <div class="input-field-wrap">
+                                <i class="fa-solid fa-lock field-icon"></i>
+                                <input
+                                    type="password"
+                                    id="login-pass"
+                                    name="contrasena"
+                                    placeholder="••••••••"
+                                    required
+                                    autocomplete="current-password"
+                                >
+                                <button type="button" class="btn-toggle-pass" data-target="login-pass" aria-label="Mostrar u ocultar contraseña">
+                                    <i class="fa-regular fa-eye"></i>
                                 </button>
                             </div>
                         </div>
-                        <div class="field-line">
-                            <label for="reg-password-confirm">Confirmar</label>
-                            <input type="password" id="reg-password-confirm" autocomplete="new-password" placeholder="Repite contraseña" minlength="6" required>
+
+                        <button type="submit" class="btn-submit-3d" id="btn-submit-login">
+                            <span class="btn-text">ENTRAR AL ESTUDIO</span>
+                            <span class="btn-shine" aria-hidden="true"></span>
+                        </button>
+
+                        <p class="auth-switch-hint">
+                            ¿Primera vez en YADY ESTUDIO?
+                            <button type="button" class="link-switch" data-switch="registro">Regístrate aquí</button>
+                        </p>
+                    </form>
+
+                    <!-- FORMULARIO 2: CREAR CUENTA -->
+                    <form id="form-registro" class="auth-form" autocomplete="on" novalidate hidden>
+                        <div class="form-heading">
+                            <h1>Únete al <em>estudio</em></h1>
+                            <p>Crea tu perfil personal para reservar citas en línea y guardar tus estilos.</p>
                         </div>
-                    </div>
 
-                    <button type="submit" class="btn-atelier">Completar registro</button>
+                        <div class="form-grid-2">
+                            <div class="input-group-3d">
+                                <label for="reg-nombre">NOMBRE(S) *</label>
+                                <div class="input-field-wrap">
+                                    <input type="text" id="reg-nombre" placeholder="Ej. Sofía" required>
+                                </div>
+                            </div>
+                            <div class="input-group-3d">
+                                <label for="reg-ap-paterno">APELLIDO PATERNO *</label>
+                                <div class="input-field-wrap">
+                                    <input type="text" id="reg-ap-paterno" placeholder="Ej. García" required>
+                                </div>
+                            </div>
+                        </div>
 
-                    <p class="auth-footnote">
-                        ¿Ya tienes una cuenta?
-                        <button type="button" class="link-inline" onclick="mostrarLogin()">Inicia sesión</button>
-                    </p>
-                </form>
+                        <div class="form-grid-2">
+                            <div class="input-group-3d">
+                                <label for="reg-ap-materno">APELLIDO MATERNO</label>
+                                <div class="input-field-wrap">
+                                    <input type="text" id="reg-ap-materno" placeholder="Opcional">
+                                </div>
+                            </div>
+                            <div class="input-group-3d">
+                                <label for="reg-telefono">TELÉFONO (10 DÍGITOS) *</label>
+                                <div class="input-field-wrap">
+                                    <input type="tel" id="reg-telefono" maxlength="10" placeholder="715-000-0000" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group-3d">
+                            <label for="reg-correo">CORREO ELECTRÓNICO *</label>
+                            <div class="input-field-wrap">
+                                <i class="fa-regular fa-envelope field-icon"></i>
+                                <input type="email" id="reg-correo" placeholder="nombre@ejemplo.com" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group-3d">
+                            <label for="reg-pass">CREA UNA CONTRASEÑA *</label>
+                            <div class="input-field-wrap">
+                                <i class="fa-solid fa-lock field-icon"></i>
+                                <input type="password" id="reg-pass" minlength="6" placeholder="Mínimo 6 caracteres" required>
+                                <button type="button" class="btn-toggle-pass" data-target="reg-pass" aria-label="Mostrar u ocultar contraseña">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit-3d" id="btn-submit-registro">
+                            <span class="btn-text">CREAR MI CUENTA</span>
+                            <span class="btn-shine" aria-hidden="true"></span>
+                        </button>
+
+                        <p class="auth-switch-hint">
+                            ¿Ya tienes una cuenta registrada?
+                            <button type="button" class="link-switch" data-switch="login">Inicia sesión</button>
+                        </p>
+                    </form>
+                </div>
             </div>
         </section>
     </main>
 
-    <script src="js/modernizr.js" defer></script>
-    <script src="js/main.js" defer></script>
+    <script src="js/login.js" defer></script>
 </body>
 </html>

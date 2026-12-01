@@ -1,11 +1,40 @@
 (() => {
     "use strict";
 
-    const STORAGE_KEY = "yadi_boutique_carrito";
+    const BASE_STORAGE_KEY = "yadi_boutique_carrito";
     const WHATSAPP_NUM = "527153050047";
+    let storageKey = `${BASE_STORAGE_KEY}_guest`;
 
-    const productos = Array.from(document.querySelectorAll(".producto-card"));
-    const filterBtns = Array.from(document.querySelectorAll(".b-filter-btn"));
+    const detectarUsuarioSesion = async () => {
+        try {
+            const res = await fetch("api/cliente.php?accion=resumen");
+            if (res.ok) {
+                const data = await res.json();
+                if (data.ok && data.perfil?.id) {
+                    storageKey = `${BASE_STORAGE_KEY}_${data.perfil.id}`;
+                    return;
+                }
+            }
+        } catch {}
+
+        storageKey = `${BASE_STORAGE_KEY}_guest`;
+    };
+
+    const PLACEHOLDER_IMG =
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">' +
+            '<rect width="300" height="300" fill="#EAE5D9"/>' +
+            '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" ' +
+            'font-family="Georgia, serif" font-size="18" fill="#8C7A5B">YADY ESTUDIO</text></svg>'
+        );
+
+    let productos = Array.from(document.querySelectorAll(".producto-card"));
+    const gridContainer = productos[0]?.parentElement || null;
+    const templateCard = productos[0] ? productos[0].cloneNode(true) : null;
+
+    let filterBtns = Array.from(document.querySelectorAll(".b-filter-btn"));
+    const filterContainer = filterBtns[0]?.parentElement || null;
     const inputBuscar = document.getElementById("boutique-buscar");
     const vacioBox = document.getElementById("boutique-vacio");
     const btnLimpiarFiltros = document.getElementById("btn-limpiar-boutique");
@@ -31,24 +60,29 @@
     let textoBusqueda = "";
     let toastTimer = null;
 
-    // 1. Persistencia del carrito en localStorage
+    const normalizarTexto = (str) =>
+        (str || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim();
+
+    // 1. Persistencia del carrito en localStorage por usuario
     const cargarCarrito = () => {
         try {
-            const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            const raw = JSON.parse(localStorage.getItem(storageKey) || "[]");
             return Array.isArray(raw) ? raw : [];
         } catch {
             return [];
         }
     };
 
-    let carrito = cargarCarrito();
+    let carrito = [];
 
     const guardarCarrito = () => {
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(carrito));
-        } catch {
-            // Ignorar si el almacenamiento local está bloqueado
-        }
+            localStorage.setItem(storageKey, JSON.stringify(carrito));
+        } catch {}
     };
 
     const formatearMXN = (valor) =>
@@ -64,24 +98,162 @@
         }, 2400);
     };
 
-    // 2. Filtrado y búsqueda del catálogo
-    const normalizarTexto = (str) =>
-        (str || "")
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "");
+    // 2. Sincronización en tiempo real con MySQL (api/catalogo.php)
+    const ETIQUETAS_CATEGORIA = {
+        shampoo: "Shampoo",
+        tratamientos: "Tratamientos",
+        estilizado: "Estilizado",
+        color: "Color"
+    };
 
+    const construirTarjetaProducto = (prod) => {
+        const card = templateCard.cloneNode(true);
+        const stock = Number(prod.stock ?? 0);
+        const imgUrl =
+            prod.imagen_url && prod.imagen_url !== "img/logo2.png"
+                ? prod.imagen_url
+                : PLACEHOLDER_IMG;
+
+        card.dataset.id = String(prod.id);
+        card.dataset.category = prod.categoria || "shampoo";
+        card.dataset.name = prod.nombre || "Producto";
+        card.dataset.brand = prod.marca || "YADY ESTUDIO";
+        card.dataset.price = String(prod.precio || 0);
+        card.dataset.img = imgUrl;
+        card.dataset.stock = String(stock);
+
+        // 1. Imagen con respaldo
+        const imgEl = card.querySelector("img");
+        if (imgEl) {
+            imgEl.src = imgUrl;
+            imgEl.alt = prod.nombre || "Producto Boutique";
+            imgEl.onerror = () => {
+                imgEl.src = PLACEHOLDER_IMG;
+            };
+        }
+
+        // 2. Título y descripción
+        const tituloEl = card.querySelector("h3, h4");
+        if (tituloEl) tituloEl.textContent = prod.nombre;
+
+        const descEl = card.querySelector("p");
+        if (descEl) descEl.textContent = prod.descripcion || "";
+
+        // 3. Badge oscuro de marca
+        const brandOriginal = (templateCard.dataset.brand || "").trim();
+        const nodosHoja = Array.from(card.querySelectorAll("span, small, div, p, strong")).filter(
+            (el) => el.children.length === 0
+        );
+        const marcaEl = nodosHoja.find(
+            (el) => brandOriginal && el.textContent.trim() === brandOriginal
+        );
+        if (marcaEl) {
+            marcaEl.textContent = prod.marca;
+        }
+
+        // 4. Línea dorada de categoría y presentación (soporta •, · o texto de categoría)
+        const catOriginal = normalizarTexto(templateCard.dataset.category || "shampoo");
+        const metaEl = Array.from(card.querySelectorAll("span, small, div, p, strong, h5, h6")).find(
+            (el) =>
+                el !== tituloEl &&
+                el !== descEl &&
+                el !== marcaEl &&
+                !el.querySelector("h3, h4, p, button, img") &&
+                (/[•·|]/.test(el.textContent) ||
+                    (catOriginal && normalizarTexto(el.textContent).includes(catOriginal)))
+        );
+
+        if (metaEl) {
+            const claveCat = (prod.categoria || "Producto").trim();
+            const nombreCat = (ETIQUETAS_CATEGORIA[claveCat.toLowerCase()] || claveCat).toUpperCase();
+            const pres = (prod.presentacion || "").trim().toUpperCase();
+            metaEl.textContent = pres ? `${nombreCat} • ${pres}` : nombreCat;
+        }
+
+        // 5. Precio
+        const candidatosPrecio = Array.from(card.querySelectorAll("span, div, p, strong")).filter(
+            (el) => /\$\s*[\d,]+/.test(el.textContent)
+        );
+        const precioEl = candidatosPrecio[candidatosPrecio.length - 1];
+        if (precioEl) {
+            const precioFormateado = `$${Number(prod.precio).toLocaleString("es-MX")}`;
+            precioEl.innerHTML = precioEl.innerHTML.replace(/\$\s*[\d,.]+/, precioFormateado);
+        }
+
+        // 6. Botón según existencias
+        const btnAgregar = card.querySelector(".btn-agregar");
+        if (btnAgregar) {
+            if (stock <= 0) {
+                btnAgregar.disabled = true;
+                btnAgregar.textContent = "Agotado";
+                btnAgregar.style.opacity = "0.55";
+                btnAgregar.style.cursor = "not-allowed";
+            } else {
+                btnAgregar.disabled = false;
+                btnAgregar.style.opacity = "";
+                btnAgregar.style.cursor = "";
+            }
+        }
+
+        return card;
+    };
+    
+    const sincronizarBotonesCategorias = (productosBD) => {
+        if (!filterContainer) return;
+
+        const existentes = new Set(
+            filterBtns.map((b) => normalizarTexto(b.dataset.filter || ""))
+        );
+
+        productosBD.forEach((prod) => {
+            const catRaw = (prod.categoria || "").trim();
+            const catNorm = normalizarTexto(catRaw);
+            if (!catRaw || existentes.has(catNorm)) return;
+
+            existentes.add(catNorm);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "b-filter-btn";
+            btn.dataset.filter = catRaw;
+            btn.textContent = catRaw.toUpperCase();
+            filterContainer.appendChild(btn);
+        });
+
+        filterBtns = Array.from(filterContainer.querySelectorAll(".b-filter-btn"));
+    };
+
+    const cargarProductosDesdeBD = async () => {
+        if (!gridContainer || !templateCard) return;
+
+        try {
+            const res = await fetch("api/catalogo.php");
+            if (!res.ok) return;
+            const data = await res.json();
+            if (!data.ok || !Array.isArray(data.productos) || !data.productos.length) return;
+
+            gridContainer.innerHTML = "";
+            data.productos.forEach((prod) => {
+                gridContainer.appendChild(construirTarjetaProducto(prod));
+            });
+
+            productos = Array.from(gridContainer.querySelectorAll(".producto-card"));
+            sincronizarBotonesCategorias(data.productos);
+        } catch {}
+    };
+
+    // 3. Filtrado y búsqueda del catálogo
     const filtrarCatalogo = () => {
-        const termino = normalizarTexto(textoBusqueda.trim());
+        const termino = normalizarTexto(textoBusqueda);
+        const filtroNorm = normalizarTexto(categoriaActual);
         let visibles = 0;
 
         productos.forEach((card) => {
-            const cat = card.dataset.category || "";
+            const cat = normalizarTexto(card.dataset.category || "");
             const nombre = normalizarTexto(card.dataset.name);
             const marca = normalizarTexto(card.dataset.brand);
             const desc = normalizarTexto(card.querySelector("p")?.textContent);
 
-            const coincideCat = categoriaActual === "todos" || cat === categoriaActual;
+            const coincideCat = filtroNorm === "todos" || cat === filtroNorm;
             const coincideBusqueda =
                 !termino ||
                 nombre.includes(termino) ||
@@ -98,12 +270,12 @@
         }
     };
 
-    filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            categoriaActual = btn.dataset.filter || "todos";
-            filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-            filtrarCatalogo();
-        });
+    filterContainer?.addEventListener("click", (e) => {
+        const btn = e.target.closest(".b-filter-btn");
+        if (!btn) return;
+        categoriaActual = btn.dataset.filter || "todos";
+        filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        filtrarCatalogo();
     });
 
     inputBuscar?.addEventListener("input", (e) => {
@@ -116,12 +288,12 @@
         textoBusqueda = "";
         if (inputBuscar) inputBuscar.value = "";
         filterBtns.forEach((b) =>
-            b.classList.toggle("is-active", b.dataset.filter === "todos")
+            b.classList.toggle("is-active", normalizarTexto(b.dataset.filter) === "todos")
         );
         filtrarCatalogo();
     });
 
-    // 3. Renderizado y operaciones de la bolsa de compras
+    // 4. Renderizado y operaciones de la bolsa de compras
     const construirUrlWhatsApp = (total) => {
         const lineas = carrito.map(
             (item) =>
@@ -168,7 +340,7 @@
             const li = document.createElement("li");
             li.className = "cart-item";
             li.innerHTML = `
-                <img src="${item.img}" alt="${item.nombre}" class="cart-item-img">
+                <img src="${item.img || PLACEHOLDER_IMG}" onerror="this.src='${PLACEHOLDER_IMG}'" alt="${item.nombre}" class="cart-item-img">
                 <div class="cart-item-info">
                     <h4>${item.nombre}</h4>
                     <span class="cart-item-price">${formatearMXN(item.precio)}</span>
@@ -199,12 +371,23 @@
         const marca = card.dataset.brand || "YADY ESTUDIO";
         const precio = Number(card.dataset.price) || 0;
         const img = card.dataset.img || card.querySelector("img")?.src || "";
+        const maxStock = card.dataset.stock !== undefined ? Number(card.dataset.stock) : 99;
+
+        if (maxStock <= 0) {
+            mostrarToast(`"${nombre}" está agotado por el momento`);
+            return;
+        }
 
         const existente = carrito.find((item) => item.id === id);
         if (existente) {
+            if (existente.cantidad >= maxStock) {
+                mostrarToast(`Solo hay ${maxStock} unidades disponibles`);
+                return;
+            }
             existente.cantidad += 1;
+            existente.maxStock = maxStock;
         } else {
-            carrito.push({ id, nombre, marca, precio, img, cantidad: 1 });
+            carrito.push({ id, nombre, marca, precio, img, cantidad: 1, maxStock });
         }
 
         guardarCarrito();
@@ -212,9 +395,11 @@
         mostrarToast(`"${nombre}" agregado a tu bolsa`);
     };
 
-    productos.forEach((card) => {
-        const btnAgregar = card.querySelector(".btn-agregar");
-        btnAgregar?.addEventListener("click", () => agregarProducto(card));
+    gridContainer?.addEventListener("click", (e) => {
+        const btnAgregar = e.target.closest(".btn-agregar");
+        if (!btnAgregar || btnAgregar.disabled) return;
+        const card = btnAgregar.closest(".producto-card");
+        if (card) agregarProducto(card);
     });
 
     cartItemsList?.addEventListener("click", (e) => {
@@ -226,6 +411,11 @@
         if (idx === -1) return;
 
         if (action === "inc") {
+            const limite = carrito[idx].maxStock ?? 99;
+            if (carrito[idx].cantidad >= limite) {
+                mostrarToast(`Stock máximo disponible: ${limite} piezas`);
+                return;
+            }
             carrito[idx].cantidad += 1;
         } else if (action === "dec") {
             carrito[idx].cantidad -= 1;
@@ -244,7 +434,7 @@
         renderizarCarrito();
     });
 
-    // 4. Apertura y cierre de la bolsa lateral
+    // 5. Apertura y cierre de la bolsa lateral
     const abrirCarrito = () => {
         if (!cartDrawer || !cartBackdrop) return;
         cartBackdrop.hidden = false;
@@ -271,6 +461,12 @@
         }
     });
 
-    // Arranque inicial
-    renderizarCarrito();
+    // Arranque inicial: detecta usuario, sincroniza con MySQL y renderiza
+    (async () => {
+        await detectarUsuarioSesion();
+        carrito = cargarCarrito();
+        await cargarProductosDesdeBD();
+        filtrarCatalogo();
+        renderizarCarrito();
+    })();
 })();

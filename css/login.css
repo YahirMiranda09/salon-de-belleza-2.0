@@ -1,363 +1,660 @@
-body.auth-page {
-    background-color: #F9F7F2;
-    color: #171615;
-    min-height: 100vh;
+:root {
+    --noir: #171614;
+    --noir-soft: #24221E;
+    --gold: #C5A467;
+    --gold-light: #E2C992;
+    --gold-dark: #8F723B;
+    --alabaster: #FAF8F5;
+    --cream-card: #FFFFFF;
+    --text-main: #1C1B19;
+    --text-muted: #6E675F;
+    --border-soft: #E5DEC9;
 }
 
-/* Quitar la animación genérica del main de style.css en esta vista */
-body.auth-page main {
-    animation: none;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-.auth-layout {
+html,
+body {
+    min-height: 100%;
+    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--alabaster);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+.auth-universe {
     display: grid;
-    grid-template-columns: 46% 54%;
+    grid-template-columns: 1.08fr 0.92fr;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
-/* --- Panel Fotográfico Izquierdo --- */
-.auth-visual {
+/* ==========================================================
+   ESCENARIO IZQUIERDO 3D (ESPEJO EDITORIAL + SEDA DORADA)
+   ========================================================== */
+.stage-3d {
     position: relative;
-    padding: 1.75rem;
-    background:
-        linear-gradient(180deg, rgba(18, 17, 16, 0.35) 0%, rgba(18, 17, 16, 0.84) 100%),
-        url("../img/salon.jpg") center / cover no-repeat,
-        #1e1c1a;
-    color: #F9F7F2;
-    display: flex;
-}
-
-.auth-visual-frame {
-    flex: 1;
-    border: 1px solid rgba(249, 247, 242, 0.24);
-    padding: 2.25rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.auth-visual-kicker {
-    align-self: flex-start;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: #E5CFA3;
-}
-
-.auth-quote {
-    font-family: var(--font-heading);
-    font-style: italic;
-    font-size: clamp(1.35rem, 2vw, 1.75rem);
-    line-height: 1.45;
-    font-weight: 400;
-    color: #fff;
-    max-width: 26ch;
-    margin-bottom: 1.5rem;
-}
-
-.auth-visual-brands {
+    background: radial-gradient(circle at 25% 20%, #2C2721 0%, #141311 65%, #0D0C0B 100%);
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.72);
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    justify-content: center;
+    padding: 2.5rem;
+    overflow: hidden;
+    perspective: 1400px;
 }
 
-/* --- Panel Derecho (Formulario) --- */
-.auth-panel {
+#bg-3d-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.stage-ambient-glow {
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(197, 164, 103, 0.22) 0%, rgba(197, 164, 103, 0) 70%);
+    filter: blur(25px);
+    pointer-events: none;
+    z-index: 1;
+    animation: pulseHalo 7s ease-in-out infinite alternate;
+}
+
+@keyframes pulseHalo {
+    0% { transform: scale(0.92) translate(-15px, -10px); opacity: 0.7; }
+    100% { transform: scale(1.08) translate(15px, 12px); opacity: 1; }
+}
+
+.stage-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 470px;
     display: flex;
-    flex-direction: column;
-    padding: 2rem clamp(1.5rem, 6vw, 5rem) 3rem;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Tarjeta Espejo 3D interactiva */
+.mirror-3d-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 410px;
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out;
+    animation: floatMirror 6.5s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes floatMirror {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+}
+
+.mirror-frame {
+    position: relative;
+    width: 100%;
+    height: 555px;
+    border-radius: 215px 215px 18px 18px;
+    overflow: hidden;
+    border: 1.5px solid rgba(226, 201, 146, 0.52);
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.65),
+        0 0 0 10px rgba(255, 255, 255, 0.03),
+        inset 0 0 28px rgba(226, 201, 146, 0.22);
+    background-color: #211E1B;
+}
+
+.mirror-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.04);
+    transition: transform 0.6s ease;
+}
+
+.mirror-3d-wrapper:hover .mirror-photo {
+    transform: scale(1.08);
+}
+
+.mirror-tint {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(20, 18, 16, 0.28) 0%,
+        rgba(20, 18, 16, 0.12) 45%,
+        rgba(15, 14, 12, 0.86) 100%
+    );
+    pointer-events: none;
+}
+
+/* Reflejo dinámico sobre el cristal del espejo */
+.mirror-glare {
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 248, 232, 0.28) 0%,
+        rgba(255, 248, 232, 0.06) 35%,
+        transparent 68%
+    );
+    opacity: 0.45;
+    pointer-events: none;
+    transition: transform 0.15s ease-out;
+}
+
+/* Píldoras flotantes en capas Z */
+.float-pill {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: rgba(23, 22, 20, 0.72);
+    border: 1px solid rgba(226, 201, 146, 0.38);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #F6EFE2;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+    pointer-events: none;
+}
+
+.float-pill--top {
+    top: 22px;
+    left: -18px;
+    transform: translateZ(42px);
+}
+
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--gold-light);
+    box-shadow: 0 0 10px var(--gold-light);
+    animation: dotBlink 2s infinite;
+}
+
+@keyframes dotBlink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.float-pill--side {
+    top: 128px;
+    right: -24px;
+    transform: translateZ(56px);
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+}
+
+/* Tarjeta flotante de frase editorial dinámica */
+.quote-3d-card {
+    position: absolute;
+    bottom: 22px;
+    left: -20px;
+    right: -20px;
+    padding: 1.35rem 1.55rem;
+    border-radius: 14px;
+    background: rgba(22, 20, 18, 0.78);
+    border: 1px solid rgba(226, 201, 146, 0.36);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5);
+    transform: translateZ(68px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.quote-3d-card.is-changing {
+    opacity: 0;
+    transform: translateZ(45px) translateY(8px);
+}
+
+.quote-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+}
+
+.quote-mark {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2.1rem;
+    line-height: 0.8;
+    color: var(--gold-light);
+}
+
+.btn-next-quote {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(226, 201, 146, 0.3);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--gold-light);
+    font-size: 0.72rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.btn-next-quote:hover {
+    background: var(--gold);
+    color: var(--noir);
+    transform: rotate(180deg);
+}
+
+.quote-text {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: 1.08rem;
+    line-height: 1.52;
+    color: #FAF6EE;
+    margin-bottom: 0.85rem;
+}
+
+.quote-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.quote-line {
+    width: 22px;
+    height: 1px;
+    background-color: var(--gold);
+}
+
+.quote-brand {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+}
+
+/* ==========================================================
+   LADO DERECHO: CONSOLA DE INICIO DE SESIÓN Y REGISTRO
+   ========================================================== */
+.auth-console {
+    background-color: var(--alabaster);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.25rem 2.75rem;
+    position: relative;
+}
+
+.auth-console-inner {
+    width: 100%;
+    max-width: 440px;
 }
 
 .auth-topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 2rem;
+    margin-bottom: 2.1rem;
 }
 
-.auth-back {
+.btn-back-home {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #6E6A63;
-    transition: color 0.25s ease, transform 0.25s ease;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.auth-back:hover {
-    color: #171615;
+.btn-back-home:hover {
+    color: var(--noir);
     transform: translateX(-3px);
 }
 
-.auth-brand-name {
-    font-family: var(--font-heading);
+.brand-wordmark {
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: 0.14em;
-    color: #171615;
+    color: var(--noir);
+    text-decoration: none;
 }
 
-.auth-box {
-    width: 100%;
-    max-width: 440px;
-    margin: auto;
-}
-
-/* --- Pestañas minimalistas --- */
+/* Pestañas con indicador deslizante */
 .auth-tabs {
-    display: flex;
-    gap: 1.75rem;
-    border-bottom: 1px solid rgba(23, 22, 21, 0.12);
-    margin-bottom: 2.25rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 2rem;
 }
 
 .auth-tab {
-    position: relative;
-    padding: 0 0 0.85rem;
-    font-family: var(--font-body);
-    font-size: 0.82rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #858077;
     background: none;
     border: none;
+    padding: 0.85rem 0.5rem;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
     cursor: pointer;
     transition: color 0.25s ease;
 }
 
-.auth-tab::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    background-color: #B89352;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-}
-
 .auth-tab:hover,
 .auth-tab.is-active {
-    color: #171615;
+    color: var(--noir);
 }
 
-.auth-tab.is-active::after {
-    transform: scaleX(1);
+.auth-tab-indicator {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 50%;
+    height: 2px;
+    background-color: var(--gold);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* --- Encabezado --- */
-.auth-heading {
-    margin-bottom: 2rem;
+.auth-tabs.is-registro .auth-tab-indicator {
+    transform: translateX(100%);
 }
 
-.auth-heading h1 {
-    font-family: var(--font-heading);
-    font-size: clamp(2rem, 3vw, 2.5rem);
-    font-weight: 400;
+/* Alertas */
+.auth-alert {
+    padding: 0.85rem 1rem;
+    border-radius: 6px;
+    font-size: 0.83rem;
+    line-height: 1.45;
+    margin-bottom: 1.35rem;
+    border-left: 3px solid #C53030;
+    background-color: #FFF5F5;
+    color: #9B2C2C;
+    animation: fadeSlideDown 0.28s ease;
+}
+
+.auth-alert.is-success {
+    border-left-color: var(--gold-dark);
+    background-color: #F6F0E2;
+    color: #4A3B1C;
+}
+
+@keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Escenario 3D de formularios */
+.forms-3d-stage {
+    perspective: 1100px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    transform-origin: center top;
+    animation: formFlipIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-form[hidden] {
+    display: none;
+}
+
+@keyframes formFlipIn {
+    0% {
+        opacity: 0;
+        transform: rotateX(-8deg) translateY(14px) scale(0.985);
+    }
+    100% {
+        opacity: 1;
+        transform: rotateX(0deg) translateY(0) scale(1);
+    }
+}
+
+.form-heading h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2.15rem;
+    font-weight: 700;
+    color: var(--noir);
     line-height: 1.15;
-    color: #171615;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.45rem;
 }
 
-.auth-heading h1 em {
+.form-heading h1 em {
     font-style: italic;
-    color: #9A7638;
+    font-weight: 500;
 }
 
-.auth-heading p {
-    font-size: 0.92rem;
-    line-height: 1.65;
-    color: #6E6A63;
+.form-heading p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-muted);
 }
 
-/* --- Campos estilo Atelier (solo línea inferior) --- */
-.field-grid-2 {
+.form-grid-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0 1.5rem;
+    gap: 0.9rem;
 }
 
-.field-line {
-    margin-bottom: 1.65rem;
+.input-group-3d {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
 }
 
-.field-line label {
-    display: block;
-    font-size: 0.74rem;
+.input-group-3d label {
+    font-size: 0.68rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #4A4742;
-    margin-bottom: 0.35rem;
+    letter-spacing: 0.13em;
+    color: #3D3830;
 }
 
-.field-line .opt {
-    font-weight: 400;
-    text-transform: none;
-    letter-spacing: 0;
-    color: #8E8980;
-}
-
-.field-line input {
-    width: 100%;
-    padding: 0.65rem 0;
-    font-family: var(--font-body);
-    font-size: 0.96rem;
-    color: #171615;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid rgba(23, 22, 21, 0.24);
-    border-radius: 0;
-    outline: none;
-    transition: border-color 0.3s ease;
-}
-
-.field-line input::placeholder {
-    color: #ABA59B;
-    font-weight: 300;
-}
-
-.field-line input:focus {
-    border-bottom-color: #B89352;
-}
-
-.password-wrap {
+.input-field-wrap {
     position: relative;
     display: flex;
     align-items: center;
 }
 
-.password-wrap input {
-    padding-right: 2.2rem;
+.field-icon {
+    position: absolute;
+    left: 0.95rem;
+    color: #9A9082;
+    font-size: 0.86rem;
+    pointer-events: none;
+    transition: color 0.2s ease;
 }
 
-.toggle-pass {
+.input-field-wrap input {
+    width: 100%;
+    padding: 0.88rem 1rem;
+    border: 1px solid #DCD3C0;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    color: var(--noir);
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
+}
+
+.field-icon + input {
+    padding-left: 2.55rem;
+}
+
+.input-field-wrap input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 8px 20px rgba(197, 164, 103, 0.14), 0 0 0 3px rgba(197, 164, 103, 0.16);
+    transform: translateY(-1px);
+}
+
+.input-field-wrap:focus-within .field-icon {
+    color: var(--gold-dark);
+}
+
+.btn-toggle-pass {
     position: absolute;
-    right: 0;
+    right: 0.85rem;
     background: none;
     border: none;
-    color: #7D7870;
+    color: #8A8073;
     cursor: pointer;
     padding: 0.25rem;
-    display: inline-flex;
+    font-size: 0.92rem;
     transition: color 0.2s ease;
 }
 
-.toggle-pass:hover {
-    color: #171615;
+.btn-toggle-pass:hover {
+    color: var(--noir);
 }
 
-/* --- Botón principal --- */
-.btn-atelier {
-    width: 100%;
-    margin-top: 0.5rem;
-    padding: 1.05rem 1.5rem;
-    font-family: var(--font-body);
-    font-size: 0.82rem;
+/* Botón principal con efecto 3D y destello */
+.btn-submit-3d {
+    position: relative;
+    overflow: hidden;
+    margin-top: 0.4rem;
+    padding: 1rem 1.4rem;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #1E1D1A 0%, #11100E 100%);
+    color: #FAF8F5;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #F9F7F2;
-    background-color: #171615;
-    border: 1px solid #171615;
+    letter-spacing: 0.18em;
     cursor: pointer;
-    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    box-shadow: 0 12px 26px rgba(23, 22, 20, 0.24);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease;
 }
 
-.btn-atelier:hover {
-    background-color: #B89352;
-    border-color: #B89352;
-    color: #fff;
+.btn-submit-3d:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(23, 22, 20, 0.32);
+    background: linear-gradient(135deg, #2A2721 0%, #171614 100%);
 }
 
-.auth-footnote {
-    margin-top: 1.75rem;
-    font-size: 0.88rem;
-    color: #6E6A63;
+.btn-submit-3d:active:not(:disabled) {
+    transform: translateY(0);
 }
 
-.link-inline {
-    font: inherit;
-    font-weight: 600;
-    color: #171615;
+.btn-submit-3d:disabled {
+    opacity: 0.68;
+    cursor: wait;
+}
+
+.btn-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(226, 201, 146, 0.28), transparent);
+    transform: skewX(-22deg);
+    transition: left 0.65s ease;
+}
+
+.btn-submit-3d:hover .btn-shine {
+    left: 150%;
+}
+
+.auth-switch-hint {
+    text-align: center;
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    margin-top: 0.35rem;
+}
+
+.link-switch {
     background: none;
     border: none;
-    border-bottom: 1px solid #B89352;
-    padding: 0 0 1px;
-    margin-left: 0.25rem;
+    color: var(--noir);
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 0.83rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
     cursor: pointer;
+    margin-left: 0.25rem;
     transition: color 0.2s ease;
 }
 
-.link-inline:hover {
-    color: #9A7638;
+.link-switch:hover {
+    color: var(--gold-dark);
 }
 
-/* --- Avisos integrados --- */
-.auth-mensaje {
-    display: none;
-    margin-bottom: 1.5rem;
-    padding: 0.85rem 1rem;
-    font-size: 0.88rem;
-    line-height: 1.5;
-    border-left: 3px solid transparent;
-}
-
-.auth-mensaje.error {
-    display: block;
-    background-color: #FDF2F2;
-    color: #9B2C2C;
-    border-left-color: #C53030;
-}
-
-.auth-mensaje.exito {
-    display: block;
-    background-color: #F2F8F4;
-    color: #22543D;
-    border-left-color: #2F855A;
-}
-
-/* --- Responsive --- */
-@media (max-width: 900px) {
-    .auth-layout {
+/* ==========================================================
+   RESPONSIVIDAD (TABLET Y MÓVIL)
+   ========================================================== */
+@media (max-width: 960px) {
+    .auth-universe {
         grid-template-columns: 1fr;
     }
 
-    .auth-visual {
-        min-height: 190px;
-        padding: 1rem;
+    .stage-3d {
+        padding: 2.2rem 1.25rem 2.6rem;
+        min-height: 360px;
     }
 
-    .auth-visual-frame {
-        padding: 1.25rem;
+    .mirror-3d-wrapper {
+        max-width: 340px;
     }
 
-    .auth-quote {
-        font-size: 1.15rem;
-        margin-bottom: 0.75rem;
+    .mirror-frame {
+        height: 320px;
+        border-radius: 170px 170px 16px 16px;
     }
 
-    .auth-panel {
-        padding-top: 1.5rem;
+    .float-pill--top {
+        left: 10px;
+        top: 14px;
+    }
+
+    .float-pill--side {
+        display: none;
+    }
+
+    .quote-3d-card {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        margin-top: -48px;
+        transform: translateZ(30px);
+    }
+
+    .auth-console {
+        padding: 2rem 1.35rem 3rem;
     }
 }
 
-@media (max-width: 520px) {
-    .field-grid-2 {
+@media (max-width: 480px) {
+    .form-grid-2 {
         grid-template-columns: 1fr;
-        gap: 0;
+    }
+
+    .form-heading h1 {
+        font-size: 1.85rem;
     }
 }

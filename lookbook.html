@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/lookbook.css">
+    <link rel="stylesheet" href="css/lookbook-dinamico.css">
     <link rel="icon" type="image/png" href="img/logo2.png">
     <title>Lookbook | YADY ESTUDIO</title>
 </head>
@@ -90,279 +91,28 @@
         <section class="lookbook-intro" id="lookbook">
             <span class="section-eyebrow">Curaduría de estilo</span>
             <h3>Nuestro Lookbook</h3>
-            <p>Filtra por especialidad, guarda las referencias que más te gusten y cotiza directamente con nuestro equipo.</p>
+            <p>Filtra por especialidad, explora trabajos reales de nuestro estudio y agenda el estilo que más te guste.</p>
         </section>
 
-        <!-- Menú de Filtros Moderno (Sticky Glass Dock) -->
-        <div class="lookbook-nav-wrapper">
-            <div class="lookbook-filtros" role="group" aria-label="Filtrar looks por categoría">
-                <span class="filter-indicator" aria-hidden="true"></span>
-                <button type="button" class="filter-btn" data-filter="todos" aria-pressed="true">Todos</button>
-                <button type="button" class="filter-btn" data-filter="cabello" aria-pressed="false">Cabello</button>
-                <button type="button" class="filter-btn" data-filter="coloracion" aria-pressed="false">Coloración</button>
-                <button type="button" class="filter-btn" data-filter="maquillaje" aria-pressed="false">Maquillaje</button>
-                <button type="button" class="filter-btn" data-filter="unas" aria-pressed="false">Uñas</button>
-                <button type="button" class="filter-btn filter-btn--fav" data-filter="favoritos" aria-pressed="false">
-                    <i class="fa-solid fa-heart" aria-hidden="true"></i> Guardados
+        <!-- Galería dinámica conectada a la base de datos -->
+        <div id="lookbook-dinamico"></div>
+
+        <!-- Visor ampliado al hacer clic en una fotografía -->
+        <div class="lb-lightbox" id="lb-lightbox" hidden>
+            <div class="lb-lightbox-card">
+                <button type="button" class="lb-lightbox-close" id="lb-lightbox-close" aria-label="Cerrar">
+                    <i class="fa-solid fa-xmark"></i>
                 </button>
+                <img id="lb-modal-img" src="img/salon.jpg" alt="Detalle del estilo">
+                <div class="lb-lightbox-info">
+                    <span class="lb-servicio-tag" id="lb-modal-cat">Categoría</span>
+                    <h3 class="lb-title" id="lb-modal-titulo">Nombre del estilo</h3>
+                    <p class="lb-desc" id="lb-modal-desc"></p>
+                    <a href="contacto.html#reservar" id="lb-modal-cta" class="lb-btn-quiero">
+                        <i class="fa-regular fa-calendar-check"></i> Quiero este estilo
+                    </a>
+                </div>
             </div>
-        </div>
-
-        <p class="visually-hidden" id="lookbook-estado" aria-live="polite"></p>
-
-        <!-- Galería -->
-        <section class="lookbook-galeria" id="gallery" aria-label="Galería de looks">
-
-            <article class="look" data-id="look-1" data-category="cabello" data-title="Elegancia natural"
-                    data-detail="Una referencia para encontrar un peinado versátil que combine con tu personalidad y resalte la textura natural de tu cabello.">
-                <div class="look-media-wrap">
-                    <span class="look-badge">Cabello</span>
-                    <button type="button" class="look-fav" aria-label="Guardar Elegancia natural en favoritos" aria-pressed="false">
-                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" class="look-media" aria-label="Ver Elegancia natural en grande">
-                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=85" alt="Inspiración de peinado" loading="lazy">
-                        <span class="look-overlay" aria-hidden="true">
-                            <span class="look-zoom-pill"><i class="fa-solid fa-expand"></i> Vista rápida</span>
-                        </span>
-                    </button>
-                </div>
-                <div class="look-body">
-                    <div class="look-header">
-                        <h4>Elegancia natural</h4>
-                        <span class="look-index">01</span>
-                    </div>
-                    <p>Un estilo versátil para ocasiones especiales o para todos los días.</p>
-                    <a class="look-consulta" href="https://wa.me/527153050047" target="_blank" rel="noopener noreferrer">
-                        <span>Consultar precio</span>
-                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="look" data-id="look-2" data-category="coloracion" data-title="Color y luminosidad"
-                    data-detail="Explora opciones de iluminación y consulta con tu estilista qué tonos aportan mayor brillo y dimensión a tu rostro.">
-                <div class="look-media-wrap">
-                    <span class="look-badge">Coloración</span>
-                    <button type="button" class="look-fav" aria-label="Guardar Color y luminosidad en favoritos" aria-pressed="false">
-                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" class="look-media" aria-label="Ver Color y luminosidad en grande">
-                        <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=800&q=85" alt="Inspiración de cabello y color" loading="lazy">
-                        <span class="look-overlay" aria-hidden="true">
-                            <span class="look-zoom-pill"><i class="fa-solid fa-expand"></i> Vista rápida</span>
-                        </span>
-                    </button>
-                </div>
-                <div class="look-body">
-                    <div class="look-header">
-                        <h4>Color y luminosidad</h4>
-                        <span class="look-index">02</span>
-                    </div>
-                    <p>Ideas para renovar tu imagen y explorar nuevos tonos.</p>
-                    <a class="look-consulta" href="https://wa.me/527153050047" target="_blank" rel="noopener noreferrer">
-                        <span>Consultar precio</span>
-                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="look" data-id="look-3" data-category="maquillaje" data-title="Soft glam"
-                data-detail="Una inspiración de maquillaje luminoso con acabado aterciopelado, ideal para eventos sociales y sesiones fotográficas.">
-                <div class="look-media-wrap">
-                    <span class="look-badge">Maquillaje</span>
-                    <button type="button" class="look-fav" aria-label="Guardar Soft glam en favoritos" aria-pressed="false">
-                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" class="look-media" aria-label="Ver Soft glam en grande">
-                        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=85" alt="Inspiración de belleza y maquillaje" loading="lazy">
-                        <span class="look-overlay" aria-hidden="true">
-                            <span class="look-zoom-pill"><i class="fa-solid fa-expand"></i> Vista rápida</span>
-                        </span>
-                    </button>
-                </div>
-                <div class="look-body">
-                    <div class="look-header">
-                        <h4>Soft glam</h4>
-                        <span class="look-index">03</span>
-                    </div>
-                    <p>Una propuesta delicada para resaltar tu estilo personal.</p>
-                    <a class="look-consulta" href="https://wa.me/527153050047" target="_blank" rel="noopener noreferrer">
-                        <span>Consultar precio</span>
-                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="look" data-id="look-4" data-category="cabello" data-title="Estilo moderno"
-                data-detail="Descubre cortes y peinados con movimiento diseñados para proyectar frescura y sofisticación sin esfuerzo.">
-                <div class="look-media-wrap">
-                    <span class="look-badge">Cabello</span>
-                    <button type="button" class="look-fav" aria-label="Guardar Estilo moderno en favoritos" aria-pressed="false">
-                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" class="look-media" aria-label="Ver Estilo moderno en grande">
-                        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=85" alt="Inspiración para un cambio de look" loading="lazy">
-                        <span class="look-overlay" aria-hidden="true">
-                            <span class="look-zoom-pill"><i class="fa-solid fa-expand"></i> Vista rápida</span>
-                        </span>
-                    </button>
-                </div>
-                <div class="look-body">
-                    <div class="look-header">
-                        <h4>Estilo moderno</h4>
-                        <span class="look-index">04</span>
-                    </div>
-                    <p>Una idea fresca para renovar tu peinado.</p>
-                    <a class="look-consulta" href="https://wa.me/527153050047" target="_blank" rel="noopener noreferrer">
-                        <span>Consultar precio</span>
-                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="look" data-id="look-5" data-category="coloracion" data-title="Reflejos naturales"
-                     data-detail="Consulta las posibilidades de coloración sutil y los tratamientos de hidratación recomendados para mantener el brillo.">
-                <div class="look-media-wrap">
-                    <span class="look-badge">Coloración</span>
-                    <button type="button" class="look-fav" aria-label="Guardar Reflejos naturales en favoritos" aria-pressed="false">
-                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" class="look-media" aria-label="Ver Reflejos naturales en grande">
-                        <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=85" alt="Inspiración de cabello" loading="lazy">
-                        <span class="look-overlay" aria-hidden="true">
-                            <span class="look-zoom-pill"><i class="fa-solid fa-expand"></i> Vista rápida</span>
-                        </span>
-                    </button>
-                </div>
-                <div class="look-body">
-                    <div class="look-header">
-                        <h4>Reflejos naturales</h4>
-                        <span class="look-index">05</span>
-                    </div>
-                    <p>Inspírate con tonos y combinaciones para tu cabello.</p>
-                    <a class="look-consulta" href="https://wa.me/527153050047" target="_blank" rel="noopener noreferrer">
-                        <span>Consultar precio</span>
-                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="look" data-id="look-6" data-category="maquillaje" data-title="Glamour contemporáneo"
-                    data-detail="Una propuesta editorial con mirada definida y piel radiante para destacar en tu próxima ocasión especial.">
-                <div class="look-media-wrap">
-                    <span class="look-badge">Maquillaje</span>
-                    <button type="button" class="look-fav" aria-label="Guardar Glamour contemporáneo en favoritos" aria-pressed="false">
-                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" class="look-media" aria-label="Ver Glamour contemporáneo en grande">
-                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85" alt="Inspiración de estilo personal" loading="lazy">
-                        <span class="look-overlay" aria-hidden="true">
-                            <span class="look-zoom-pill"><i class="fa-solid fa-expand"></i> Vista rápida</span>
-                        </span>
-                    </button>
-                </div>
-                <div class="look-body">
-                    <div class="look-header">
-                        <h4>Glamour contemporáneo</h4>
-                        <span class="look-index">06</span>
-                    </div>
-                    <p>Una referencia de estilo para tu próxima ocasión especial.</p>
-                    <a class="look-consulta" href="https://wa.me/527153050047" target="_blank" rel="noopener noreferrer">
-                        <span>Consultar precio</span>
-                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="look" data-id="look-7" data-category="unas" data-title="Manicura elegante"
-                data-detail="Inspírate con propuestas de manicura minimalista y acabados pulidos que elevan cualquier outfit.">
-                <div class="look-media-wrap">
-                    <span class="look-badge">Uñas</span>
-                    <button type="button" class="look-fav" aria-label="Guardar Manicura elegante en favoritos" aria-pressed="false">
-                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" class="look-media" aria-label="Ver Manicura elegante en grande">
-                        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85" alt="Inspiración de manicura" loading="lazy">
-                        <span class="look-overlay" aria-hidden="true">
-                            <span class="look-zoom-pill"><i class="fa-solid fa-expand"></i> Vista rápida</span>
-                        </span>
-                    </button>
-                </div>
-                <div class="look-body">
-                    <div class="look-header">
-                        <h4>Manicura elegante</h4>
-                        <span class="look-index">07</span>
-                    </div>
-                    <p>Diseños para completar tu estilo con un toque especial.</p>
-                    <a class="look-consulta" href="https://wa.me/527153050047" target="_blank" rel="noopener noreferrer">
-                        <span>Consultar precio</span>
-                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="look" data-id="look-8" data-category="unas" data-title="Detalles delicados"
-                data-detail="Encuentra inspiración en arte sutil, tonos nude y texturas modernas diseñadas a detalle.">
-                <div class="look-media-wrap">
-                    <span class="look-badge">Uñas</span>
-                    <button type="button" class="look-fav" aria-label="Guardar Detalles delicados en favoritos" aria-pressed="false">
-                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" class="look-media" aria-label="Ver Detalles delicados en grande">
-                        <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=85" alt="Ideas de diseño de uñas" loading="lazy">
-                        <span class="look-overlay" aria-hidden="true">
-                            <span class="look-zoom-pill"><i class="fa-solid fa-expand"></i> Vista rápida</span>
-                        </span>
-                    </button>
-                </div>
-                <div class="look-body">
-                    <div class="look-header">
-                        <h4>Detalles delicados</h4>
-                        <span class="look-index">08</span>
-                    </div>
-                    <p>Inspiración para elegir colores, acabados y diseños.</p>
-                    <a class="look-consulta" href="https://wa.me/527153050047" target="_blank" rel="noopener noreferrer">
-                        <span>Consultar precio</span>
-                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-
-            <article class="look" data-id="look-9" data-category="cabello" data-title="Tu nueva versión"
-                data-detail="Guarda esta referencia y coméntala con tu estilista para adaptar el largo y volumen a tus facciones.">
-                <div class="look-media-wrap">
-                    <span class="look-badge">Cabello</span>
-                    <button type="button" class="look-fav" aria-label="Guardar Tu nueva versión en favoritos" aria-pressed="false">
-                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" class="look-media" aria-label="Ver Tu nueva versión en grande">
-                        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=800&q=85" alt="Inspiración para un look femenino" loading="lazy">
-                        <span class="look-overlay" aria-hidden="true">
-                            <span class="look-zoom-pill"><i class="fa-solid fa-expand"></i> Vista rápida</span>
-                        </span>
-                    </button>
-                </div>
-                <div class="look-body">
-                    <div class="look-header">
-                        <h4>Tu nueva versión</h4>
-                        <span class="look-index">09</span>
-                    </div>
-                    <p>Encuentra referencias para crear un estilo que te represente.</p>
-                    <a class="look-consulta" href="https://wa.me/527153050047" target="_blank" rel="noopener noreferrer">
-                        <span>Consultar precio</span>
-                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </article>
-
-        </section>
-
-        <!-- Estado vacío -->
-        <div class="lookbook-vacio" id="lookbook-vacio" hidden>
-            <i class="fa-regular fa-heart" aria-hidden="true"></i>
-            <p id="lookbook-vacio-texto">Aún no has guardado looks en tus favoritos. Toca el corazón en cualquier estilo para guardarlo aquí.</p>
-            <button type="button" class="btn-reset-filter" id="btnResetFilter">Ver todos los estilos</button>
         </div>
 
         <!-- Cierre Editorial -->
@@ -444,6 +194,6 @@
     <script src="js/modernizr.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/navbar.js" defer></script>
-    <script src="js/lookbook.js" defer></script>
+    <script src="js/lookbook-dinamico.js" defer></script>
 </body>
 </html>
