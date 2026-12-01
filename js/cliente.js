@@ -555,5 +555,19 @@
         }
     });
 
+    // Mostrar / ocultar contraseña en los campos de perfil
+    document.querySelectorAll(".btn-toggle-pass").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const input = btn.closest(".pass-field-wrap")?.querySelector("input");
+            if (!input) return;
+
+            const mostrar = input.type === "password";
+            input.type = mostrar ? "text" : "password";
+            btn.innerHTML = mostrar
+                ? '<i class="fa-regular fa-eye-slash"></i>'
+                : '<i class="fa-regular fa-eye"></i>';
+        });
+    });
+
     cargarTodo();
 })();

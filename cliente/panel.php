@@ -240,15 +240,25 @@ $cliCorreo = htmlspecialchars($_SESSION['usuario']['correo'] ?? '', ENT_QUOTES, 
                             <p class="sub-legend">Cambiar contraseña (deja en blanco si no deseas modificarla)</p>
 
                             <div class="form-row-2">
-                                <div class="field">
-                                    <label for="cp-pass-actual">Contraseña actual</label>
-                                    <input type="password" id="cp-pass-actual" placeholder="••••••••">
-                                </div>
-                                <div class="field">
-                                    <label for="cp-pass-nueva">Nueva contraseña (mín. 6 caracteres)</label>
-                                    <input type="password" id="cp-pass-nueva" placeholder="••••••••">
+                            <div class="field">
+                                <label for="cp-pass-actual">Contraseña actual</label>
+                                <div class="pass-field-wrap">
+                                    <input type="password" id="cp-pass-actual" placeholder="••••••••" autocomplete="current-password">
+                                    <button type="button" class="btn-toggle-pass" aria-label="Mostrar u ocultar contraseña actual">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
                                 </div>
                             </div>
+                            <div class="field">
+                                <label for="cp-pass-nueva">Nueva contraseña (mín. 6 caracteres)</label>
+                                <div class="pass-field-wrap">
+                                    <input type="password" id="cp-pass-nueva" minlength="6" placeholder="••••••••" autocomplete="new-password">
+                                    <button type="button" class="btn-toggle-pass" aria-label="Mostrar u ocultar nueva contraseña">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
 
                             <div class="form-end">
                                 <button type="submit" class="btn-primary-sm">Guardar cambios</button>
