@@ -1,235 +1,195 @@
-(() => {
-    "use strict";
+import {
+    supabase,
+    WHATSAPP_NUM,
+    HORAS_DOMINGO,
+    hoyISO,
+    obtenerSesionYPerfil,
+    obtenerServiciosActivos,
+    obtenerHorasOcupadas,
+    poblarOpcionesHora,
+} from './supabase.js';
 
-    const formCita = document.querySelector("#form-cita, .booking-form, form");
-    if (!formCita) return;
+const formCita = document.getElementById('form-cita');
+if (formCita) {
+    const inputNombre = document.getElementById('cita-nombre');
+    const inputTelefono = document.getElementById('cita-telefono');
+    const inputCorreo = document.getElementById('cita-correo');
+    const selectServicio = document.getElementById('cita-servicio');
+    const selectEstilista = document.getElementById('cita-estilista');
+    const selectModalidad = document.getElementById('cita-modalidad');
+    const inputFecha = document.getElementById('cita-fecha');
+    const selectHora = document.getElementById('cita-hora');
+    const inputNotas = document.getElementById('cita-notas');
+    const feedbackBox = document.getElementById('cita-mensaje');
 
-    const inputNombre    = formCita.querySelector('#cita-nombre, #nombre, [name="nombre"]');
-    const inputTelefono  = formCita.querySelector('#cita-telefono, #telefono, [name="telefono"]');
-    const inputCorreo    = formCita.querySelector('#cita-correo, #correo, [name="correo"]');
-    const selectServicio = formCita.querySelector('#cita-servicio, #servicio, [name="servicio"]');
-    const selectEstilista= formCita.querySelector('#cita-estilista, #estilista, [name="estilista"]');
-    const selectModalidad= formCita.querySelector('#cita-modalidad, #modalidad, [name="modalidad"]');
-    const inputFecha     = formCita.querySelector('#cita-fecha, #fecha, [name="fecha"]');
-    const selectHora     = formCita.querySelector('#cita-hora, #hora, [name="hora"]');
-    const inputNotas     = formCita.querySelector('#cita-notas, #notas, [name="notas"]');
-    const feedbackBox    = document.getElementById("cita-feedback") || document.getElementById("form-mensaje");
+    let usuarioIdActual = null;
 
-    const HORAS_SEMANA = [
-        "10:00 AM", "11:00 AM", "12:00 PM", "01:00 PM", "02:00 PM",
-        "03:00 PM", "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM"
-    ];
-    const HORAS_DOMINGO = [
-        "11:00 AM", "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM", "05:00 PM"
-    ];
-
-    const convertirHora24 = (etiqueta) => {
-        const [tiempo, periodo] = etiqueta.split(" ");
-        let [h, m] = tiempo.split(":").map(Number);
-        if (periodo === "PM" && h !== 12) h += 12;
-        if (periodo === "AM" && h === 12) h = 0;
-        return h * 60 + m;
-    };
-
-    const mostrarMensaje = (texto, tipo = "exito") => {
-        if (!feedbackBox) {
-            alert(texto);
-            return;
-        }
+    const mostrarMensaje = (texto, tipo = 'exito') => {
+        if (!feedbackBox) return;
         feedbackBox.hidden = false;
         feedbackBox.textContent = texto;
-        feedbackBox.style.padding = "0.9rem 1.1rem";
-        feedbackBox.style.marginTop = "1rem";
-        feedbackBox.style.borderRadius = "4px";
-        feedbackBox.style.fontSize = "0.88rem";
-        if (tipo === "error") {
-            feedbackBox.style.backgroundColor = "#FEE2E2";
-            feedbackBox.style.color = "#991B1B";
-            feedbackBox.style.border = "1px solid #FCA5A5";
-        } else {
-            feedbackBox.style.backgroundColor = "#DCFCE7";
-            feedbackBox.style.color = "#166534";
-            feedbackBox.style.border = "1px solid #86EFAC";
-        }
+        feedbackBox.className =
+            tipo === 'error'
+                ? 'mb-4 p-3.5 rounded text-sm border bg-red-50 text-red-800 border-red-200'
+                : 'mb-4 p-3.5 rounded text-sm border bg-emerald-50 text-emerald-800 border-emerald-200';
     };
 
-    // 1. Cargar servicios reales desde MySQL
     const cargarServiciosBD = async () => {
         if (!selectServicio) return;
         try {
-            const res = await fetch("api/catalogo.php");
-            if (!res.ok) return;
-            const data = await res.json();
-            if (!data.ok || !Array.isArray(data.servicios) || !data.servicios.length) return;
-
+            const servicios = await obtenerServiciosActivos();
+            if (!servicios.length) return;
             selectServicio.innerHTML =
-                `<option value="">Selecciona un servicio...</option>` +
-                data.servicios
+                '<option value="">Selecciona un servicio...</option>' +
+                servicios
                     .map((s) => {
                         const tarifa = Number(s.es_valoracion)
-                            ? "Previa valoración"
-                            : `Desde $${Number(s.precio).toLocaleString("es-MX")} MXN`;
+                            ? 'Previa valoración'
+                            : `Desde $${Number(s.precio).toLocaleString('es-MX')} MXN`;
                         return `<option value="${s.clave}" data-nombre="${s.nombre} — ${tarifa}">${s.nombre} — ${tarifa}</option>`;
                     })
-                    .join("");
+                    .join('');
         } catch {}
     };
 
-    // 2. Consultar horarios ocupados en vivo
-    const actualizarHorariosDisponibles = async () => {
-        if (!inputFecha || !selectHora) return;
+    const actualizarDisponibilidad = () =>
+        poblarOpcionesHora(selectHora, inputFecha?.value, selectEstilista?.value || 'Sin preferencia');
 
-        const fecha = inputFecha.value;
-        const estilista = selectEstilista?.value || "Sin preferencia";
-        const horaPrevia = selectHora.value;
+    const autocompletarSesion = async () => {
+        try {
+            const auth = await obtenerSesionYPerfil();
+            if (!auth?.perfil) return;
+            const p = auth.perfil;
+            usuarioIdActual = p.id;
+            if (inputNombre && !inputNombre.value) {
+                inputNombre.value = `${p.nombre || ''} ${p.apellido_paterno || ''} ${p.apellido_materno || ''}`.trim();
+            }
+            if (inputTelefono && !inputTelefono.value && p.numero_telefono) {
+                inputTelefono.value = p.numero_telefono;
+            }
+            if (inputCorreo && !inputCorreo.value && p.correo_electronico) {
+                inputCorreo.value = p.correo_electronico;
+            }
+        } catch {}
+    };
 
-        if (!fecha) {
-            selectHora.innerHTML = `<option value="">Selecciona primero una fecha...</option>`;
+    inputNombre?.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\d/g, '');
+    });
+    inputTelefono?.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+    });
+    inputFecha?.addEventListener('change', actualizarDisponibilidad);
+    selectEstilista?.addEventListener('change', actualizarDisponibilidad);
+
+    formCita.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const optServ = selectServicio?.options[selectServicio.selectedIndex];
+        const nombre_cliente = inputNombre?.value.trim() || '';
+        const telefono = inputTelefono?.value.replace(/\D/g, '') || '';
+        const correo = inputCorreo?.value.trim() || '';
+        const servicio_clave = selectServicio?.value || '';
+        const servicio_nombre = optServ?.dataset.nombre || optServ?.textContent || servicio_clave;
+        const estilista = selectEstilista?.value || 'Sin preferencia';
+        const modalidad = selectModalidad?.value || 'En sucursal (Centro)';
+        const fecha = inputFecha?.value || '';
+        const hora = selectHora?.value || '';
+        const notas = inputNotas?.value.trim() || '';
+
+        if (!nombre_cliente || telefono.length !== 10 || !servicio_clave || !fecha || !hora) {
+            mostrarMensaje('Completa nombre, teléfono de 10 dígitos, servicio, fecha y hora.', 'error');
+            return;
+        }
+        if (fecha < hoyISO()) {
+            mostrarMensaje('No puedes agendar en una fecha pasada.', 'error');
             return;
         }
 
-        selectHora.disabled = true;
-        selectHora.innerHTML = `<option value="">Verificando disponibilidad...</option>`;
-
-        const [anio, mes, dia] = fecha.split("-").map(Number);
-        const esDomingo = new Date(anio, mes - 1, dia).getDay() === 0;
-        const listaHoras = esDomingo ? HORAS_DOMINGO : HORAS_SEMANA;
-
-        let ocupadas = [];
-        try {
-            const res = await fetch(
-                `api/citas.php?accion=disponibilidad&fecha=${encodeURIComponent(fecha)}&estilista=${encodeURIComponent(estilista)}`
-            );
-            const data = await res.json();
-            if (data.ok && Array.isArray(data.horas_ocupadas)) {
-                ocupadas = data.horas_ocupadas;
-            }
-        } catch {}
-
-        const ahora = new Date();
-        const hoyStr = `${ahora.getFullYear()}-${String(ahora.getMonth() + 1).padStart(2, "0")}-${String(ahora.getDate()).padStart(2, "0")}`;
-        const minutosActuales = ahora.getHours() * 60 + ahora.getMinutes();
-
-        const encabezado = esDomingo
-            ? "Selecciona hora (Domingo: 11:00 AM - 5:00 PM)..."
-            : "Selecciona horario preferido...";
-
-        selectHora.innerHTML =
-            `<option value="">${encabezado}</option>` +
-            listaHoras
-                .map((h) => {
-                    const yaPaso = fecha === hoyStr && convertirHora24(h) <= minutosActuales;
-                    const estaOcupada = ocupadas.includes(h);
-                    const bloqueada = yaPaso || estaOcupada;
-                    const etiqueta = estaOcupada ? `${h} — Ocupado` : yaPaso ? `${h} — No disponible` : h;
-                    return `<option value="${h}" ${bloqueada ? "disabled" : ""}>${etiqueta}</option>`;
-                })
-                .join("");
-
-        selectHora.disabled = false;
-
-        if (horaPrevia && !ocupadas.includes(horaPrevia)) {
-            const opt = Array.from(selectHora.options).find((o) => o.value === horaPrevia && !o.disabled);
-            if (opt) selectHora.value = horaPrevia;
+        const [anio, mes, dia] = fecha.split('-').map(Number);
+        if (new Date(anio, mes - 1, dia).getDay() === 0 && !HORAS_DOMINGO.includes(hora)) {
+            mostrarMensaje('Los domingos nuestro horario de atención es de 11:00 AM a 5:00 PM.', 'error');
+            return;
         }
-    };
-
-    // 3. Autocompletar datos si hay sesión iniciada
-    const autocompletarSesion = async () => {
-        try {
-            const res = await fetch("api/auth.php?accion=sesion");
-            const data = await res.json();
-            if (data.usuario) {
-                const u = data.usuario;
-                if (inputNombre && !inputNombre.value) {
-                    inputNombre.value = `${u.nombre || ""} ${u.apellidos || ""}`.trim();
-                }
-                if (inputTelefono && !inputTelefono.value && u.telefono) {
-                    inputTelefono.value = u.telefono;
-                }
-                if (inputCorreo && !inputCorreo.value && u.correo) {
-                    inputCorreo.value = u.correo;
-                }
-            }
-        } catch {}
-    };
-
-    // 4. Validaciones de entrada y envío al servidor
-    inputNombre?.addEventListener("input", (e) => {
-        e.target.value = e.target.value.replace(/\d/g, "");
-    });
-
-    inputTelefono?.addEventListener("input", (e) => {
-        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
-    });
-
-    inputFecha?.addEventListener("change", actualizarHorariosDisponibles);
-    selectEstilista?.addEventListener("change", actualizarHorariosDisponibles);
-
-    formCita.addEventListener("submit", async (e) => {
-        e.preventDefault();
-
-        const optServ = selectServicio?.options[selectServicio.selectedIndex];
-        const payload = {
-            nombre_cliente: inputNombre?.value.trim() || "",
-            telefono: inputTelefono?.value.trim() || "",
-            correo: inputCorreo?.value.trim() || "",
-            servicio_clave: selectServicio?.value || "",
-            servicio_nombre: optServ?.dataset.nombre || optServ?.textContent || "",
-            estilista: selectEstilista?.value || "Sin preferencia",
-            modalidad: selectModalidad?.value || "En sucursal (Centro)",
-            fecha: inputFecha?.value || "",
-            hora: selectHora?.value || "",
-            notas: inputNotas?.value.trim() || ""
-        };
 
         try {
-            const res = await fetch("api/citas.php?accion=crear", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload)
-            });
-            const data = await res.json();
-
-            if (!res.ok || data.ok === false) {
-                mostrarMensaje(data.error || "No se pudo registrar la cita.", "error");
-                await actualizarHorariosDisponibles();
+            const ocupadas = await obtenerHorasOcupadas(fecha, estilista);
+            if (ocupadas.includes(hora)) {
+                mostrarMensaje('Ese horario acaba de ser reservado. Selecciona otra hora disponible.', 'error');
+                await actualizarDisponibilidad();
                 return;
             }
 
+            const { error } = await supabase.from('citas').insert({
+                usuario_id: usuarioIdActual,
+                nombre_cliente,
+                telefono,
+                correo,
+                servicio_clave,
+                servicio_nombre,
+                estilista,
+                modalidad,
+                fecha,
+                hora,
+                notas,
+                estado: 'PENDIENTE',
+            });
+            if (error) throw error;
+
             mostrarMensaje(
-                `¡Reservación registrada para el ${payload.fecha} a las ${payload.hora}! Te esperamos en YADY ESTUDIO.`,
-                "exito"
+                `¡Reservación registrada para el ${fecha} a las ${hora}! Te esperamos en YADY ESTUDIO.`,
+                'exito'
             );
-            if (selectHora) selectHora.value = "";
-            if (inputNotas) inputNotas.value = "";
-            await actualizarHorariosDisponibles();
-        } catch {
-            mostrarMensaje("Error de conexión con el servidor. Verifica que WAMP esté activo.", "error");
+            if (selectHora) selectHora.value = '';
+            if (inputNotas) inputNotas.value = '';
+            await actualizarDisponibilidad();
+        } catch (err) {
+            mostrarMensaje(err.message || 'No se pudo registrar la cita en Supabase.', 'error');
         }
     });
 
-    // Arranque inicial
+    document.getElementById('btn-cita-whatsapp')?.addEventListener('click', () => {
+        const nombre = inputNombre?.value.trim() || 'Clienta';
+        const optServ = selectServicio?.options[selectServicio.selectedIndex];
+        const servicio = optServ?.value ? optServ.textContent : 'Asesoría de servicio';
+        const fecha = inputFecha?.value || 'Por definir';
+        const hora = selectHora?.value || 'Por definir';
+        const estilista = selectEstilista?.value || 'Sin preferencia';
+        const modalidad = selectModalidad?.value || 'En sucursal (Centro)';
+        const notas = inputNotas?.value.trim();
+
+        const mensaje = [
+            `Hola YADY ESTUDIO, soy ${nombre} y me gustaría solicitar una cita:`,
+            `• Servicio: ${servicio}`,
+            `• Especialista: ${estilista}`,
+            `• Modalidad: ${modalidad}`,
+            `• Fecha y hora: ${fecha} (${hora})`,
+            notas ? `• Notas: ${notas}` : '',
+        ]
+            .filter(Boolean)
+            .join('\n');
+
+        window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(mensaje)}`, '_blank', 'noopener,noreferrer');
+    });
+
     (async () => {
         await cargarServiciosBD();
         await autocompletarSesion();
 
         const params = new URLSearchParams(window.location.search);
-        const servUrl = params.get("servicio");
+        const servUrl = params.get('servicio');
         if (servUrl && selectServicio) {
             selectServicio.value = servUrl;
-            const estiloElegido = params.get("estilo");
-            const inputNotas = document.getElementById("notas");
+            const estiloElegido = params.get('estilo');
             if (estiloElegido && inputNotas && !inputNotas.value) {
                 inputNotas.value = `Estilo de referencia del Lookbook: ${estiloElegido}`;
             }
         }
 
         if (inputFecha) {
-            const hoy = new Date().toISOString().split("T")[0];
+            const hoy = hoyISO();
             inputFecha.min = hoy;
             if (!inputFecha.value) inputFecha.value = hoy;
-            await actualizarHorariosDisponibles();
+            await actualizarDisponibilidad();
         }
     })();
-})();
+}

@@ -1,50 +1,26 @@
-(() => {
-    "use strict";
+import {
+    supabase,
+    WHATSAPP_NUM,
+    esc,
+    normalizar,
+    resolverImg,
+    mostrarToast,
+    obtenerSesionYPerfil,
+} from './supabase.js';
 
-    const BASE_FAVS_KEY = "yadi_lookbook_favoritos";
+const contenedor = document.getElementById('lookbook-dinamico');
+if (contenedor) {
+    const BASE_FAVS_KEY = 'yadi_lookbook_favoritos';
     let favsStorageKey = `${BASE_FAVS_KEY}_guest`;
+    let estilos = [];
+    let filtrados = [];
     let favoritos = [];
-    let filtroActual = "todos";
+    let categoriaActual = 'todos';
+    let modalIdx = 0;
 
-    const toast = document.getElementById("lookbook-toast") || document.getElementById("toast");
-    let toastTimer = null;
-
-    const mostrarToast = (mensaje) => {
-        if (!toast) return;
-        toast.textContent = mensaje;
-        toast.classList.add("is-visible");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2400);
-    };
-
-    const normalizar = (txt) =>
-        String(txt || "")
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .trim();
-
-    // 1. Obtener el ID del usuario activo desde PHP
-    const detectarUsuarioSesion = async () => {
+    const leerFavoritos = () => {
         try {
-            const res = await fetch("api/cliente.php?accion=resumen", { cache: "no-store" });
-            if (res.ok) {
-                const data = await res.json();
-                if (data.ok && data.perfil?.id) {
-                    favsStorageKey = `${BASE_FAVS_KEY}_${data.perfil.id}`;
-                    return;
-                }
-            }
-        } catch {}
-
-        favsStorageKey = `${BASE_FAVS_KEY}_guest`;
-    };
-
-    const sesionLista = detectarUsuarioSesion();
-
-    const cargarFavoritos = () => {
-        try {
-            const raw = JSON.parse(localStorage.getItem(favsStorageKey) || "[]");
+            const raw = JSON.parse(localStorage.getItem(favsStorageKey) || '[]');
             return Array.isArray(raw) ? raw : [];
         } catch {
             return [];
@@ -57,150 +33,205 @@
         } catch {}
     };
 
-    // 2. Detectar tarjetas y extraer sus datos para el panel de cliente
-    const cards = Array.from(
-        document.querySelectorAll(".look-card, .lookbook-card, .galeria-item, [data-look-id], [data-category]")
-    ).filter((el) => el.querySelector("img"));
+    const esFavorito = (id) => favoritos.some((f) => String(f.id) === String(id));
 
-    const obtenerDatosCard = (card, index) => {
-        const btn = card.querySelector(".btn-fav, .fav-btn, .look-fav, .btn-like, .js-fav-btn, [data-fav], button");
-        const id = String(
-            card.dataset.id ||
-            card.dataset.lookId ||
-            btn?.dataset.id ||
-            btn?.dataset.lookId ||
-            `look-${index + 1}`
-        );
-
-        const titulo =
-            card.dataset.title ||
-            card.dataset.titulo ||
-            card.querySelector("h3, h4")?.textContent.trim() ||
-            `Diseño #${index + 1}`;
-
-        const categoria =
-            card.dataset.category ||
-            card.dataset.categoria ||
-            card.querySelector(".look-cat, .look-tag, .badge, span")?.textContent.trim() ||
-            "Lookbook";
-
-        let servicio = card.dataset.servicio || card.dataset.service || "";
-        if (!servicio) {
-            const linkCita = card.querySelector('a[href*="servicio="]');
-            if (linkCita) {
-                try {
-                    const u = new URL(linkCita.href, window.location.origin);
-                    servicio = u.searchParams.get("servicio") || "";
-                } catch {}
-            }
-        }
-
-        const imgEl = card.querySelector("img");
-        const imgAttr = card.dataset.img || imgEl?.getAttribute("src") || "img/salon.jpg";
-
-        return {
-            id,
-            titulo,
-            categoria,
-            servicio: servicio || "corte-dama",
-            img: imgAttr
-        };
-    };
-
-    const esFavorito = (id) =>
-        favoritos.some((item) => {
-            const itemId = typeof item === "object" && item !== null ? String(item.id) : String(item);
-            return itemId === String(id);
-        });
-
-    const aplicarFiltros = () => {
-        const filtroNorm = normalizar(filtroActual);
-
-        cards.forEach((card, index) => {
-            const info = obtenerDatosCard(card, index);
-            const catCard = normalizar(card.dataset.category || card.dataset.categoria || info.categoria);
-
-            if (filtroNorm === "todos" || filtroNorm === "all") {
-                card.hidden = false;
-            } else if (filtroNorm.includes("guardado") || filtroNorm === "favoritos") {
-                card.hidden = !esFavorito(info.id);
-            } else {
-                card.hidden = catCard !== filtroNorm;
-            }
-        });
-    };
-
-    const actualizarUI = () => {
-        const total = favoritos.length;
-        document.querySelectorAll(".js-fav-count, #fav-count, #lookbook-fav-count").forEach((el) => {
-            el.textContent = String(total);
-        });
-
-        cards.forEach((card, index) => {
-            const info = obtenerDatosCard(card, index);
-            const activo = esFavorito(info.id);
-            const btn = card.querySelector(".btn-fav, .fav-btn, .look-fav, .btn-like, .js-fav-btn, [data-fav], button");
-            if (!btn) return;
-
-            btn.classList.toggle("is-active", activo);
-            btn.classList.toggle("is-liked", activo);
-            btn.setAttribute("aria-pressed", activo ? "true" : "false");
-
-            const icon = btn.querySelector("i");
-            if (icon && icon.classList.contains("fa-heart")) {
-                icon.classList.toggle("fa-solid", activo);
-                icon.classList.toggle("fa-regular", !activo);
-            }
-        });
-
-        aplicarFiltros();
-    };
-
-    // 3. Clic en el botón de corazón (espera a que la sesión esté lista)
-    cards.forEach((card, index) => {
-        const btnFav = card.querySelector(".btn-fav, .fav-btn, .look-fav, .btn-like, .js-fav-btn, [data-fav], button");
-        if (!btnFav) return;
-
-        btnFav.addEventListener("click", async (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-
-            await sesionLista;
-            favoritos = cargarFavoritos();
-
-            const info = obtenerDatosCard(card, index);
-            const idx = favoritos.findIndex((item) => {
-                const itemId = typeof item === "object" && item !== null ? String(item.id) : String(item);
-                return itemId === info.id;
+    const toggleFavorito = (item) => {
+        const idx = favoritos.findIndex((f) => String(f.id) === String(item.id));
+        if (idx >= 0) {
+            favoritos.splice(idx, 1);
+            mostrarToast('lookbook-toast', `"${item.titulo}" eliminado de tus favoritos`);
+        } else {
+            favoritos.push({
+                id: String(item.id),
+                titulo: item.titulo,
+                categoria: item.categoria || 'Lookbook',
+                servicio: item.servicio_clave || 'corte-dama',
+                img: item.imagen_url || 'img/salon.jpg',
             });
+            mostrarToast('lookbook-toast', `"${item.titulo}" guardado en tus looks favoritos`);
+        }
+        guardarFavoritos();
+        renderizar();
+        if (!document.getElementById('lb-lightbox')?.hidden && filtrados[modalIdx]) {
+            actualizarModal(modalIdx);
+        }
+    };
 
-            if (idx >= 0) {
-                favoritos.splice(idx, 1);
-                mostrarToast(`"${info.titulo}" eliminado de tus favoritos`);
-            } else {
-                favoritos.push(info);
-                mostrarToast(`"${info.titulo}" guardado en tus looks favoritos`);
-            }
+    const construirUrlCita = (item) => {
+        const params = new URLSearchParams();
+        if (item.servicio_clave) params.set('servicio', item.servicio_clave);
+        params.set('estilo', item.titulo);
+        return `contacto.html?${params.toString()}#reservar`;
+    };
 
-            guardarFavoritos();
-            actualizarUI();
+    const actualizarModal = (idx) => {
+        const item = filtrados[idx];
+        if (!item) return;
+        modalIdx = idx;
+
+        document.getElementById('lb-modal-img').src = resolverImg(item.imagen_url);
+        document.getElementById('lb-modal-cat').textContent = item.categoria || 'Lookbook';
+        document.getElementById('lb-modal-titulo').textContent = item.titulo;
+        document.getElementById('lb-modal-desc').textContent =
+            item.descripcion || 'Diseño personalizado realizado por nuestros especialistas en YADY ESTUDIO.';
+        document.getElementById('lb-modal-cta').href = construirUrlCita(item);
+        document.getElementById('lb-modal-counter').textContent = `${idx + 1} / ${filtrados.length}`;
+
+        const msgWa = `Hola YADY ESTUDIO, vi el estilo "${item.titulo}" en su Lookbook y me gustaría agendar una cita.`;
+        document.getElementById('lb-modal-wa').href = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msgWa)}`;
+
+        const favBtn = document.getElementById('lb-modal-fav');
+        const fav = esFavorito(item.id);
+        favBtn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+        favBtn.innerHTML = fav
+            ? '<i class="fa-solid fa-heart text-rose-500"></i> <span>Guardado</span>'
+            : '<i class="fa-regular fa-heart"></i> <span>Guardar</span>';
+    };
+
+    const abrirLightbox = (id) => {
+        const idx = filtrados.findIndex((x) => Number(x.id) === Number(id));
+        if (idx === -1) return;
+        actualizarModal(idx);
+        document.getElementById('lb-lightbox').hidden = false;
+        document.body.style.overflow = 'hidden';
+    };
+
+    const cerrarLightbox = () => {
+        document.getElementById('lb-lightbox').hidden = true;
+        document.body.style.overflow = '';
+    };
+
+    const renderizar = () => {
+        const categorias = Array.from(
+            new Set(estilos.map((e) => (e.categoria || 'Estilos').trim()).filter(Boolean))
+        );
+        const catNorm = normalizar(categoriaActual);
+
+        filtrados = estilos.filter((e) => {
+            if (catNorm === 'todos') return true;
+            if (catNorm === 'guardados') return esFavorito(e.id);
+            return normalizar(e.categoria) === catNorm;
         });
+
+        const btnBase = 'px-4 py-2 rounded-full text-xs font-medium tracking-wide border transition-all cursor-pointer';
+        const btnAct = 'bg-noir text-white border-noir shadow-sm';
+        const btnInact = 'bg-white text-ink border-line hover:border-gold-dark';
+
+        const filtrosHtml = [
+            `<button type="button" class="lb-filter-btn ${btnBase} ${catNorm === 'todos' ? btnAct : btnInact}" data-cat="todos">Todos los estilos</button>`,
+            ...categorias.map(
+                (c) =>
+                    `<button type="button" class="lb-filter-btn ${btnBase} ${catNorm === normalizar(c) ? btnAct : btnInact}" data-cat="${esc(c)}">${esc(c)}</button>`
+            ),
+            `<button type="button" class="lb-filter-btn ${btnBase} ${catNorm === 'guardados' ? btnAct : btnInact}" data-cat="guardados"><i class="fa-regular fa-heart mr-1"></i> Guardados (${favoritos.length})</button>`,
+        ].join('');
+
+        const cardsHtml = filtrados.length
+            ? filtrados
+                  .map((item) => {
+                      const img = resolverImg(item.imagen_url);
+                      const msgWa = `Hola YADY ESTUDIO, vi el estilo "${item.titulo}" en su Lookbook y me gustaría agendar una cita.`;
+                      const fav = esFavorito(item.id);
+                      return `
+                      <article class="bg-white border border-line rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:border-gold/60 transition-all flex flex-col">
+                          <div class="relative aspect-[4/5] overflow-hidden bg-cream cursor-zoom-in js-zoom-look" data-id="${item.id}" title="Ampliar fotografía">
+                              <img src="${esc(img)}" onerror="this.src='img/salon.jpg'" alt="${esc(item.titulo)}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                              <span class="absolute top-3 left-3 px-3 py-1 bg-noir/85 text-gold-light text-[10px] font-semibold uppercase tracking-[0.14em] rounded-full">${esc(item.categoria || 'Estilo')}</span>
+                              <button type="button" class="js-fav-look absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur flex items-center justify-center shadow hover:scale-110 transition-transform" data-id="${item.id}" aria-pressed="${fav}" title="Guardar en favoritos">
+                                  <i class="${fav ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart text-noir'}"></i>
+                              </button>
+                          </div>
+                          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                              <div>
+                                  <h3 class="font-heading text-xl font-semibold text-noir mb-2">${esc(item.titulo)}</h3>
+                                  <p class="text-sm text-muted leading-relaxed mb-3">${esc(
+                                      item.descripcion || 'Trabajo realizado en YADY ESTUDIO con productos de alta gama.'
+                                  )}</p>
+                                  ${
+                                      item.servicio_nombre
+                                          ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream border border-line text-xs text-gold-dark font-medium"><i class="fa-solid fa-scissors text-[10px]"></i> ${esc(item.servicio_nombre)}</span>`
+                                          : ''
+                                  }
+                              </div>
+                              <div class="pt-4 border-t border-line flex items-center gap-2">
+                                  <a href="${esc(construirUrlCita(item))}" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-noir text-white text-xs font-semibold uppercase tracking-[0.12em] rounded-sm hover:bg-gold-dark transition-colors">
+                                      <i class="fa-regular fa-calendar-check"></i> Quiero este estilo
+                                  </a>
+                                  <a href="https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msgWa)}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-sm border border-line flex items-center justify-center text-emerald-700 hover:bg-emerald-50 transition-colors" title="Preguntar por WhatsApp">
+                                      <i class="fab fa-whatsapp text-base"></i>
+                                  </a>
+                              </div>
+                          </div>
+                      </article>`;
+                  })
+                  .join('')
+            : `<p class="col-span-full text-center py-12 text-muted bg-white border border-line rounded-lg">No hay estilos disponibles en esta categoría por el momento.</p>`;
+
+        contenedor.innerHTML = `
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+                <div class="flex flex-wrap justify-center gap-2.5 mb-10">${filtrosHtml}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${cardsHtml}</div>
+            </div>
+        `;
+
+        contenedor.querySelectorAll('.lb-filter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                categoriaActual = btn.dataset.cat || 'todos';
+                renderizar();
+            });
+        });
+
+        contenedor.querySelectorAll('.js-fav-look').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const item = estilos.find((x) => Number(x.id) === Number(btn.dataset.id));
+                if (item) toggleFavorito(item);
+            });
+        });
+
+        contenedor.querySelectorAll('.js-zoom-look').forEach((box) => {
+            box.addEventListener('click', () => abrirLightbox(box.dataset.id));
+        });
+    };
+
+    document.getElementById('lb-lightbox-close')?.addEventListener('click', cerrarLightbox);
+    document.getElementById('lb-lightbox')?.addEventListener('click', (e) => {
+        if (e.target.id === 'lb-lightbox') cerrarLightbox();
+    });
+    document.getElementById('lb-modal-prev')?.addEventListener('click', () => {
+        if (filtrados.length) actualizarModal((modalIdx - 1 + filtrados.length) % filtrados.length);
+    });
+    document.getElementById('lb-modal-next')?.addEventListener('click', () => {
+        if (filtrados.length) actualizarModal((modalIdx + 1) % filtrados.length);
+    });
+    document.getElementById('lb-modal-fav')?.addEventListener('click', () => {
+        if (filtrados[modalIdx]) toggleFavorito(filtrados[modalIdx]);
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !document.getElementById('lb-lightbox')?.hidden) cerrarLightbox();
     });
 
-    // 4. Botones de filtro superiores (TODOS, CABELLO, COLORACIÓN, MAQUILLAJE, UÑAS, GUARDADOS)
-    const filterBtns = Array.from(document.querySelectorAll(".filter-btn, .l-filter-btn, [data-filter]"));
-    filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            filtroActual = btn.dataset.filter || btn.textContent || "todos";
-            filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-            aplicarFiltros();
-        });
-    });
-
-    // Arranque inicial
     (async () => {
-        await sesionLista;
-        favoritos = cargarFavoritos();
-        actualizarUI();
+        contenedor.innerHTML = `<div class="text-center py-12 text-muted text-sm">Cargando estilos del Lookbook...</div>`;
+        try {
+            const auth = await obtenerSesionYPerfil();
+            if (auth?.perfil?.id) favsStorageKey = `${BASE_FAVS_KEY}_${auth.perfil.id}`;
+            favoritos = leerFavoritos();
+
+            const [{ data: lookData, error: lookErr }, { data: srvData }] = await Promise.all([
+                supabase.from('lookbook').select('*').eq('activo', 1).order('id', { ascending: false }),
+                supabase.from('servicios').select('clave, nombre').eq('activo', 1),
+            ]);
+            if (lookErr) throw lookErr;
+
+            const mapaServ = new Map((srvData || []).map((s) => [s.clave, s.nombre]));
+            estilos = (lookData || []).map((item) => ({
+                ...item,
+                servicio_nombre: mapaServ.get(item.servicio_clave) || '',
+            }));
+            renderizar();
+        } catch (err) {
+            contenedor.innerHTML = `<p class="max-w-3xl mx-auto my-8 p-6 text-center text-muted bg-white border border-line rounded-lg">${esc(err.message || 'No se pudo cargar el Lookbook.')}</p>`;
+        }
     })();
-})();
+}

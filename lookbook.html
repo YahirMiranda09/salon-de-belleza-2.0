@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,193 +7,96 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/lookbook.css">
-    <link rel="stylesheet" href="css/lookbook-dinamico.css">
-    <link rel="icon" type="image/png" href="img/logo2.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="icon" type="image/jpeg" href="img/logo2.jpg">
     <title>Lookbook | YADY ESTUDIO</title>
 </head>
-<body>
-    <header class="navbar">
-        <div class="logo">
-            <a href="index.html">
-                <h1>YADY ESTUDIO</h1>
-                <span class="subtitle">Tu salón exclusivo en el centro de la ciudad</span>
-            </a>
-        </div>
-
-        <nav class="nav-menu" id="nav-menu">
-            <ul class="nav-links">
-                <li><a href="index.html">Inicio</a></li>
-                <li class="dropdown">
-                    <a href="servicios.html">Servicios</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="servicios.html" class="ver-todos">VER TODOS LOS SERVICIOS</a></li>
-                        <li><a href="servicios.html#corte-dama">CORTE DE DAMA</a></li>
-                        <li><a href="servicios.html#rayos">RAYOS</a></li>
-                        <li><a href="servicios.html#mechas">MECHAS</a></li>
-                        <li><a href="servicios.html#tratamientos">TRATAMIENTOS CAPILARES</a></li>
-                        <li><a href="servicios.html#tintes">TINTES</a></li>
-                        <li><a href="servicios.html#depilaciones">DEPILACIONES</a></li>
-                        <li><a href="servicios.html#pedicure">PEDICURE</a></li>
-                        <li><a href="servicios.html#maquillaje">DISEÑO DE MAQUILLAJE</a></li>
-                        <li><a href="servicios.html#peinados">PEINADOS PARA OCASIONES ESPECIALES</a></li>
-                    </ul>
-                </li>
-                <li><a href="lookbook.html" class="active">Lookbook</a></li>
-                <li><a href="boutique.html">Boutique</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-                <li><a href="nosotros.html">Nosotros</a></li>
-                <li class="nav-mobile-cta">
-                    <a href="contacto.html#reservar" class="btn btn-primary">Reservar Cita</a>
-                </li>
-            </ul>
-        </nav>
-
-        <div class="nav-actions">
-            <a href="login.html" class="icon-login" aria-label="Iniciar Sesión">
-                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-            </a>
-            <a href="contacto.html#reservar" class="btn btn-primary nav-desktop-cta">Reservar Cita</a>
-
-            <button
-                class="menu-toggle"
-                id="menu-toggle"
-                aria-label="Abrir menú"
-                aria-expanded="false"
-                aria-controls="nav-menu"
-                type="button">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </header>
+<body class="font-body bg-alabaster text-ink antialiased">
+    <header id="site-header"></header>
 
     <main>
-        <!-- Portada Editorial -->
-        <section class="lookbook-hero">
-            <div class="lookbook-hero-content">
-                <span class="hero-kicker">Colección 2026 &bull; Editorial</span>
-                <h2>Encuentra tu <em>próximo look</em></h2>
-                <p>Inspírate con nuestras propuestas de temporada y guarda tus favoritos para crear junto a tu estilista un estilo hecho a tu medida.</p>
-                <a href="#lookbook" class="btn-hero-glass">
+        <section class="py-24 px-4 text-center text-white"
+            style="background: linear-gradient(135deg, rgba(20,18,16,0.78), rgba(26,26,26,0.72)), url('https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;">
+            <div class="max-w-3xl mx-auto">
+                <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-light mb-3">Colección 2026 &bull; Editorial</span>
+                <h2 class="font-heading text-4xl sm:text-5xl font-bold mb-4">Encuentra tu <em class="italic font-normal text-gold-light">próximo look</em></h2>
+                <p class="text-sm sm:text-base text-white/85 max-w-xl mx-auto mb-8 leading-relaxed">
+                    Inspírate con nuestras propuestas de temporada y guarda tus favoritos para crear junto a tu estilista un estilo hecho a tu medida.
+                </p>
+                <a href="#lookbook" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-white/40 bg-white/10 backdrop-blur text-xs font-semibold uppercase tracking-[0.16em] text-white hover:bg-white hover:text-noir transition-colors">
                     <span>Explorar galería</span>
                     <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
                 </a>
             </div>
         </section>
 
-        <!-- Introducción -->
-        <section class="lookbook-intro" id="lookbook">
-            <span class="section-eyebrow">Curaduría de estilo</span>
-            <h3>Nuestro Lookbook</h3>
-            <p>Filtra por especialidad, explora trabajos reales de nuestro estudio y agenda el estilo que más te guste.</p>
+        <section id="lookbook" class="pt-14 pb-8 px-4 text-center max-w-2xl mx-auto">
+            <span class="block text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark mb-2">Curaduría de estilo</span>
+            <h3 class="font-heading text-3xl sm:text-4xl font-semibold text-noir mb-3">Nuestro Lookbook</h3>
+            <p class="text-sm text-muted">Filtra por especialidad, explora trabajos reales de nuestro estudio y agenda el estilo que más te guste.</p>
         </section>
 
-        <!-- Galería dinámica conectada a la base de datos -->
         <div id="lookbook-dinamico"></div>
 
-        <!-- Visor ampliado al hacer clic en una fotografía -->
-        <div class="lb-lightbox" id="lb-lightbox" hidden>
-            <div class="lb-lightbox-card">
-                <button type="button" class="lb-lightbox-close" id="lb-lightbox-close" aria-label="Cerrar">
+        <!-- Lightbox unificado -->
+        <div id="lb-lightbox" hidden class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm p-4 flex items-center justify-center">
+            <div class="relative bg-white rounded-lg max-w-4xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2">
+                <button type="button" id="lb-lightbox-close" aria-label="Cerrar" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-noir/80 text-white flex items-center justify-center hover:bg-gold-dark">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
-                <img id="lb-modal-img" src="img/salon.jpg" alt="Detalle del estilo">
-                <div class="lb-lightbox-info">
-                    <span class="lb-servicio-tag" id="lb-modal-cat">Categoría</span>
-                    <h3 class="lb-title" id="lb-modal-titulo">Nombre del estilo</h3>
-                    <p class="lb-desc" id="lb-modal-desc"></p>
-                    <a href="contacto.html#reservar" id="lb-modal-cta" class="lb-btn-quiero">
-                        <i class="fa-regular fa-calendar-check"></i> Quiero este estilo
-                    </a>
+                <div class="bg-noir flex items-center justify-center max-h-[75vh]">
+                    <img id="lb-modal-img" src="img/salon.jpg" alt="Detalle del estilo" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between gap-6">
+                    <div>
+                        <span id="lb-modal-cat" class="inline-block px-3 py-1 bg-cream border border-line text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-dark rounded-full mb-3">Categoría</span>
+                        <h3 id="lb-modal-titulo" class="font-heading text-2xl sm:text-3xl font-semibold text-noir mb-3">Nombre del estilo</h3>
+                        <p id="lb-modal-desc" class="text-sm text-muted leading-relaxed"></p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-2">
+                            <a href="contacto.html#reservar" id="lb-modal-cta" class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 bg-noir text-white text-xs font-semibold uppercase tracking-[0.14em] rounded-sm hover:bg-gold-dark transition-colors">
+                                <i class="fa-regular fa-calendar-check"></i> Quiero este estilo
+                            </a>
+                            <a id="lb-modal-wa" href="https://wa.me/527153050047" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-sm border border-line flex items-center justify-center text-emerald-700 hover:bg-emerald-50" title="WhatsApp">
+                                <i class="fab fa-whatsapp text-lg"></i>
+                            </a>
+                            <button type="button" id="lb-modal-fav" aria-pressed="false" class="px-4 py-2 border border-line rounded-sm text-xs font-semibold text-noir hover:border-gold flex items-center gap-1.5">
+                                <i class="fa-regular fa-heart"></i> <span>Guardar</span>
+                            </button>
+                        </div>
+                        <div class="pt-3 border-t border-line flex items-center justify-between text-xs text-muted">
+                            <button type="button" id="lb-modal-prev" class="px-3 py-1.5 border border-line rounded hover:border-noir text-noir" aria-label="Look anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                            <span id="lb-modal-counter" aria-live="polite">1 / 1</span>
+                            <button type="button" id="lb-modal-next" class="px-3 py-1.5 border border-line rounded hover:border-noir text-noir" aria-label="Look siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Cierre Editorial -->
-        <section class="lookbook-cta">
-            <div class="lookbook-cta-card">
-                <span class="section-eyebrow">Asesoría personalizada</span>
-                <h3>¿Lista para tu próximo look?</h3>
-                <p>Envíanos tu estilo favorito por WhatsApp o agenda tu cita en el salón para recibir valoración profesional.</p>
-                <div class="cta-botones">
+        <section class="py-12 px-4">
+            <div class="max-w-4xl mx-auto bg-white border border-line rounded-xl p-8 sm:p-12 text-center shadow-sm">
+                <span class="block text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark mb-2">Asesoría personalizada</span>
+                <h3 class="font-heading text-2xl sm:text-3xl font-semibold text-noir mb-3">¿Lista para tu próximo look?</h3>
+                <p class="text-sm text-muted max-w-xl mx-auto mb-6">Envíanos tu estilo favorito por WhatsApp o agenda tu cita en el salón para recibir valoración profesional.</p>
+                <div class="flex flex-wrap justify-center gap-4">
                     <a href="https://wa.me/527153050047?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20look%20del%20lookbook."
-                    class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Escribir por WhatsApp</a>
-                    <a href="contacto.html#reservar" class="btn btn-ghost-dark">Reservar cita</a>
+                       class="inline-flex items-center gap-2 px-6 py-3 bg-noir text-white text-xs font-semibold uppercase tracking-[0.14em] rounded-sm hover:bg-gold-dark transition-colors" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i> Escribir por WhatsApp
+                    </a>
+                    <a href="contacto.html#reservar" class="px-6 py-3 border border-noir text-noir text-xs font-semibold uppercase tracking-[0.14em] rounded-sm hover:bg-noir hover:text-white transition-colors">Reservar cita</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Lightbox Editorial -->
-    <div class="lightbox" id="lookModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-        <div class="lightbox-panel">
-            <button type="button" class="lightbox-close" id="modalClose" aria-label="Cerrar ventana"><i class="fa-solid fa-xmark"></i></button>
-            <figure class="lightbox-media">
-                <img id="modalImage" src="" alt="">
-            </figure>
-            <div class="lightbox-info">
-                <span class="look-tag" id="modalCategory"></span>
-                <h3 id="modalTitle"></h3>
-                <p id="modalDescription"></p>
-                <div class="lightbox-actions">
-                    <a class="btn btn-primary" id="modalWhatsApp" href="https://wa.me/527153050047" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-whatsapp"></i> Quiero este look
-                    </a>
-                    <button type="button" class="lightbox-fav-btn" id="modalFav" aria-pressed="false">
-                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
-                        <span>Guardar</span>
-                    </button>
-                </div>
-                <div class="lightbox-nav">
-                    <button type="button" class="lightbox-step" id="modalPrev" aria-label="Look anterior"><i class="fa-solid fa-chevron-left"></i></button>
-                    <span id="modalCounter" aria-live="polite"></span>
-                    <button type="button" class="lightbox-step" id="modalNext" aria-label="Look siguiente"><i class="fa-solid fa-chevron-right"></i></button>
-                </div>
-            </div>
-        </div>
-    </div>
+    <div id="lookbook-toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-5 py-3 bg-noir text-white text-xs font-medium rounded-lg shadow-xl border border-gold/40 opacity-0 pointer-events-none translate-y-3 transition-all duration-300"></div>
 
-    <footer>
-        <div class="footer-container">
-            <div class="footer-col">
-                <h4>YADY ESTUDIO</h4>
-                <p>Tu refugio de belleza en la ciudad.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Horarios</h4>
-                <p>Lun - Sáb: 10:00 AM - 8:00 PM</p>
-                <p>Dom: 11:00 AM - 5:00 PM</p>
-                <p>Contamos con servicio a domicilio</p>
-                <p>y citas fuera de horario sujetas a disponibilidad</p>
-            </div>
-            <div class="footer-col">
-                <h4>Contacto</h4>
-                <p>WhatsApp: +52 715-305-00-47</p>
+    <footer id="site-footer"></footer>
 
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    <a href="#" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
-                    <a href="#" aria-label="Snapchat"><i class="fab fa-snapchat-ghost"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 YADY ESTUDIO. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-
-    <script src="js/modernizr.js" defer></script>
-    <script src="js/main.js" defer></script>
-    <script src="js/navbar.js" defer></script>
-    <script src="js/lookbook-dinamico.js" defer></script>
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/lookbook.js"></script>
 </body>
 </html>

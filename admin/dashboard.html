@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/tailwind-config.js"></script>
+    <link rel="icon" type="image/jpeg" href="../img/logo2.jpg">
+    <title>Panel Administrador | YADY ESTUDIO</title>
+    <style>
+        body[data-admin-theme="classic"], body:not([data-admin-theme]) {
+            --adm-sidebar: #1A1A1A; --adm-bg: #FAF9F5; --adm-card: #FFFFFF; --adm-text: #2C2C2C; --adm-line: #E5E0D3; --adm-accent: #D4AF37;
+        }
+        body[data-admin-theme="rose"] {
+            --adm-sidebar: #3D2329; --adm-bg: #FDF8F9; --adm-card: #FFFFFF; --adm-text: #362025; --adm-line: #EED9DF; --adm-accent: #E2A9B5;
+        }
+        body[data-admin-theme="emerald"] {
+            --adm-sidebar: #1B322B; --adm-bg: #F5F8F6; --adm-card: #FFFFFF; --adm-text: #1B322B; --adm-line: #D7E5DF; --adm-accent: #7CC4AB;
+        }
+        body[data-admin-theme="dark"] {
+            --adm-sidebar: #121211; --adm-bg: #1B1A18; --adm-card: #242320; --adm-text: #F2EFE9; --adm-line: #38352F; --adm-accent: #D4B87A;
+        }
+    </style>
+</head>
+<body data-admin-theme="classic" class="font-body bg-[var(--adm-bg)] text-[var(--adm-text)] antialiased">
+    <div id="admin-backdrop" hidden class="fixed inset-0 z-30 bg-black/50 lg:hidden"></div>
+
+    <div class="min-h-screen flex">
+        <!-- BARRA LATERAL -->
+        <aside id="admin-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-[var(--adm-sidebar)] text-white flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+            <div>
+                <div class="p-6 border-b border-white/10">
+                    <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--adm-accent)] mb-1">Administración</span>
+                    <h1 class="font-heading text-xl font-bold tracking-[0.16em]">YADY ESTUDIO</h1>
+                    <p class="text-xs text-white/60 mt-0.5">Centro, Zitácuaro</p>
+                </div>
+
+                <nav class="p-4 space-y-1.5" aria-label="Secciones del panel">
+                    <button type="button" data-section="sec-resumen" class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium bg-white/10 text-[var(--adm-accent)] transition-colors">
+                        <i class="fa-solid fa-chart-pie w-4"></i><span>Resumen general</span>
+                    </button>
+                    <button type="button" data-section="sec-citas" class="nav-tab w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium text-white/75 hover:bg-white/5 transition-colors">
+                        <div class="flex items-center gap-3"><i class="fa-regular fa-calendar-check w-4"></i><span>Agenda de citas</span></div>
+                        <span id="badge-pendientes" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-gold text-noir">0</span>
+                    </button>
+                    <button type="button" data-section="sec-servicios" class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/75 hover:bg-white/5 transition-colors">
+                        <i class="fa-solid fa-scissors w-4"></i><span>Servicios y precios</span>
+                    </button>
+                    <button type="button" data-section="sec-boutique" class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/75 hover:bg-white/5 transition-colors">
+                        <i class="fa-solid fa-bag-shopping w-4"></i><span>Inventario boutique</span>
+                    </button>
+                    <button type="button" data-section="sec-lookbook" class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/75 hover:bg-white/5 transition-colors">
+                        <i class="fa-regular fa-images w-4"></i><span>Lookbook / Galería</span>
+                    </button>
+                    <button type="button" data-section="sec-usuarios" class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/75 hover:bg-white/5 transition-colors">
+                        <i class="fa-solid fa-users-gear w-4"></i><span>Usuarios y bitácora</span>
+                    </button>
+                    <button type="button" data-section="sec-ajustes" class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/75 hover:bg-white/5 transition-colors">
+                        <i class="fa-solid fa-sliders w-4"></i><span>Ajustes y perfil</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-white/10 space-y-2">
+                <a href="../index.html" class="flex items-center gap-3 px-4 py-2.5 text-xs text-white/75 hover:text-[var(--adm-accent)] transition-colors">
+                    <i class="fa-solid fa-arrow-up-right-from-square w-4"></i> Ver sitio público
+                </a>
+                <button type="button" id="btn-admin-logout" class="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-red-300 hover:bg-red-500/10 rounded-lg transition-colors">
+                    <i class="fa-solid fa-right-from-bracket w-4"></i> Cerrar sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <header class="bg-[var(--adm-card)] border-b border-[var(--adm-line)] px-4 sm:px-8 h-20 flex items-center justify-between gap-4 sticky top-0 z-20">
+                <div class="flex items-center gap-3">
+                    <button type="button" id="btn-sidebar-toggle" class="p-2 border border-[var(--adm-line)] rounded hover:border-gold" aria-label="Abrir u ocultar menú">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-dark">Panel de control</span>
+                        <h2 id="topbar-titulo" class="font-heading text-xl sm:text-2xl font-semibold">Resumen general</h2>
+                    </div>
+                </div>
+
+                <div id="topbar-user-btn" title="Ir a Ajustes y perfil" class="flex items-center gap-3 cursor-pointer">
+                    <div class="hidden sm:block text-right">
+                        <strong id="topbar-admin-nombre" class="block text-sm">Administradora</strong>
+                        <span id="topbar-admin-correo" class="block text-xs opacity-70"></span>
+                    </div>
+                    <div id="topbar-user-avatar" class="w-10 h-10 rounded-full bg-gold/20 border border-gold text-gold-dark font-heading font-bold flex items-center justify-center overflow-hidden" aria-hidden="true">A</div>
+                </div>
+            </header>
+
+            <main class="p-4 sm:p-8 space-y-6 max-w-7xl w-full mx-auto">
+                <!-- 1. RESUMEN -->
+                <section id="sec-resumen" class="admin-section space-y-6">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <article class="bg-[var(--adm-card)] border border-[var(--adm-line)] rounded-xl p-5 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-full bg-gold/10 text-gold-dark flex items-center justify-center shrink-0"><i class="fa-regular fa-calendar"></i></div>
+                            <div><span class="block text-xs opacity-70">Citas para hoy</span><strong id="kpi-hoy" class="font-heading text-2xl">0</strong></div>
+                        </article>
+                        <article class="bg-[var(--adm-card)] border border-gold/50 rounded-xl p-5 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-full bg-amber-500/15 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-regular fa-clock"></i></div>
+                            <div><span class="block text-xs opacity-70">Pendientes de confirmar</span><strong id="kpi-pendientes" class="font-heading text-2xl">0</strong></div>
+                        </article>
+                        <article class="bg-[var(--adm-card)] border border-[var(--adm-line)] rounded-xl p-5 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-full bg-gold/10 text-gold-dark flex items-center justify-center shrink-0"><i class="fa-solid fa-user-group"></i></div>
+                            <div><span class="block text-xs opacity-70">Clientes registradas</span><strong id="kpi-clientes" class="font-heading text-2xl">0</strong></div>
+                        </article>
+                        <article class="bg-[var(--adm-card)] border border-red-400/50 rounded-xl p-5 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-full bg-red-500/10 text-red-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div><span class="block text-xs opacity-70">Productos con stock bajo</span><strong id="kpi-stock" class="font-heading text-2xl">0</strong></div>
+                        </article>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 bg-[var(--adm-card)] border border-[var(--adm-line)] rounded-xl p-6">
+                            <div class="flex items-center justify-between gap-4 pb-4 mb-4 border-b border-[var(--adm-line)]">
+                                <div>
+                                    <h3 class="font-heading text-lg font-semibold">Próximas citas</h3>
+                                    <p class="text-xs opacity-70">Solicitudes recientes pendientes o confirmadas</p>
+                                </div>
+                                <button type="button" data-goto="sec-citas" class="px-3.5 py-1.5 border border-[var(--adm-line)] rounded text-xs font-semibold hover:border-gold">Ver todas</button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-[var(--adm-line)] text-[11px] uppercase tracking-wider opacity-70">
+                                            <th class="px-4 py-2.5">Clienta</th>
+                                            <th class="px-4 py-2.5">Servicio</th>
+                                            <th class="px-4 py-2.5">Fecha y hora</th>
+                                            <th class="px-4 py-2.5">Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="resumen-citas-body">
+                                        <tr><td colspan="4" class="px-4 py-8 text-center text-sm opacity-65">Cargando citas...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-[var(--adm-card)] border border-[var(--adm-line)] rounded-xl p-6">
+                            <div class="flex items-center justify-between gap-4 pb-4 mb-4 border-b border-[var(--adm-line)]">
+                                <div>
+                                    <h3 class="font-heading text-lg font-semibold">Alertas de inventario</h3>
+                                    <p class="text-xs opacity-70">Productos por debajo del mínimo configurado</p>
+                                </div>
+                                <button type="button" data-goto="sec-boutique" class="px-3.5 py-1.5 border border-[var(--adm-line)] rounded text-xs font-semibold hover:border-gold">Ir a boutique</button>
+                            </div>
+                            <ul id="resumen-stock-list">
+                                <li class="py-6 text-center text-sm opacity-65">Verificando existencias...</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. AGENDA DE CITAS -->
+                <section id="sec-citas" class="admin-section hidden bg-[var(--adm-card)] border border-[var(--adm-line)] rounded-xl p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-[var(--adm-line)]">
+                        <div>
+                            <h3 class="font-heading text-xl font-semibold">Agenda general de citas</h3>
+                            <p class="text-xs opacity-70">Confirma solicitudes, asigna especialista o registra citas presenciales</p>
+                        </div>
+                        <button type="button" id="btn-nueva-cita" class="inline-flex items-center gap-2 px-4 py-2 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark">
+                            <i class="fa-solid fa-plus"></i> Agendar cita manual
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 mb-5">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 opacity-60 text-xs"></i>
+                            <input type="search" id="filtro-citas-texto" placeholder="Buscar por clienta, teléfono o servicio..." class="w-full pl-9 pr-4 py-2 bg-[var(--adm-bg)] border border-[var(--adm-line)] rounded text-sm">
+                        </div>
+                        <select id="filtro-citas-estado" aria-label="Filtrar por estado" class="px-3.5 py-2 bg-[var(--adm-bg)] border border-[var(--adm-line)] rounded text-sm">
+                            <option value="TODOS">Todos los estados</option>
+                            <option value="PENDIENTE">Pendientes</option>
+                            <option value="CONFIRMADA">Confirmadas</option>
+                            <option value="COMPLETADA">Completadas</option>
+                            <option value="CANCELADA">Canceladas</option>
+                        </select>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-[var(--adm-line)] text-[11px] uppercase tracking-wider opacity-70">
+                                    <th class="px-4 py-3">Clienta / Contacto</th>
+                                    <th class="px-4 py-3">Servicio</th>
+                                    <th class="px-4 py-3">Fecha y hora</th>
+                                    <th class="px-4 py-3">Modalidad</th>
+                                    <th class="px-4 py-3">Especialista</th>
+                                    <th class="px-4 py-3">Estado</th>
+                                    <th class="px-4 py-3">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-citas-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 3. SERVICIOS -->
+                <section id="sec-servicios" class="admin-section hidden bg-[var(--adm-card)] border border-[var(--adm-line)] rounded-xl p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-[var(--adm-line)]">
+                        <div>
+                            <h3 class="font-heading text-xl font-semibold">Menú de servicios y tarifas</h3>
+                            <p class="text-xs opacity-70">Actualiza precios, descripciones o disponibilidad de cada servicio</p>
+                        </div>
+                        <button type="button" id="btn-nuevo-servicio" class="inline-flex items-center gap-2 px-4 py-2 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark">
+                            <i class="fa-solid fa-plus"></i> Nuevo servicio
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-[var(--adm-line)] text-[11px] uppercase tracking-wider opacity-70">
+                                    <th class="px-4 py-3">Servicio</th>
+                                    <th class="px-4 py-3">Categoría</th>
+                                    <th class="px-4 py-3">Tarifa</th>
+                                    <th class="px-4 py-3">Visibilidad</th>
+                                    <th class="px-4 py-3">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-servicios-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 4. BOUTIQUE -->
+                <section id="sec-boutique" class="admin-section hidden bg-[var(--adm-card)] border border-[var(--adm-line)] rounded-xl p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-[var(--adm-line)]">
+                        <div>
+                            <h3 class="font-heading text-xl font-semibold">Inventario de Boutique</h3>
+                            <p class="text-xs opacity-70">Control de existencias y precios de A.V.Y.N.A y Marcel Carré París</p>
+                        </div>
+                        <button type="button" id="btn-nuevo-producto" class="inline-flex items-center gap-2 px-4 py-2 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark">
+                            <i class="fa-solid fa-plus"></i> Agregar producto
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-[var(--adm-line)] text-[11px] uppercase tracking-wider opacity-70">
+                                    <th class="px-4 py-3">Producto</th>
+                                    <th class="px-4 py-3">Marca</th>
+                                    <th class="px-4 py-3">Categoría</th>
+                                    <th class="px-4 py-3">Precio</th>
+                                    <th class="px-4 py-3">Existencias</th>
+                                    <th class="px-4 py-3">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-productos-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. LOOKBOOK -->
+                <section id="sec-lookbook" class="admin-section hidden bg-[var(--adm-card)] border border-[var(--adm-line)] rounded-xl p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-[var(--adm-line)]">
+                        <div>
+                            <h3 class="font-heading text-xl font-semibold">Galería Lookbook y estilos</h3>
+                            <p class="text-xs opacity-70">Publica trabajos realizados y vincúlalos con un servicio para el botón "Quiero este estilo"</p>
+                        </div>
+                        <button type="button" id="btn-nuevo-look" class="inline-flex items-center gap-2 px-4 py-2 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark">
+                            <i class="fa-solid fa-plus"></i> Nuevo estilo
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-[var(--adm-line)] text-[11px] uppercase tracking-wider opacity-70">
+                                    <th class="px-4 py-3">Estilo / Trabajo</th>
+                                    <th class="px-4 py-3">Categoría</th>
+                                    <th class="px-4 py-3">Servicio vinculado</th>
+                                    <th class="px-4 py-3">Visibilidad</th>
+                                    <th class="px-4 py-3">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-lookbook-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 6. USUARIOS Y BITÁCORA -->
+                <section id="sec-usuarios" class="admin-section hidden space-y-6">
+                    <div class="bg-[var(--adm-card)] border border-[var(--adm-line)] rounded-xl p-6">
+                        <div class="pb-4 mb-4 border-b border-[var(--adm-line)]">
+                            <h3 class="font-heading text-xl font-semibold">Directorio de usuarios y roles</h3>
+                            <p class="text-xs opacity-70">Administra los permisos de clientes, empleados y administradores</p>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-[var(--adm-line)] text-[11px] uppercase tracking-wider opacity-70">
+                                        <th class="px-4 py-3">Nombre</th>
+                                        <th class="px-4 py-3">Correo</th>
+                                        <th class="px-4 py-3">Teléfono</th>
+                                        <th class="px-4 py-3">Rol</th>
+                                        <th class="px-4 py-3">Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-usuarios-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-[var(--adm-card)] border border-[var(--adm-line)] rounded-xl p-6">
+                        <div class="pb-4 mb-4 border-b border-[var(--adm-line)]">
+                            <h3 class="font-heading text-xl font-semibold">Bitácora de inicios de sesión</h3>
+                            <p class="text-xs opacity-70">Últimos 30 accesos registrados en el sistema</p>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-[var(--adm-line)] text-[11px] uppercase tracking-wider opacity-70">
+                                        <th class="px-4 py-3">Usuario</th>
+                                        <th class="px-4 py-3">Rol</th>
+                                        <th class="px-4 py-3">Fecha y hora</th>
+                                        <th class="px-4 py-3">Origen</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-sesiones-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. AJUSTES Y PERFIL -->
+                <section id="sec-ajustes" class="admin-section hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Perfil -->
+                    <div class="bg-[var(--adm-card)] border border-[var(--adm-line)] rounded-xl p-6">
+                        <div class="pb-4 mb-5 border-b border-[var(--adm-line)]">
+                            <h3 class="font-heading text-xl font-semibold">Perfil de administradora</h3>
+                            <p class="text-xs opacity-70">Actualiza tu fotografía y datos principales de la cuenta</p>
+                        </div>
+                        <form id="form-admin-perfil" class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <img id="adj-avatar-preview" src="../img/logo2.jpg" alt="Foto de perfil" class="w-16 h-16 rounded-full object-cover border border-[var(--adm-line)]">
+                                <div>
+                                    <label for="adj-avatar-archivo" class="inline-flex items-center gap-2 px-3.5 py-2 border border-[var(--adm-line)] rounded text-xs font-semibold cursor-pointer hover:border-gold">
+                                        <i class="fa-solid fa-camera"></i> Cambiar foto de perfil
+                                    </label>
+                                    <input type="file" id="adj-avatar-archivo" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+                                    <small id="adj-avatar-nombre-archivo" class="block text-[11px] opacity-65 mt-1">Formatos JPG, PNG o WEBP.</small>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="adj-nombre" class="block text-xs font-semibold uppercase tracking-wider mb-1">Nombre visible *</label>
+                                    <input type="text" id="adj-nombre" required class="w-full px-3.5 py-2 bg-[var(--adm-bg)] border border-[var(--adm-line)] rounded text-sm">
+                                </div>
+                                <div>
+                                    <label for="adj-telefono" class="block text-xs font-semibold uppercase tracking-wider mb-1">Teléfono de contacto</label>
+                                    <input type="tel" id="adj-telefono" maxlength="10" placeholder="7153050047" class="w-full px-3.5 py-2 bg-[var(--adm-bg)] border border-[var(--adm-line)] rounded text-sm">
+                                </div>
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="submit" class="px-5 py-2 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark"><i class="fa-solid fa-check mr-1"></i>Guardar perfil</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Apariencia -->
+                    <div class="bg-[var(--adm-card)] border border-[var(--adm-line)] rounded-xl p-6 space-y-5">
+                        <div class="pb-4 border-b border-[var(--adm-line)]">
+                            <h3 class="font-heading text-xl font-semibold">Apariencia del panel</h3>
+                            <p class="text-xs opacity-70">Personaliza la combinación de colores y vista de navegación</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" class="js-theme-option p-3 border border-[var(--adm-line)] rounded-lg text-left hover:border-gold" data-theme="classic">
+                                <span class="flex gap-1.5 mb-2"><i class="w-4 h-4 rounded-full bg-[#1C1B19]"></i><i class="w-4 h-4 rounded-full bg-[#B6985C]"></i><i class="w-4 h-4 rounded-full bg-[#FAF8F5] border"></i></span>
+                                <strong class="block text-xs">Noir &amp; Oro</strong>
+                                <small class="text-[11px] opacity-70">Clásico editorial</small>
+                            </button>
+                            <button type="button" class="js-theme-option p-3 border border-[var(--adm-line)] rounded-lg text-left hover:border-gold" data-theme="rose">
+                                <span class="flex gap-1.5 mb-2"><i class="w-4 h-4 rounded-full bg-[#3D2329]"></i><i class="w-4 h-4 rounded-full bg-[#C47D8B]"></i><i class="w-4 h-4 rounded-full bg-[#FDF8F9] border"></i></span>
+                                <strong class="block text-xs">Rosa Champagne</strong>
+                                <small class="text-[11px] opacity-70">Suave y luminoso</small>
+                            </button>
+                            <button type="button" class="js-theme-option p-3 border border-[var(--adm-line)] rounded-lg text-left hover:border-gold" data-theme="emerald">
+                                <span class="flex gap-1.5 mb-2"><i class="w-4 h-4 rounded-full bg-[#1B322B]"></i><i class="w-4 h-4 rounded-full bg-[#3E7B67]"></i><i class="w-4 h-4 rounded-full bg-[#F5F8F6] border"></i></span>
+                                <strong class="block text-xs">Esmeralda Spa</strong>
+                                <small class="text-[11px] opacity-70">Botánico natural</small>
+                            </button>
+                            <button type="button" class="js-theme-option p-3 border border-[var(--adm-line)] rounded-lg text-left hover:border-gold" data-theme="dark">
+                                <span class="flex gap-1.5 mb-2"><i class="w-4 h-4 rounded-full bg-[#121211]"></i><i class="w-4 h-4 rounded-full bg-[#D4B87A]"></i><i class="w-4 h-4 rounded-full bg-[#242320] border"></i></span>
+                                <strong class="block text-xs">Modo Nocturno</strong>
+                                <small class="text-[11px] opacity-70">Descanso visual</small>
+                            </button>
+                        </div>
+                        <label class="flex items-center justify-between pt-3 border-t border-[var(--adm-line)] cursor-pointer">
+                            <div>
+                                <strong class="block text-xs">Ocultar barra lateral izquierda</strong>
+                                <span class="text-[11px] opacity-70">Amplía el espacio horizontal para ver tablas completas</span>
+                            </div>
+                            <input type="checkbox" id="adj-sidebar-contraida" class="w-4 h-4 accent-gold">
+                        </label>
+                    </div>
+
+                    <!-- Seguridad -->
+                    <div class="bg-[var(--adm-card)] border border-[var(--adm-line)] rounded-xl p-6">
+                        <div class="pb-4 mb-5 border-b border-[var(--adm-line)]">
+                            <h3 class="font-heading text-xl font-semibold">Seguridad de acceso</h3>
+                            <p class="text-xs opacity-70">Cambia la contraseña con la que ingresas al panel</p>
+                        </div>
+                        <form id="form-admin-password" class="space-y-4">
+                            <div>
+                                <label for="adj-pass-actual" class="block text-xs font-semibold uppercase tracking-wider mb-1">Contraseña actual *</label>
+                                <input type="password" id="adj-pass-actual" required placeholder="••••••••" class="w-full px-3.5 py-2 bg-[var(--adm-bg)] border border-[var(--adm-line)] rounded text-sm">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="adj-pass-nueva" class="block text-xs font-semibold uppercase tracking-wider mb-1">Nueva contraseña *</label>
+                                    <input type="password" id="adj-pass-nueva" minlength="6" required placeholder="Mínimo 6 caracteres" class="w-full px-3.5 py-2 bg-[var(--adm-bg)] border border-[var(--adm-line)] rounded text-sm">
+                                </div>
+                                <div>
+                                    <label for="adj-pass-confirmar" class="block text-xs font-semibold uppercase tracking-wider mb-1">Confirmar contraseña *</label>
+                                    <input type="password" id="adj-pass-confirmar" minlength="6" required placeholder="Repite la contraseña" class="w-full px-3.5 py-2 bg-[var(--adm-bg)] border border-[var(--adm-line)] rounded text-sm">
+                                </div>
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="submit" class="px-5 py-2 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark"><i class="fa-solid fa-lock mr-1"></i>Actualizar contraseña</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Respaldos CSV -->
+                    <div class="bg-[var(--adm-card)] border border-[var(--adm-line)] rounded-xl p-6 space-y-5">
+                        <div class="pb-4 border-b border-[var(--adm-line)]">
+                            <h3 class="font-heading text-xl font-semibold">Inventario y respaldos rápidos</h3>
+                            <p class="text-xs opacity-70">Control de alertas de boutique y exportación a Excel (CSV)</p>
+                        </div>
+                        <div>
+                            <label for="adj-stock-minimo" class="block text-xs font-semibold mb-2">Avisar stock bajo cuando queden menos o igual a (piezas):</label>
+                            <div class="flex items-center gap-3">
+                                <input type="number" id="adj-stock-minimo" min="1" max="50" value="5" class="w-24 px-3 py-2 bg-[var(--adm-bg)] border border-[var(--adm-line)] rounded text-sm">
+                                <button type="button" id="btn-guardar-stock-min" class="px-4 py-2 border border-[var(--adm-line)] rounded text-xs font-semibold hover:border-gold">Aplicar</button>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-[var(--adm-line)]">
+                            <span class="block text-xs font-semibold uppercase tracking-wider mb-3">Descargar reportes para Excel</span>
+                            <div class="flex flex-wrap gap-3">
+                                <button type="button" id="btn-exportar-citas" class="px-4 py-2 border border-[var(--adm-line)] rounded text-xs font-semibold hover:border-gold"><i class="fa-solid fa-file-csv mr-1"></i> Exportar citas (.csv)</button>
+                                <button type="button" id="btn-exportar-productos" class="px-4 py-2 border border-[var(--adm-line)] rounded text-xs font-semibold hover:border-gold"><i class="fa-solid fa-file-csv mr-1"></i> Exportar inventario (.csv)</button>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL: CITA MANUAL -->
+    <div id="modal-cita" hidden class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 flex items-center justify-center">
+        <div role="dialog" aria-modal="true" aria-labelledby="modal-cita-titulo" class="bg-white text-ink rounded-xl max-w-lg w-full p-6 shadow-2xl border border-line max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-line">
+                <h3 id="modal-cita-titulo" class="font-heading text-xl font-semibold text-noir">Agendar cita manual</h3>
+                <button type="button" data-close-modal="modal-cita" class="w-8 h-8 rounded-full border border-line flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="form-admin-cita" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="ac-nombre" class="block text-xs font-semibold uppercase tracking-wider mb-1">Nombre de la clienta *</label>
+                        <input type="text" id="ac-nombre" required placeholder="Ej. Mariana López" class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm">
+                    </div>
+                    <div>
+                        <label for="ac-telefono" class="block text-xs font-semibold uppercase tracking-wider mb-1">Teléfono (10 dígitos) *</label>
+                        <input type="tel" id="ac-telefono" maxlength="10" required placeholder="7150000000" class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label for="ac-servicio" class="block text-xs font-semibold uppercase tracking-wider mb-1">Servicio *</label>
+                    <select id="ac-servicio" required class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm"></select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="ac-estilista" class="block text-xs font-semibold uppercase tracking-wider mb-1">Especialista</label>
+                        <select id="ac-estilista" class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm">
+                            <option value="Yadira Darío">Yadira Darío</option>
+                            <option value="Carlos Mendoza">Carlos Mendoza</option>
+                            <option value="Sin preferencia">Sin preferencia</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="ac-modalidad" class="block text-xs font-semibold uppercase tracking-wider mb-1">Modalidad</label>
+                        <select id="ac-modalidad" class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm">
+                            <option value="En sucursal (Centro)">En sucursal (Centro)</option>
+                            <option value="Servicio a domicilio">Servicio a domicilio</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="ac-fecha" class="block text-xs font-semibold uppercase tracking-wider mb-1">Fecha *</label>
+                        <input type="date" id="ac-fecha" required class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm">
+                    </div>
+                    <div>
+                        <label for="ac-hora" class="block text-xs font-semibold uppercase tracking-wider mb-1">Hora *</label>
+                        <select id="ac-hora" required class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm">
+                            <option value="10:00 AM">10:00 AM</option><option value="11:00 AM">11:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option><option value="01:00 PM">01:00 PM</option>
+                            <option value="02:00 PM">02:00 PM</option><option value="03:00 PM">03:00 PM</option>
+                            <option value="04:00 PM">04:00 PM</option><option value="05:00 PM">05:00 PM</option>
+                            <option value="06:00 PM">06:00 PM</option><option value="07:00 PM">07:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="ac-notas" class="block text-xs font-semibold uppercase tracking-wider mb-1">Notas</label>
+                    <input type="text" id="ac-notas" placeholder="Observaciones opcionales..." class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm">
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" data-close-modal="modal-cita" class="px-4 py-2 border border-line text-xs font-semibold rounded-sm">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark">Guardar cita</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: SERVICIO -->
+    <div id="modal-servicio" hidden class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 flex items-center justify-center">
+        <div class="bg-white text-ink rounded-xl max-w-2xl w-full p-6 shadow-2xl border border-line max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-line">
+                <div>
+                    <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-dark">Catálogo de servicios &bull; Yady Estudio</span>
+                    <h3 id="modal-servicio-titulo" class="font-heading text-xl font-semibold text-noir">Nuevo servicio</h3>
+                </div>
+                <button type="button" data-close-modal="modal-servicio" class="w-8 h-8 rounded-full border border-line flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="form-admin-servicio" class="space-y-4">
+                <input type="hidden" id="as-id" value="0">
+                <div class="flex flex-col sm:flex-row gap-4 p-4 bg-alabaster border border-line rounded-lg">
+                    <img id="as-preview-img" src="../img/salon.jpg" alt="Vista previa del servicio" class="w-28 h-28 rounded object-cover border border-line shrink-0">
+                    <div class="flex-1 space-y-2">
+                        <label for="as-archivo" class="flex items-center gap-2 px-3.5 py-2.5 bg-white border border-dashed border-gold rounded cursor-pointer text-xs">
+                            <i class="fa-solid fa-cloud-arrow-up text-gold-dark"></i>
+                            <span id="as-archivo-nombre" class="truncate">Seleccionar imagen desde tu equipo (JPG, PNG, WEBP)</span>
+                        </label>
+                        <input type="file" id="as-archivo" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+                        <input type="text" id="as-imagen" placeholder="O pega una ruta/URL (ej. img/corte-dama.jpg)" class="w-full px-3 py-2 bg-white border border-line rounded text-xs">
+                    </div>
+                </div>
+                <div>
+                    <label for="as-nombre" class="block text-xs font-semibold uppercase tracking-wider mb-1">Nombre del servicio *</label>
+                    <input type="text" id="as-nombre" placeholder="Ej. Balayage Iluminado..." required class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="as-categoria" class="block text-xs font-semibold uppercase tracking-wider mb-1">Categoría *</label>
+                        <select id="as-categoria" class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm"></select>
+                        <input type="text" id="as-categoria-nueva" placeholder="Escribe la nueva categoría..." class="hidden w-full mt-2 px-3 py-2 bg-white border border-line rounded text-sm">
+                    </div>
+                    <div>
+                        <label for="as-precio" class="block text-xs font-semibold uppercase tracking-wider mb-1">Precio desde (MXN)</label>
+                        <input type="number" id="as-precio" min="0" step="1" value="350" class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label for="as-valoracion" class="flex items-center gap-3 p-3 border border-line rounded-lg cursor-pointer">
+                        <input type="checkbox" id="as-valoracion" class="w-4 h-4 accent-gold">
+                        <span class="text-xs"><strong class="block">Previa valoración</strong><small class="text-muted">Oculta el precio fijo</small></span>
+                    </label>
+                    <label for="as-activo" class="flex items-center gap-3 p-3 border border-line rounded-lg cursor-pointer">
+                        <input type="checkbox" id="as-activo" checked class="w-4 h-4 accent-gold">
+                        <span class="text-xs"><strong class="block">Visible en el menú</strong><small class="text-muted">Disponible en línea</small></span>
+                    </label>
+                </div>
+                <div>
+                    <label for="as-descripcion" class="block text-xs font-semibold uppercase tracking-wider mb-1">Descripción del servicio</label>
+                    <textarea id="as-descripcion" rows="3" placeholder="Describe qué incluye el servicio..." class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" data-close-modal="modal-servicio" class="px-4 py-2 border border-line text-xs font-semibold rounded-sm">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark"><i class="fa-solid fa-check mr-1"></i>Guardar servicio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: PRODUCTO BOUTIQUE -->
+    <div id="modal-producto" hidden class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 flex items-center justify-center">
+        <div role="dialog" aria-modal="true" aria-labelledby="modal-producto-titulo" class="bg-white text-ink rounded-xl max-w-xl w-full p-6 shadow-2xl border border-line max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-line">
+                <h3 id="modal-producto-titulo" class="font-heading text-xl font-semibold text-noir">Producto de boutique</h3>
+                <button type="button" data-close-modal="modal-producto" class="w-8 h-8 rounded-full border border-line flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="form-admin-producto" class="space-y-4">
+                <input type="hidden" id="ap-id" value="0">
+                <div>
+                    <label for="ap-nombre" class="block text-xs font-semibold uppercase tracking-wider mb-1">Nombre del producto *</label>
+                    <input type="text" id="ap-nombre" required placeholder="Ej. Shampoo Hidratante de Argán" class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="ap-marca" class="block text-xs font-semibold uppercase tracking-wider mb-1">Marca *</label>
+                        <select id="ap-marca" class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm"></select>
+                        <input type="text" id="ap-marca-nueva" placeholder="Nueva marca..." class="hidden w-full mt-2 px-3 py-2 bg-white border border-line rounded text-sm">
+                    </div>
+                    <div>
+                        <label for="ap-categoria" class="block text-xs font-semibold uppercase tracking-wider mb-1">Categoría *</label>
+                        <select id="ap-categoria" class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm"></select>
+                        <input type="text" id="ap-categoria-nueva" placeholder="Nueva categoría..." class="hidden w-full mt-2 px-3 py-2 bg-white border border-line rounded text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label for="ap-presentacion" class="block text-xs font-semibold uppercase tracking-wider mb-1">Presentación</label>
+                        <input type="text" id="ap-presentacion" placeholder="300 ml" class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm">
+                    </div>
+                    <div>
+                        <label for="ap-precio" class="block text-xs font-semibold uppercase tracking-wider mb-1">Precio (MXN) *</label>
+                        <input type="number" id="ap-precio" min="1" step="0.01" required class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm">
+                    </div>
+                    <div>
+                        <label for="ap-stock" class="block text-xs font-semibold uppercase tracking-wider mb-1">Stock *</label>
+                        <input type="number" id="ap-stock" min="0" value="10" required class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label for="ap-archivo" class="block text-xs font-semibold uppercase tracking-wider mb-1">Fotografía del producto</label>
+                    <input type="file" id="ap-archivo" accept="image/jpeg,image/png,image/webp,image/gif" class="block w-full text-xs mb-2">
+                    <input type="text" id="ap-imagen" placeholder="O pega una URL externa (https://...)" class="w-full px-3 py-2 bg-alabaster border border-line rounded text-xs">
+                    <div id="ap-preview-wrap" class="hidden mt-2">
+                        <img id="ap-preview-img" src="" alt="Vista previa" class="w-20 h-20 object-cover rounded border border-line">
+                    </div>
+                </div>
+                <div>
+                    <label for="ap-descripcion" class="block text-xs font-semibold uppercase tracking-wider mb-1">Descripción</label>
+                    <textarea id="ap-descripcion" rows="2" class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" data-close-modal="modal-producto" class="px-4 py-2 border border-line text-xs font-semibold rounded-sm">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark">Guardar producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: LOOKBOOK -->
+    <div id="modal-lookbook" hidden class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 flex items-center justify-center">
+        <div class="bg-white text-ink rounded-xl max-w-2xl w-full p-6 shadow-2xl border border-line max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-line">
+                <div>
+                    <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-dark">Galería de inspiración &bull; Yady Estudio</span>
+                    <h3 id="modal-lookbook-titulo" class="font-heading text-xl font-semibold text-noir">Nuevo estilo en Lookbook</h3>
+                </div>
+                <button type="button" data-close-modal="modal-lookbook" class="w-8 h-8 rounded-full border border-line flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="form-admin-lookbook" class="space-y-4">
+                <input type="hidden" id="al-id" value="0">
+                <div class="flex flex-col sm:flex-row gap-4 p-4 bg-alabaster border border-line rounded-lg">
+                    <img id="al-preview-img" src="../img/salon.jpg" alt="Vista previa del estilo" class="w-28 h-28 rounded object-cover border border-line shrink-0">
+                    <div class="flex-1 space-y-2">
+                        <label for="al-archivo" class="flex items-center gap-2 px-3.5 py-2.5 bg-white border border-dashed border-gold rounded cursor-pointer text-xs">
+                            <i class="fa-solid fa-cloud-arrow-up text-gold-dark"></i>
+                            <span id="al-archivo-nombre" class="truncate">Seleccionar foto desde tu equipo (JPG, PNG, WEBP)</span>
+                        </label>
+                        <input type="file" id="al-archivo" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+                        <input type="text" id="al-imagen" placeholder="O pega una ruta/URL (ej. img/Balayage.jpg)" class="w-full px-3 py-2 bg-white border border-line rounded text-xs">
+                    </div>
+                </div>
+                <div>
+                    <label for="al-titulo" class="block text-xs font-semibold uppercase tracking-wider mb-1">Nombre del estilo *</label>
+                    <input type="text" id="al-titulo" placeholder="Ej. Balayage Vainilla Perlado, Ondas Glam..." required class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="al-categoria" class="block text-xs font-semibold uppercase tracking-wider mb-1">Categoría *</label>
+                        <select id="al-categoria" class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm"></select>
+                        <input type="text" id="al-categoria-nueva" placeholder="Nueva categoría..." class="hidden w-full mt-2 px-3 py-2 bg-white border border-line rounded text-sm">
+                    </div>
+                    <div>
+                        <label for="al-servicio" class="block text-xs font-semibold uppercase tracking-wider mb-1">Servicio que agendará la clienta</label>
+                        <select id="al-servicio" class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm"></select>
+                    </div>
+                </div>
+                <label for="al-activo" class="flex items-center gap-3 p-3 border border-line rounded-lg cursor-pointer">
+                    <input type="checkbox" id="al-activo" checked class="w-4 h-4 accent-gold">
+                    <span class="text-xs"><strong class="block">Visible en el Lookbook público</strong><small class="text-muted">Aparecerá con el botón "Quiero este estilo"</small></span>
+                </label>
+                <div>
+                    <label for="al-descripcion" class="block text-xs font-semibold uppercase tracking-wider mb-1">Detalles técnicos o descripción</label>
+                    <textarea id="al-descripcion" rows="3" placeholder="Ej. Técnica de iluminación suave con matiz frío..." class="w-full px-3 py-2 bg-alabaster border border-line rounded text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" data-close-modal="modal-lookbook" class="px-4 py-2 border border-line text-xs font-semibold rounded-sm">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark"><i class="fa-solid fa-check mr-1"></i>Guardar en Lookbook</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-5 py-3 bg-noir text-white text-xs font-medium rounded-lg shadow-xl border border-gold/40 opacity-0 pointer-events-none translate-y-3 transition-all duration-300"></div>
+
+    <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

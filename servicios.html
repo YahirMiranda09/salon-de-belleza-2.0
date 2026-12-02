@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,128 +7,43 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/servicios.css">
-    <link rel="stylesheet" href="css/servicios-catalogo.css?v=1">
-    <link rel="icon" type="image/png" href="img/logo2.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="icon" type="image/jpeg" href="img/logo2.jpg">
     <title>Servicios | YADY ESTUDIO</title>
 </head>
-<body>
-    <header class="navbar">
-        <div class="logo">
-            <a href="index.html">
-                <h1>YADY ESTUDIO</h1>
-                <span class="subtitle">Tu salón exclusivo en el centro de la ciudad</span>
-            </a>
-        </div>
-
-        <nav class="nav-menu" id="nav-menu">
-            <ul class="nav-links">
-                <li><a href="index.html">Inicio</a></li>
-                <li class="dropdown">
-                    <a href="servicios.html" class="active">Servicios</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="servicios.html" class="ver-todos">Ver todos los servicios</a></li>
-                        <li><a href="contacto.html?servicio=corte-dama#reservar">Corte de dama</a></li>
-                        <li><a href="contacto.html?servicio=rayos#reservar">Rayos</a></li>
-                        <li><a href="contacto.html?servicio=mechas#reservar">Mechas</a></li>
-                        <li><a href="contacto.html?servicio=tratamientos#reservar">Tratamientos capilares</a></li>
-                        <li><a href="contacto.html?servicio=tintes#reservar">Tintes</a></li>
-                        <li><a href="contacto.html?servicio=depilaciones#reservar">Depilaciones</a></li>
-                        <li><a href="contacto.html?servicio=pedicure#reservar">Pedicure</a></li>
-                        <li><a href="contacto.html?servicio=maquillaje#reservar">Diseño de maquillaje</a></li>
-                        <li><a href="contacto.html?servicio=peinados#reservar">Peinados para ocasiones especiales</a></li>
-                    </ul>
-                </li>
-                <li><a href="lookbook.html">Lookbook</a></li>
-                <li><a href="boutique.html">Boutique</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-                <li><a href="nosotros.html">Nosotros</a></li>
-                <li class="nav-mobile-cta">
-                    <a href="contacto.html#reservar" class="btn btn-primary">Reservar Cita</a>
-                </li>
-            </ul>
-        </nav>
-
-        <div class="nav-actions">
-            <a href="login.html" class="icon-login" aria-label="Iniciar Sesión">
-                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-            </a>
-            <a href="contacto.html#reservar" class="btn btn-primary nav-desktop-cta">Reservar Cita</a>
-
-            <button
-                class="menu-toggle"
-                id="menu-toggle"
-                aria-label="Abrir menú"
-                aria-expanded="false"
-                aria-controls="nav-menu"
-                type="button">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </header>
+<body class="font-body bg-alabaster text-ink antialiased">
+    <header id="site-header"></header>
 
     <main>
-        <section class="servicios-hero">
-            <div class="servicios-hero-content">
-                <h2>Nuestro menú de servicios</h2>
-                <p>Déjate consentir por nuestros expertos con productos de alta gama.</p>
+        <section class="py-20 px-4 text-center text-white"
+            style="background: linear-gradient(135deg, rgba(20,18,16,0.82), rgba(26,26,26,0.72)), url('img/salon.jpg') center/cover no-repeat;">
+            <div class="max-w-3xl mx-auto">
+                <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-light mb-3">Catálogo profesional</span>
+                <h2 class="font-heading text-4xl sm:text-5xl font-bold mb-4">Nuestro menú de servicios</h2>
+                <p class="text-sm sm:text-base text-white/80 max-w-xl mx-auto">Déjate consentir por nuestros expertos con productos de alta gama.</p>
             </div>
         </section>
 
-        <!-- Catálogo dinámico conectado a MySQL (filtros por categoría + buscador + tarjetas) -->
-        <div id="catalogo-servicios-dinamico"></div>
+        <section class="py-10">
+            <div id="catalogo-servicios-dinamico"></div>
+        </section>
 
-        <section class="servicios-cta">
-            <h3>¿No sabes qué servicio elegir?</h3>
-            <p>Cuéntanos qué buscas y te ayudamos a encontrar la mejor opción. Para mechas y rayos, agenda una valoración previa.</p>
-            <div class="cta-botones">
-                <a href="contacto.html#reservar" class="btn btn-gold">Reservar cita</a>
-                <a href="lookbook.html" class="btn btn-outline">Ver el lookbook</a>
+        <section class="py-14 px-4 bg-white border-t border-line text-center">
+            <div class="max-w-2xl mx-auto">
+                <h3 class="font-heading text-2xl sm:text-3xl font-semibold text-noir mb-3">¿No sabes qué servicio elegir?</h3>
+                <p class="text-sm text-muted mb-7 leading-relaxed">Cuéntanos qué buscas y te ayudamos a encontrar la mejor opción. Para mechas y rayos, agenda una valoración previa.</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="contacto.html#reservar" class="px-7 py-3 bg-gold text-noir text-xs font-bold uppercase tracking-[0.16em] rounded-sm hover:bg-gold-light transition-colors">Reservar cita</a>
+                    <a href="lookbook.html" class="px-7 py-3 border border-noir text-noir text-xs font-semibold uppercase tracking-[0.16em] rounded-sm hover:bg-noir hover:text-white transition-colors">Ver el lookbook</a>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer>
-        <div class="footer-container">
-            <div class="footer-col">
-                <h4>YADY ESTUDIO</h4>
-                <p>Tu refugio de belleza en la ciudad.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Horarios</h4>
-                <p>Lun - Sáb: 10:00 AM - 8:00 PM</p>
-                <p>Dom: 11:00 AM - 5:00 PM</p>
-                <p>Contamos con servicio a domicilio</p>
-                <p>y citas fuera de horario sujetas a disponibilidad</p>
-            </div>
-            <div class="footer-col">
-                <h4>Contacto</h4>
-                <p>WhatsApp: +52 715-305-00-47</p>
+    <footer id="site-footer"></footer>
 
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    <a href="#" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
-                    <a href="#" aria-label="Snapchat"><i class="fab fa-snapchat-ghost"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 YADY ESTUDIO. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-
-    <script src="js/modernizr.js" defer></script>
-    <script src="js/main.js" defer></script>
-    <script src="js/navbar.js" defer></script>
-    <script src="js/servicios-catalogo.js" defer></script>
+    <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/servicios.js"></script>
 </body>
 </html>

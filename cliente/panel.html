@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/tailwind-config.js"></script>
+    <link rel="icon" type="image/jpeg" href="../img/logo2.jpg">
+    <title>Mi Espacio | YADY ESTUDIO</title>
+</head>
+<body class="font-body bg-alabaster text-ink antialiased">
+    <div id="cli-backdrop" hidden class="fixed inset-0 z-30 bg-black/50 lg:hidden"></div>
+
+    <div class="min-h-screen flex">
+        <!-- BARRA LATERAL -->
+        <aside id="cli-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-noir text-white flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+            <div>
+                <div class="p-6 border-b border-white/10">
+                    <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-light mb-1">Experiencia VIP</span>
+                    <h1 class="font-heading text-xl font-bold tracking-[0.16em]">YADY ESTUDIO</h1>
+                    <p class="text-xs text-white/60 mt-0.5">Centro, Zitácuaro</p>
+                </div>
+
+                <nav class="p-4 space-y-1.5" aria-label="Menú de cliente">
+                    <button type="button" data-section="sec-citas" class="nav-tab w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium bg-white/10 text-gold-light transition-colors">
+                        <div class="flex items-center gap-3"><i class="fa-regular fa-calendar-check w-4"></i><span>Mis citas</span></div>
+                        <span id="badge-cli-activas" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-gold text-noir">0</span>
+                    </button>
+                    <button type="button" data-section="sec-favoritos" class="nav-tab w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium text-white/75 hover:bg-white/5 transition-colors">
+                        <div class="flex items-center gap-3"><i class="fa-regular fa-heart w-4"></i><span>Looks guardados</span></div>
+                        <span id="badge-cli-favs" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-white/15">0</span>
+                    </button>
+                    <button type="button" data-section="sec-bolsa" class="nav-tab w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium text-white/75 hover:bg-white/5 transition-colors">
+                        <div class="flex items-center gap-3"><i class="fa-solid fa-bag-shopping w-4"></i><span>Mi bolsa boutique</span></div>
+                        <span id="badge-cli-bolsa" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-white/15">0</span>
+                    </button>
+                    <button type="button" data-section="sec-perfil" class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/75 hover:bg-white/5 transition-colors">
+                        <i class="fa-regular fa-user w-4"></i><span>Mi perfil</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-white/10 space-y-2">
+                <a href="../index.html" class="flex items-center gap-3 px-4 py-2.5 text-xs text-white/75 hover:text-gold-light transition-colors">
+                    <i class="fa-solid fa-house w-4"></i> Volver al inicio
+                </a>
+                <a href="../lookbook.html" class="flex items-center gap-3 px-4 py-2.5 text-xs text-white/75 hover:text-gold-light transition-colors">
+                    <i class="fa-solid fa-wand-magic-sparkles w-4"></i> Explorar Lookbook
+                </a>
+                <button type="button" id="btn-cli-logout" class="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-red-300 hover:bg-red-500/10 rounded-lg transition-colors">
+                    <i class="fa-solid fa-right-from-bracket w-4"></i> Cerrar sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <header class="bg-white border-b border-line px-4 sm:px-8 h-20 flex items-center justify-between gap-4 sticky top-0 z-20">
+                <div class="flex items-center gap-3">
+                    <button type="button" id="btn-sidebar-toggle" class="lg:hidden p-2 text-noir border border-line rounded" aria-label="Abrir menú">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-dark">Bienvenida a tu espacio</span>
+                        <h2 id="topbar-titulo" class="font-heading text-xl sm:text-2xl font-semibold text-noir">Mis citas</h2>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button type="button" id="btn-abrir-nueva-cita" class="inline-flex items-center gap-2 px-4 py-2 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark transition-colors">
+                        <i class="fa-solid fa-plus"></i> <span class="hidden sm:inline">Agendar cita</span>
+                    </button>
+
+                    <div class="flex items-center gap-3">
+                        <div class="hidden sm:block text-right">
+                            <strong id="topbar-nombre" class="block text-sm text-noir">Clienta</strong>
+                            <span id="topbar-correo" class="block text-xs text-muted"></span>
+                        </div>
+                        <div id="topbar-avatar" class="w-10 h-10 rounded-full bg-gold/20 border border-gold text-gold-dark font-heading font-bold flex items-center justify-center" aria-hidden="true">C</div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="p-4 sm:p-8 space-y-6 max-w-7xl w-full mx-auto">
+                <!-- TARJETA DESTACADA + KPIs -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <article id="proxima-cita-box" class="lg:col-span-6 bg-noir text-white rounded-xl p-6 flex flex-col justify-center border border-gold/30 shadow-sm">
+                        <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-light mb-1.5">Próxima reservación</span>
+                        <h3 id="proxima-titulo" class="font-heading text-xl sm:text-2xl font-semibold mb-1.5">Sin citas próximas agendadas</h3>
+                        <p id="proxima-detalle" class="text-xs sm:text-sm text-white/75">Reserva tu próximo cambio de imagen o tratamiento capilar en segundos.</p>
+                    </article>
+
+                    <div class="lg:col-span-6 grid grid-cols-3 gap-4">
+                        <article class="bg-white border border-line rounded-xl p-5 flex flex-col justify-center">
+                            <span class="text-xs text-muted mb-1">Citas realizadas</span>
+                            <strong id="kpi-cli-completadas" class="font-heading text-2xl sm:text-3xl text-noir">0</strong>
+                        </article>
+                        <article class="bg-white border border-line rounded-xl p-5 flex flex-col justify-center">
+                            <span class="text-xs text-muted mb-1">Looks favoritos</span>
+                            <strong id="kpi-cli-favs" class="font-heading text-2xl sm:text-3xl text-noir">0</strong>
+                        </article>
+                        <article class="bg-white border border-line rounded-xl p-5 flex flex-col justify-center">
+                            <span class="text-xs text-muted mb-1">En bolsa boutique</span>
+                            <strong id="kpi-cli-bolsa" class="font-heading text-2xl sm:text-3xl text-noir">0</strong>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- 1. MIS CITAS -->
+                <section id="sec-citas" class="cli-section bg-white border border-line rounded-xl p-6 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-line">
+                        <div>
+                            <h3 class="font-heading text-xl font-semibold text-noir">Historial y reservaciones</h3>
+                            <p class="text-xs text-muted mt-0.5">Consulta el estado de tus citas, confirma por WhatsApp o cancela con anticipación</p>
+                        </div>
+                        <button type="button" id="btn-nueva-cita-sec" class="inline-flex items-center gap-2 px-4 py-2 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark">
+                            <i class="fa-regular fa-calendar-plus"></i> Nueva reservación
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-line text-[11px] uppercase tracking-wider text-muted">
+                                    <th class="px-4 py-3">Servicio</th>
+                                    <th class="px-4 py-3">Fecha y hora</th>
+                                    <th class="px-4 py-3">Especialista</th>
+                                    <th class="px-4 py-3">Modalidad</th>
+                                    <th class="px-4 py-3">Estado</th>
+                                    <th class="px-4 py-3">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-cli-citas">
+                                <tr><td colspan="6" class="px-4 py-10 text-center text-sm text-muted">Cargando tus citas...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 2. LOOKS FAVORITOS -->
+                <section id="sec-favoritos" class="cli-section hidden bg-white border border-line rounded-xl p-6 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-line">
+                        <div>
+                            <h3 class="font-heading text-xl font-semibold text-noir">Mis estilos guardados del Lookbook</h3>
+                            <p class="text-xs text-muted mt-0.5">Inspírate con los trabajos que marcaste y agenda el tuyo con un clic</p>
+                        </div>
+                        <a href="../lookbook.html" class="px-4 py-2 border border-noir text-noir text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-noir hover:text-white">Ir al Lookbook</a>
+                    </div>
+                    <div id="cli-favs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                </section>
+
+                <!-- 3. MI BOLSA BOUTIQUE -->
+                <section id="sec-bolsa" class="cli-section hidden bg-white border border-line rounded-xl p-6 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-line">
+                        <div>
+                            <h3 class="font-heading text-xl font-semibold text-noir">Productos en tu bolsa de compras</h3>
+                            <p class="text-xs text-muted mt-0.5">Aparta tus productos A.V.Y.N.A y Marcel Carré París para recoger en sucursal</p>
+                        </div>
+                        <a href="../boutique.html" class="px-4 py-2 border border-noir text-noir text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-noir hover:text-white">Seguir comprando</a>
+                    </div>
+                    <div id="cli-bolsa-contenido"></div>
+                </section>
+
+                <!-- 4. MI PERFIL -->
+                <section id="sec-perfil" class="cli-section hidden bg-white border border-line rounded-xl p-6 shadow-sm max-w-3xl">
+                    <div class="pb-5 mb-6 border-b border-line">
+                        <h3 class="font-heading text-xl font-semibold text-noir">Mis datos personales</h3>
+                        <p class="text-xs text-muted mt-0.5">Actualiza tu información de contacto para agilizar tus futuras reservaciones</p>
+                    </div>
+
+                    <form id="form-cli-perfil" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cp-nombre" class="block text-xs font-semibold uppercase tracking-wider mb-1">Nombre(s) *</label>
+                                <input type="text" id="cp-nombre" required class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm">
+                            </div>
+                            <div>
+                                <label for="cp-ap-paterno" class="block text-xs font-semibold uppercase tracking-wider mb-1">Apellido paterno *</label>
+                                <input type="text" id="cp-ap-paterno" required class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cp-ap-materno" class="block text-xs font-semibold uppercase tracking-wider mb-1">Apellido materno</label>
+                                <input type="text" id="cp-ap-materno" class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm">
+                            </div>
+                            <div>
+                                <label for="cp-telefono" class="block text-xs font-semibold uppercase tracking-wider mb-1">Teléfono / WhatsApp (10 dígitos) *</label>
+                                <input type="tel" id="cp-telefono" maxlength="10" required class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="cp-correo" class="block text-xs font-semibold uppercase tracking-wider mb-1">Correo electrónico (usuario de acceso)</label>
+                            <input type="email" id="cp-correo" disabled class="w-full px-3.5 py-2.5 bg-gray-100 border border-line rounded text-sm text-muted">
+                        </div>
+
+                        <hr class="border-line my-4">
+                        <p class="text-xs text-muted">Cambiar contraseña (deja en blanco si no deseas modificarla)</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cp-pass-actual" class="block text-xs font-semibold uppercase tracking-wider mb-1">Contraseña actual</label>
+                                <div class="pass-field-wrap relative">
+                                    <input type="password" id="cp-pass-actual" placeholder="••••••••" autocomplete="current-password" class="w-full pr-10 px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm">
+                                    <button type="button" class="btn-toggle-pass absolute right-3 top-1/2 -translate-y-1/2 text-muted" aria-label="Mostrar u ocultar contraseña actual">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="cp-pass-nueva" class="block text-xs font-semibold uppercase tracking-wider mb-1">Nueva contraseña (mín. 6 caracteres)</label>
+                                <div class="pass-field-wrap relative">
+                                    <input type="password" id="cp-pass-nueva" minlength="6" placeholder="••••••••" autocomplete="new-password" class="w-full pr-10 px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm">
+                                    <button type="button" class="btn-toggle-pass absolute right-3 top-1/2 -translate-y-1/2 text-muted" aria-label="Mostrar u ocultar nueva contraseña">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex justify-end">
+                            <button type="submit" class="px-6 py-2.5 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark">Guardar cambios</button>
+                        </div>
+                    </form>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL NUEVA CITA -->
+    <div id="modal-cli-cita" hidden class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 flex items-center justify-center">
+        <div role="dialog" aria-modal="true" aria-labelledby="modal-cli-cita-titulo" class="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-line">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-line">
+                <h3 id="modal-cli-cita-titulo" class="font-heading text-xl font-semibold text-noir">Reservar nueva cita</h3>
+                <button type="button" id="btn-cerrar-cli-cita" class="w-8 h-8 rounded-full border border-line flex items-center justify-center text-muted hover:text-noir"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="form-cli-cita" class="space-y-4">
+                <div>
+                    <label for="cc-servicio" class="block text-xs font-semibold uppercase tracking-wider mb-1">Servicio deseado *</label>
+                    <select id="cc-servicio" required class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm"></select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="cc-estilista" class="block text-xs font-semibold uppercase tracking-wider mb-1">Especialista</label>
+                        <select id="cc-estilista" class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm">
+                            <option value="Sin preferencia">Sin preferencia (primera disponible)</option>
+                            <option value="Yadira Darío">Yadira Darío — Colorimetría y Corte</option>
+                            <option value="Carlos Mendoza">Carlos Mendoza — Tratamientos y Estilizado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="cc-modalidad" class="block text-xs font-semibold uppercase tracking-wider mb-1">Modalidad</label>
+                        <select id="cc-modalidad" class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm">
+                            <option value="En sucursal (Centro)">En sucursal (Centro, Zitácuaro)</option>
+                            <option value="Servicio a domicilio">Servicio a domicilio</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="cc-fecha" class="block text-xs font-semibold uppercase tracking-wider mb-1">Fecha preferida *</label>
+                        <input type="date" id="cc-fecha" required class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm">
+                    </div>
+                    <div>
+                        <label for="cc-hora" class="block text-xs font-semibold uppercase tracking-wider mb-1">Horario preferido *</label>
+                        <select id="cc-hora" required class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm"></select>
+                    </div>
+                </div>
+                <div>
+                    <label for="cc-notas" class="block text-xs font-semibold uppercase tracking-wider mb-1">Notas adicionales</label>
+                    <textarea id="cc-notas" rows="3" placeholder="Cuéntanos algún detalle para prepararnos para tu visita..." class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" id="btn-cancelar-cli-cita" class="px-4 py-2 border border-line text-xs font-semibold rounded-sm hover:bg-alabaster">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark">Confirmar reservación</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="cli-toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-5 py-3 bg-noir text-white text-xs font-medium rounded-lg shadow-xl border border-gold/40 opacity-0 pointer-events-none translate-y-3 transition-all duration-300"></div>
+
+    <script type="module" src="../js/cliente.js"></script>
+</body>
+</html>

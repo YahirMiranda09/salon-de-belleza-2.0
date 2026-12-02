@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/tailwind-config.js"></script>
+    <link rel="icon" type="image/jpeg" href="../img/logo2.jpg">
+    <title>Panel Especialista | YADY ESTUDIO</title>
+</head>
+<body class="font-body bg-alabaster text-ink antialiased">
+    <div id="emp-backdrop" hidden class="fixed inset-0 z-30 bg-black/50 lg:hidden"></div>
+
+    <div class="min-h-screen flex">
+        <!-- BARRA LATERAL -->
+        <aside id="emp-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-noir text-white flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+            <div>
+                <div class="p-6 border-b border-white/10">
+                    <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-light mb-1">Cabina &amp; Estilismo</span>
+                    <h1 class="font-heading text-xl font-bold tracking-[0.16em]">YADY ESTUDIO</h1>
+                    <p class="text-xs text-white/60 mt-0.5">Portal de especialistas</p>
+                </div>
+
+                <nav class="p-4 space-y-1.5" aria-label="Menú de especialista">
+                    <button type="button" data-section="sec-agenda" class="nav-tab w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium bg-white/10 text-gold-light transition-colors">
+                        <div class="flex items-center gap-3"><i class="fa-regular fa-calendar-check w-4"></i><span>Mi agenda de citas</span></div>
+                        <span id="badge-emp-pendientes" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-gold text-noir">0</span>
+                    </button>
+                    <button type="button" data-section="sec-servicios" class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/75 hover:bg-white/5 transition-colors">
+                        <i class="fa-solid fa-scissors w-4"></i><span>Tarifario de servicios</span>
+                    </button>
+                    <button type="button" data-section="sec-boutique" class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/75 hover:bg-white/5 transition-colors">
+                        <i class="fa-solid fa-pump-soap w-4"></i><span>Stock de boutique</span>
+                    </button>
+                    <button type="button" data-section="sec-perfil" class="nav-tab w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-white/75 hover:bg-white/5 transition-colors">
+                        <i class="fa-regular fa-id-badge w-4"></i><span>Mi perfil y clave</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-white/10 space-y-2">
+                <a href="../index.html" class="flex items-center gap-3 px-4 py-2.5 text-xs text-white/75 hover:text-gold-light transition-colors">
+                    <i class="fa-solid fa-arrow-up-right-from-square w-4"></i> Ir al sitio público
+                </a>
+                <button type="button" id="btn-emp-logout" class="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-red-300 hover:bg-red-500/10 rounded-lg transition-colors">
+                    <i class="fa-solid fa-right-from-bracket w-4"></i> Cerrar sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <header class="bg-white border-b border-line px-4 sm:px-8 h-20 flex items-center justify-between gap-4 sticky top-0 z-20">
+                <div class="flex items-center gap-3">
+                    <button type="button" id="btn-sidebar-toggle" class="lg:hidden p-2 text-noir border border-line rounded" aria-label="Abrir menú">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-dark">Área de trabajo</span>
+                        <h2 id="topbar-titulo" class="font-heading text-xl sm:text-2xl font-semibold text-noir">Mi agenda de citas</h2>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="hidden sm:block text-right">
+                        <strong id="topbar-emp-nombre" class="block text-sm text-noir">Especialista</strong>
+                        <span id="topbar-emp-correo" class="block text-xs text-muted"></span>
+                    </div>
+                    <div id="topbar-emp-avatar" class="w-10 h-10 rounded-full bg-gold/20 border border-gold text-gold-dark font-heading font-bold flex items-center justify-center" aria-hidden="true">E</div>
+                </div>
+            </header>
+
+            <main class="p-4 sm:p-8 space-y-6 max-w-7xl w-full mx-auto">
+                <!-- KPIs -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <article class="bg-white border border-gold/50 rounded-xl p-5 flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center shrink-0"><i class="fa-regular fa-calendar"></i></div>
+                        <div><span class="block text-xs text-muted">Mis citas hoy</span><strong id="kpi-emp-hoy" class="font-heading text-2xl text-noir">0</strong></div>
+                    </article>
+                    <article class="bg-white border border-line rounded-xl p-5 flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-full bg-cream text-noir flex items-center justify-center shrink-0"><i class="fa-regular fa-clock"></i></div>
+                        <div><span class="block text-xs text-muted">Por confirmar</span><strong id="kpi-emp-pendientes" class="font-heading text-2xl text-noir">0</strong></div>
+                    </article>
+                    <article class="bg-white border border-line rounded-xl p-5 flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-full bg-cream text-noir flex items-center justify-center shrink-0"><i class="fa-solid fa-check-double"></i></div>
+                        <div><span class="block text-xs text-muted">Servicios completados</span><strong id="kpi-emp-completadas" class="font-heading text-2xl text-noir">0</strong></div>
+                    </article>
+                    <article class="bg-white border border-line rounded-xl p-5 flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-full bg-cream text-noir flex items-center justify-center shrink-0"><i class="fa-solid fa-bag-shopping"></i></div>
+                        <div><span class="block text-xs text-muted">Productos en stock</span><strong id="kpi-emp-stock" class="font-heading text-2xl text-noir">0</strong></div>
+                    </article>
+                </div>
+
+                <!-- 1. AGENDA -->
+                <section id="sec-agenda" class="emp-section bg-white border border-line rounded-xl p-6 shadow-sm">
+                    <div class="pb-5 mb-5 border-b border-line">
+                        <h3 class="font-heading text-xl font-semibold text-noir">Citas asignadas y disponibles</h3>
+                        <p class="text-xs text-muted mt-0.5">Confirma horarios, marca servicios completados o registra notas técnicas de colorimetría</p>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row gap-3 mb-5">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-muted text-xs"></i>
+                            <input type="search" id="filtro-emp-texto" placeholder="Buscar por clienta o servicio..." class="w-full pl-9 pr-4 py-2 bg-alabaster border border-line rounded text-sm">
+                        </div>
+                        <select id="filtro-emp-asignacion" aria-label="Filtrar asignación" class="px-3.5 py-2 bg-alabaster border border-line rounded text-sm">
+                            <option value="TODAS">Mis citas + Sin preferencia</option>
+                            <option value="MIAS">Solo asignadas a mí</option>
+                            <option value="DISPONIBLES">Disponibles (Sin preferencia)</option>
+                        </select>
+                        <select id="filtro-emp-estado" aria-label="Filtrar estado" class="px-3.5 py-2 bg-alabaster border border-line rounded text-sm">
+                            <option value="TODOS">Todos los estados</option>
+                            <option value="PENDIENTE">Pendientes</option>
+                            <option value="CONFIRMADA">Confirmadas</option>
+                            <option value="COMPLETADA">Completadas</option>
+                            <option value="CANCELADA">Canceladas</option>
+                        </select>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-line text-[11px] uppercase tracking-wider text-muted">
+                                    <th class="px-4 py-3">Clienta</th>
+                                    <th class="px-4 py-3">Servicio y notas técnicas</th>
+                                    <th class="px-4 py-3">Fecha y hora</th>
+                                    <th class="px-4 py-3">Modalidad</th>
+                                    <th class="px-4 py-3">Asignación</th>
+                                    <th class="px-4 py-3">Estado</th>
+                                    <th class="px-4 py-3">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-emp-citas">
+                                <tr><td colspan="7" class="px-4 py-10 text-center text-sm text-muted">Cargando agenda...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 2. TARIFARIO -->
+                <section id="sec-servicios" class="emp-section hidden bg-white border border-line rounded-xl p-6 shadow-sm">
+                    <div class="pb-5 mb-5 border-b border-line">
+                        <h3 class="font-heading text-xl font-semibold text-noir">Menú y precios de referencia</h3>
+                        <p class="text-xs text-muted mt-0.5">Consulta las tarifas vigentes del salón para cotizar en cabina</p>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-line text-[11px] uppercase tracking-wider text-muted">
+                                    <th class="px-4 py-3">Servicio</th>
+                                    <th class="px-4 py-3">Categoría</th>
+                                    <th class="px-4 py-3">Descripción</th>
+                                    <th class="px-4 py-3">Tarifa</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-emp-servicios"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 3. STOCK BOUTIQUE -->
+                <section id="sec-boutique" class="emp-section hidden bg-white border border-line rounded-xl p-6 shadow-sm">
+                    <div class="pb-5 mb-5 border-b border-line">
+                        <h3 class="font-heading text-xl font-semibold text-noir">Disponibilidad en Boutique</h3>
+                        <p class="text-xs text-muted mt-0.5">Verifica existencias en tiempo real antes de recomendar productos de cuidado en casa</p>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-line text-[11px] uppercase tracking-wider text-muted">
+                                    <th class="px-4 py-3">Producto</th>
+                                    <th class="px-4 py-3">Marca</th>
+                                    <th class="px-4 py-3">Presentación</th>
+                                    <th class="px-4 py-3">Precio público</th>
+                                    <th class="px-4 py-3">Disponibilidad</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-emp-productos"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 4. PERFIL -->
+                <section id="sec-perfil" class="emp-section hidden bg-white border border-line rounded-xl p-6 shadow-sm max-w-3xl">
+                    <div class="pb-5 mb-6 border-b border-line">
+                        <h3 class="font-heading text-xl font-semibold text-noir">Datos de mi cuenta</h3>
+                        <p class="text-xs text-muted mt-0.5">Mantén actualizado tu teléfono o cambia tu contraseña de acceso</p>
+                    </div>
+
+                    <form id="form-emp-perfil" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Nombre completo</label>
+                                <input type="text" id="ep-nombre" disabled class="w-full px-3.5 py-2.5 bg-gray-100 border border-line rounded text-sm text-muted">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Correo institucional</label>
+                                <input type="email" id="ep-correo" disabled class="w-full px-3.5 py-2.5 bg-gray-100 border border-line rounded text-sm text-muted">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="ep-telefono" class="block text-xs font-semibold uppercase tracking-wider mb-1">Teléfono / WhatsApp (10 dígitos) *</label>
+                                <input type="tel" id="ep-telefono" maxlength="10" required class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Rol en el sistema</label>
+                                <input type="text" value="ESPECIALISTA / EMPLEADO" disabled class="w-full px-3.5 py-2.5 bg-gray-100 border border-line rounded text-sm text-muted">
+                            </div>
+                        </div>
+
+                        <hr class="border-line my-4">
+                        <p class="text-xs text-muted">Cambiar contraseña (deja en blanco si no deseas modificarla)</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="ep-pass-actual" class="block text-xs font-semibold uppercase tracking-wider mb-1">Contraseña actual</label>
+                                <input type="password" id="ep-pass-actual" placeholder="••••••••" class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm">
+                            </div>
+                            <div>
+                                <label for="ep-pass-nueva" class="block text-xs font-semibold uppercase tracking-wider mb-1">Nueva contraseña (mín. 6 caracteres)</label>
+                                <input type="password" id="ep-pass-nueva" placeholder="••••••••" class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm">
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex justify-end">
+                            <button type="submit" class="px-6 py-2.5 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark">Guardar cambios</button>
+                        </div>
+                    </form>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL NOTAS TÉCNICAS -->
+    <div id="modal-notas" hidden class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 flex items-center justify-center">
+        <div role="dialog" aria-modal="true" aria-labelledby="modal-notas-titulo" class="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-line">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-line">
+                <h3 id="modal-notas-titulo" class="font-heading text-xl font-semibold text-noir">Ficha técnica de la cita</h3>
+                <button type="button" id="btn-cerrar-modal-notas" class="w-8 h-8 rounded-full border border-line flex items-center justify-center text-muted hover:text-noir"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="form-emp-notas" class="space-y-4">
+                <input type="hidden" id="en-cita-id">
+                <p id="en-cita-resumen" class="text-xs font-medium text-gold-dark bg-cream p-3 rounded border border-line"></p>
+                <div>
+                    <label for="en-estado" class="block text-xs font-semibold uppercase tracking-wider mb-1">Estado del servicio</label>
+                    <select id="en-estado" class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm">
+                        <option value="PENDIENTE">PENDIENTE</option>
+                        <option value="CONFIRMADA">CONFIRMADA</option>
+                        <option value="COMPLETADA">COMPLETADA</option>
+                        <option value="CANCELADA">CANCELADA</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="en-notas" class="block text-xs font-semibold uppercase tracking-wider mb-1">Notas técnicas / fórmula aplicada</label>
+                    <textarea id="en-notas" rows="4" placeholder="Ej. Tono 8.1 + peróxido 20 vol, tiempo de pose 35 min. Se recomendó shampoo matizador..." class="w-full px-3.5 py-2.5 bg-alabaster border border-line rounded text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" id="btn-cancelar-notas" class="px-4 py-2 border border-line text-xs font-semibold rounded-sm hover:bg-alabaster">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 bg-noir text-white text-xs font-semibold uppercase tracking-wider rounded-sm hover:bg-gold-dark">Guardar ficha</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="emp-toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-5 py-3 bg-noir text-white text-xs font-medium rounded-lg shadow-xl border border-gold/40 opacity-0 pointer-events-none translate-y-3 transition-all duration-300"></div>
+
+    <script type="module" src="../js/empleado.js"></script>
+</body>
+</html>

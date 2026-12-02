@@ -1,83 +1,52 @@
-(() => {
-    "use strict";
+import {
+    supabase,
+    WHATSAPP_NUM,
+    PLACEHOLDER_IMG,
+    esc,
+    normalizar,
+    formatoMXN,
+    resolverImg,
+    mostrarToast,
+    obtenerSesionYPerfil,
+} from './supabase.js';
 
-    const BASE_STORAGE_KEY = "yadi_boutique_carrito";
-    const WHATSAPP_NUM = "527153050047";
+const gridContainer = document.getElementById('productos-grid');
+if (gridContainer) {
+    const BASE_STORAGE_KEY = 'yadi_boutique_carrito';
     let storageKey = `${BASE_STORAGE_KEY}_guest`;
 
-    const detectarUsuarioSesion = async () => {
-        try {
-            const res = await fetch("api/cliente.php?accion=resumen");
-            if (res.ok) {
-                const data = await res.json();
-                if (data.ok && data.perfil?.id) {
-                    storageKey = `${BASE_STORAGE_KEY}_${data.perfil.id}`;
-                    return;
-                }
-            }
-        } catch {}
-
-        storageKey = `${BASE_STORAGE_KEY}_guest`;
+    const ETIQUETAS_CATEGORIA = {
+        shampoo: 'Shampoo y limpieza',
+        tratamientos: 'Mascarillas y ampolletas',
+        estilizado: 'Sérums y termoprotectores',
+        color: 'Mantenimiento de color',
     };
 
-    const PLACEHOLDER_IMG =
-        "data:image/svg+xml;utf8," +
-        encodeURIComponent(
-            '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">' +
-            '<rect width="300" height="300" fill="#EAE5D9"/>' +
-            '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" ' +
-            'font-family="Georgia, serif" font-size="18" fill="#8C7A5B">YADY ESTUDIO</text></svg>'
-        );
+    let productosBD = [];
+    let carrito = [];
+    let categoriaActual = 'todos';
+    let textoBusqueda = '';
 
-    let productos = Array.from(document.querySelectorAll(".producto-card"));
-    const gridContainer = productos[0]?.parentElement || null;
-    const templateCard = productos[0] ? productos[0].cloneNode(true) : null;
+    const filterContainer = document.getElementById('boutique-filtros');
+    const inputBuscar = document.getElementById('boutique-buscar');
+    const vacioBox = document.getElementById('boutique-vacio');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartBackdrop = document.getElementById('cart-backdrop');
+    const cartItemsList = document.getElementById('cart-items');
+    const cartEmpty = document.getElementById('cart-empty');
+    const cartFooter = document.getElementById('cart-footer');
+    const cartSubtotal = document.getElementById('cart-subtotal');
+    const cartWhatsApp = document.getElementById('cart-whatsapp');
+    const contadoresBadge = Array.from(document.querySelectorAll('.js-cart-count'));
 
-    let filterBtns = Array.from(document.querySelectorAll(".b-filter-btn"));
-    const filterContainer = filterBtns[0]?.parentElement || null;
-    const inputBuscar = document.getElementById("boutique-buscar");
-    const vacioBox = document.getElementById("boutique-vacio");
-    const btnLimpiarFiltros = document.getElementById("btn-limpiar-boutique");
-
-    // Elementos de la bolsa lateral (Drawer)
-    const cartDrawer = document.getElementById("cart-drawer");
-    const cartBackdrop = document.getElementById("cart-backdrop");
-    const btnAbrirCarrito = document.getElementById("btn-abrir-carrito");
-    const btnAbrirCarritoHero = document.getElementById("btn-abrir-carrito-hero");
-    const btnCerrarCarrito = document.getElementById("cart-close");
-    const cartItemsList = document.getElementById("cart-items");
-    const cartEmpty = document.getElementById("cart-empty");
-    const cartFooter = document.getElementById("cart-footer");
-    const cartSubtotal = document.getElementById("cart-subtotal");
-    const cartWhatsApp = document.getElementById("cart-whatsapp");
-    const cartClear = document.getElementById("cart-clear");
-    const contadoresBadge = Array.from(document.querySelectorAll(".js-cart-count"));
-    const toast = document.getElementById("boutique-toast");
-
-    if (!productos.length) return;
-
-    let categoriaActual = "todos";
-    let textoBusqueda = "";
-    let toastTimer = null;
-
-    const normalizarTexto = (str) =>
-        (str || "")
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .trim();
-
-    // 1. Persistencia del carrito en localStorage por usuario
     const cargarCarrito = () => {
         try {
-            const raw = JSON.parse(localStorage.getItem(storageKey) || "[]");
+            const raw = JSON.parse(localStorage.getItem(storageKey) || '[]');
             return Array.isArray(raw) ? raw : [];
         } catch {
             return [];
         }
     };
-
-    let carrito = [];
 
     const guardarCarrito = () => {
         try {
@@ -85,247 +54,92 @@
         } catch {}
     };
 
-    const formatearMXN = (valor) =>
-        `$${Number(valor).toLocaleString("es-MX")} MXN`;
-
-    const mostrarToast = (mensaje) => {
-        if (!toast) return;
-        toast.textContent = mensaje;
-        toast.classList.add("is-visible");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-            toast.classList.remove("is-visible");
-        }, 2400);
-    };
-
-    // 2. Sincronización en tiempo real con MySQL (api/catalogo.php)
-    const ETIQUETAS_CATEGORIA = {
-        shampoo: "Shampoo",
-        tratamientos: "Tratamientos",
-        estilizado: "Estilizado",
-        color: "Color"
-    };
-
-    const construirTarjetaProducto = (prod) => {
-        const card = templateCard.cloneNode(true);
-        const stock = Number(prod.stock ?? 0);
-        const imgUrl =
-            prod.imagen_url && prod.imagen_url !== "img/logo2.png"
-                ? prod.imagen_url
-                : PLACEHOLDER_IMG;
-
-        card.dataset.id = String(prod.id);
-        card.dataset.category = prod.categoria || "shampoo";
-        card.dataset.name = prod.nombre || "Producto";
-        card.dataset.brand = prod.marca || "YADY ESTUDIO";
-        card.dataset.price = String(prod.precio || 0);
-        card.dataset.img = imgUrl;
-        card.dataset.stock = String(stock);
-
-        // 1. Imagen con respaldo
-        const imgEl = card.querySelector("img");
-        if (imgEl) {
-            imgEl.src = imgUrl;
-            imgEl.alt = prod.nombre || "Producto Boutique";
-            imgEl.onerror = () => {
-                imgEl.src = PLACEHOLDER_IMG;
-            };
-        }
-
-        // 2. Título y descripción
-        const tituloEl = card.querySelector("h3, h4");
-        if (tituloEl) tituloEl.textContent = prod.nombre;
-
-        const descEl = card.querySelector("p");
-        if (descEl) descEl.textContent = prod.descripcion || "";
-
-        // 3. Badge oscuro de marca
-        const brandOriginal = (templateCard.dataset.brand || "").trim();
-        const nodosHoja = Array.from(card.querySelectorAll("span, small, div, p, strong")).filter(
-            (el) => el.children.length === 0
-        );
-        const marcaEl = nodosHoja.find(
-            (el) => brandOriginal && el.textContent.trim() === brandOriginal
-        );
-        if (marcaEl) {
-            marcaEl.textContent = prod.marca;
-        }
-
-        // 4. Línea dorada de categoría y presentación (soporta •, · o texto de categoría)
-        const catOriginal = normalizarTexto(templateCard.dataset.category || "shampoo");
-        const metaEl = Array.from(card.querySelectorAll("span, small, div, p, strong, h5, h6")).find(
-            (el) =>
-                el !== tituloEl &&
-                el !== descEl &&
-                el !== marcaEl &&
-                !el.querySelector("h3, h4, p, button, img") &&
-                (/[•·|]/.test(el.textContent) ||
-                    (catOriginal && normalizarTexto(el.textContent).includes(catOriginal)))
-        );
-
-        if (metaEl) {
-            const claveCat = (prod.categoria || "Producto").trim();
-            const nombreCat = (ETIQUETAS_CATEGORIA[claveCat.toLowerCase()] || claveCat).toUpperCase();
-            const pres = (prod.presentacion || "").trim().toUpperCase();
-            metaEl.textContent = pres ? `${nombreCat} • ${pres}` : nombreCat;
-        }
-
-        // 5. Precio
-        const candidatosPrecio = Array.from(card.querySelectorAll("span, div, p, strong")).filter(
-            (el) => /\$\s*[\d,]+/.test(el.textContent)
-        );
-        const precioEl = candidatosPrecio[candidatosPrecio.length - 1];
-        if (precioEl) {
-            const precioFormateado = `$${Number(prod.precio).toLocaleString("es-MX")}`;
-            precioEl.innerHTML = precioEl.innerHTML.replace(/\$\s*[\d,.]+/, precioFormateado);
-        }
-
-        // 6. Botón según existencias
-        const btnAgregar = card.querySelector(".btn-agregar");
-        if (btnAgregar) {
-            if (stock <= 0) {
-                btnAgregar.disabled = true;
-                btnAgregar.textContent = "Agotado";
-                btnAgregar.style.opacity = "0.55";
-                btnAgregar.style.cursor = "not-allowed";
-            } else {
-                btnAgregar.disabled = false;
-                btnAgregar.style.opacity = "";
-                btnAgregar.style.cursor = "";
-            }
-        }
-
-        return card;
-    };
-    
-    const sincronizarBotonesCategorias = (productosBD) => {
+    const renderizarFiltros = () => {
         if (!filterContainer) return;
-
-        const existentes = new Set(
-            filterBtns.map((b) => normalizarTexto(b.dataset.filter || ""))
+        const catsUnicas = Array.from(
+            new Set([
+                ...Object.keys(ETIQUETAS_CATEGORIA),
+                ...productosBD.map((p) => (p.categoria || '').trim()).filter(Boolean),
+            ])
         );
+        const catNorm = normalizar(categoriaActual);
+        const btnBase = 'b-filter-btn px-4 py-2 rounded-full text-xs font-medium tracking-wide border transition-all cursor-pointer';
+        const btnAct = 'bg-noir text-white border-noir';
+        const btnInact = 'bg-white text-ink border-line hover:border-gold-dark';
 
-        productosBD.forEach((prod) => {
-            const catRaw = (prod.categoria || "").trim();
-            const catNorm = normalizarTexto(catRaw);
-            if (!catRaw || existentes.has(catNorm)) return;
-
-            existentes.add(catNorm);
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "b-filter-btn";
-            btn.dataset.filter = catRaw;
-            btn.textContent = catRaw.toUpperCase();
-            filterContainer.appendChild(btn);
-        });
-
-        filterBtns = Array.from(filterContainer.querySelectorAll(".b-filter-btn"));
+        filterContainer.innerHTML = [
+            `<button type="button" class="${btnBase} ${catNorm === 'todos' ? btnAct : btnInact}" data-filter="todos">Todos</button>`,
+            ...catsUnicas.map(
+                (c) =>
+                    `<button type="button" class="${btnBase} ${catNorm === normalizar(c) ? btnAct : btnInact}" data-filter="${esc(c)}">${esc(
+                        ETIQUETAS_CATEGORIA[c.toLowerCase()] || c
+                    )}</button>`
+            ),
+        ].join('');
     };
 
-    const cargarProductosDesdeBD = async () => {
-        if (!gridContainer || !templateCard) return;
+    const renderizarProductos = () => {
+        const termino = normalizar(textoBusqueda);
+        const filtroNorm = normalizar(categoriaActual);
 
-        try {
-            const res = await fetch("api/catalogo.php");
-            if (!res.ok) return;
-            const data = await res.json();
-            if (!data.ok || !Array.isArray(data.productos) || !data.productos.length) return;
-
-            gridContainer.innerHTML = "";
-            data.productos.forEach((prod) => {
-                gridContainer.appendChild(construirTarjetaProducto(prod));
-            });
-
-            productos = Array.from(gridContainer.querySelectorAll(".producto-card"));
-            sincronizarBotonesCategorias(data.productos);
-        } catch {}
-    };
-
-    // 3. Filtrado y búsqueda del catálogo
-    const filtrarCatalogo = () => {
-        const termino = normalizarTexto(textoBusqueda);
-        const filtroNorm = normalizarTexto(categoriaActual);
-        let visibles = 0;
-
-        productos.forEach((card) => {
-            const cat = normalizarTexto(card.dataset.category || "");
-            const nombre = normalizarTexto(card.dataset.name);
-            const marca = normalizarTexto(card.dataset.brand);
-            const desc = normalizarTexto(card.querySelector("p")?.textContent);
-
-            const coincideCat = filtroNorm === "todos" || cat === filtroNorm;
-            const coincideBusqueda =
+        const filtrados = productosBD.filter((p) => {
+            const okCat = filtroNorm === 'todos' || normalizar(p.categoria) === filtroNorm;
+            const okTxt =
                 !termino ||
-                nombre.includes(termino) ||
-                marca.includes(termino) ||
-                desc.includes(termino);
-
-            const mostrar = coincideCat && coincideBusqueda;
-            card.hidden = !mostrar;
-            if (mostrar) visibles += 1;
+                normalizar(p.nombre).includes(termino) ||
+                normalizar(p.marca).includes(termino) ||
+                normalizar(p.descripcion).includes(termino);
+            return okCat && okTxt;
         });
 
-        if (vacioBox) {
-            vacioBox.hidden = visibles > 0;
-        }
-    };
+        if (vacioBox) vacioBox.hidden = filtrados.length > 0;
 
-    filterContainer?.addEventListener("click", (e) => {
-        const btn = e.target.closest(".b-filter-btn");
-        if (!btn) return;
-        categoriaActual = btn.dataset.filter || "todos";
-        filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-        filtrarCatalogo();
-    });
+        gridContainer.innerHTML = filtrados
+            .map((prod) => {
+                const stock = Number(prod.stock ?? 0);
+                const imgUrl =
+                    prod.imagen_url && prod.imagen_url !== 'img/logo2.png' && prod.imagen_url !== 'img/logo2.jpg'
+                        ? resolverImg(prod.imagen_url, '', PLACEHOLDER_IMG)
+                        : PLACEHOLDER_IMG;
+                const nombreCat = (ETIQUETAS_CATEGORIA[normalizar(prod.categoria)] || prod.categoria || 'Producto').toUpperCase();
+                const pres = (prod.presentacion || '').trim().toUpperCase();
+                const meta = pres ? `${nombreCat} • ${pres}` : nombreCat;
 
-    inputBuscar?.addEventListener("input", (e) => {
-        textoBusqueda = e.target.value;
-        filtrarCatalogo();
-    });
-
-    btnLimpiarFiltros?.addEventListener("click", () => {
-        categoriaActual = "todos";
-        textoBusqueda = "";
-        if (inputBuscar) inputBuscar.value = "";
-        filterBtns.forEach((b) =>
-            b.classList.toggle("is-active", normalizarTexto(b.dataset.filter) === "todos")
-        );
-        filtrarCatalogo();
-    });
-
-    // 4. Renderizado y operaciones de la bolsa de compras
-    const construirUrlWhatsApp = (total) => {
-        const lineas = carrito.map(
-            (item) =>
-                `• ${item.cantidad}x ${item.nombre} (${item.marca}) — $${(
-                    item.precio * item.cantidad
-                ).toLocaleString("es-MX")} MXN`
-        );
-
-        const mensaje = [
-            "Hola YADY ESTUDIO, me gustaría apartar los siguientes productos de la Boutique:",
-            "",
-            ...lineas,
-            "",
-            `Subtotal estimado: ${formatearMXN(total)}`
-        ].join("\n");
-
-        return `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(mensaje)}`;
+                return `
+                <article class="bg-white border border-line rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:border-gold/60 transition-all flex flex-col">
+                    <div class="relative aspect-square overflow-hidden bg-cream">
+                        <span class="absolute top-3 left-3 z-10 px-3 py-1 bg-noir/85 text-gold-light text-[10px] font-semibold uppercase tracking-[0.14em] rounded-full">${esc(prod.marca)}</span>
+                        <img src="${esc(imgUrl)}" onerror="this.src='${PLACEHOLDER_IMG}'" alt="${esc(prod.nombre)}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <span class="block text-[11px] font-semibold tracking-[0.12em] text-gold-dark uppercase mb-1.5">${esc(meta)}</span>
+                            <h4 class="font-heading text-lg font-semibold text-noir mb-2">${esc(prod.nombre)}</h4>
+                            <p class="text-sm text-muted leading-relaxed">${esc(prod.descripcion || '')}</p>
+                        </div>
+                        <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
+                            <span class="text-lg font-bold text-noir">$${Number(prod.precio).toLocaleString('es-MX')} <small class="text-xs font-normal text-muted">MXN</small></span>
+                            <button type="button" data-id="${prod.id}" ${stock <= 0 ? 'disabled' : ''} class="btn-agregar px-4 py-2 rounded-sm text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
+                                stock <= 0
+                                    ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
+                                    : 'bg-noir text-white hover:bg-gold-dark cursor-pointer'
+                            }">
+                                ${stock <= 0 ? 'Agotado' : '<i class="fa-solid fa-plus mr-1"></i> Agregar'}
+                            </button>
+                        </div>
+                    </div>
+                </article>`;
+            })
+            .join('');
     };
 
     const renderizarCarrito = () => {
         const totalPiezas = carrito.reduce((acc, item) => acc + item.cantidad, 0);
-        const subtotal = carrito.reduce(
-            (acc, item) => acc + item.precio * item.cantidad,
-            0
-        );
+        const subtotal = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
 
-        contadoresBadge.forEach((badge) => {
-            badge.textContent = String(totalPiezas);
-        });
-
+        contadoresBadge.forEach((b) => (b.textContent = String(totalPiezas)));
         if (!cartItemsList) return;
-        cartItemsList.innerHTML = "";
+        cartItemsList.innerHTML = '';
 
         if (carrito.length === 0) {
             if (cartEmpty) cartEmpty.hidden = false;
@@ -336,137 +150,178 @@
         if (cartEmpty) cartEmpty.hidden = true;
         if (cartFooter) cartFooter.hidden = false;
 
-        carrito.forEach((item) => {
-            const li = document.createElement("li");
-            li.className = "cart-item";
-            li.innerHTML = `
-                <img src="${item.img || PLACEHOLDER_IMG}" onerror="this.src='${PLACEHOLDER_IMG}'" alt="${item.nombre}" class="cart-item-img">
-                <div class="cart-item-info">
-                    <h4>${item.nombre}</h4>
-                    <span class="cart-item-price">${formatearMXN(item.precio)}</span>
-                    <div class="cart-qty">
-                        <button type="button" data-action="dec" data-id="${item.id}" aria-label="Disminuir cantidad">−</button>
-                        <span>${item.cantidad}</span>
-                        <button type="button" data-action="inc" data-id="${item.id}" aria-label="Aumentar cantidad">+</button>
+        cartItemsList.innerHTML = carrito
+            .map(
+                (item) => `
+            <li class="flex items-center gap-3 p-3 bg-alabaster border border-line rounded-md">
+                <img src="${esc(item.img || PLACEHOLDER_IMG)}" onerror="this.src='${PLACEHOLDER_IMG}'" alt="${esc(item.nombre)}" class="w-16 h-16 rounded object-cover border border-line shrink-0">
+                <div class="flex-1 min-w-0">
+                    <h4 class="text-sm font-semibold text-noir truncate">${esc(item.nombre)}</h4>
+                    <span class="block text-xs text-gold-dark font-semibold mb-1.5">${formatoMXN(item.precio)}</span>
+                    <div class="inline-flex items-center border border-line bg-white rounded">
+                        <button type="button" data-action="dec" data-id="${item.id}" class="w-7 h-7 text-sm hover:bg-cream" aria-label="Disminuir cantidad">−</button>
+                        <span class="px-3 text-xs font-semibold">${item.cantidad}</span>
+                        <button type="button" data-action="inc" data-id="${item.id}" class="w-7 h-7 text-sm hover:bg-cream" aria-label="Aumentar cantidad">+</button>
                     </div>
                 </div>
-                <button type="button" class="cart-item-remove" data-action="remove" data-id="${item.id}" aria-label="Eliminar producto">
+                <button type="button" data-action="remove" data-id="${item.id}" class="p-2 text-muted hover:text-red-600 transition-colors" aria-label="Eliminar producto">
                     <i class="fa-solid fa-trash-can"></i>
                 </button>
-            `;
-            cartItemsList.appendChild(li);
-        });
+            </li>`
+            )
+            .join('');
 
-        if (cartSubtotal) {
-            cartSubtotal.textContent = formatearMXN(subtotal);
-        }
+        if (cartSubtotal) cartSubtotal.textContent = formatoMXN(subtotal);
         if (cartWhatsApp) {
-            cartWhatsApp.href = construirUrlWhatsApp(subtotal);
+            const lineas = carrito.map(
+                (i) => `• ${i.cantidad}x ${i.nombre} (${i.marca}) — $${(i.precio * i.cantidad).toLocaleString('es-MX')} MXN`
+            );
+            const msg = [
+                'Hola YADY ESTUDIO, me gustaría apartar los siguientes productos de la Boutique:',
+                '',
+                ...lineas,
+                '',
+                `Subtotal estimado: ${formatoMXN(subtotal)}`,
+            ].join('\n');
+            cartWhatsApp.href = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`;
         }
     };
 
-    const agregarProducto = (card) => {
-        const id = card.dataset.id;
-        const nombre = card.dataset.name || "Producto";
-        const marca = card.dataset.brand || "YADY ESTUDIO";
-        const precio = Number(card.dataset.price) || 0;
-        const img = card.dataset.img || card.querySelector("img")?.src || "";
-        const maxStock = card.dataset.stock !== undefined ? Number(card.dataset.stock) : 99;
-
+    const agregarProducto = (id) => {
+        const prod = productosBD.find((p) => String(p.id) === String(id));
+        if (!prod) return;
+        const maxStock = Number(prod.stock ?? 0);
         if (maxStock <= 0) {
-            mostrarToast(`"${nombre}" está agotado por el momento`);
+            mostrarToast('boutique-toast', `"${prod.nombre}" está agotado por el momento`);
             return;
         }
 
-        const existente = carrito.find((item) => item.id === id);
+        const existente = carrito.find((item) => String(item.id) === String(id));
         if (existente) {
             if (existente.cantidad >= maxStock) {
-                mostrarToast(`Solo hay ${maxStock} unidades disponibles`);
+                mostrarToast('boutique-toast', `Solo hay ${maxStock} unidades disponibles`);
                 return;
             }
             existente.cantidad += 1;
             existente.maxStock = maxStock;
         } else {
-            carrito.push({ id, nombre, marca, precio, img, cantidad: 1, maxStock });
+            const img =
+                prod.imagen_url && prod.imagen_url !== 'img/logo2.png' && prod.imagen_url !== 'img/logo2.jpg'
+                    ? resolverImg(prod.imagen_url, '', PLACEHOLDER_IMG)
+                    : PLACEHOLDER_IMG;
+            carrito.push({
+                id: String(prod.id),
+                nombre: prod.nombre,
+                marca: prod.marca,
+                precio: Number(prod.precio),
+                img,
+                cantidad: 1,
+                maxStock,
+            });
         }
-
         guardarCarrito();
         renderizarCarrito();
-        mostrarToast(`"${nombre}" agregado a tu bolsa`);
+        mostrarToast('boutique-toast', `"${prod.nombre}" agregado a tu bolsa`);
     };
 
-    gridContainer?.addEventListener("click", (e) => {
-        const btnAgregar = e.target.closest(".btn-agregar");
-        if (!btnAgregar || btnAgregar.disabled) return;
-        const card = btnAgregar.closest(".producto-card");
-        if (card) agregarProducto(card);
-    });
-
-    cartItemsList?.addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-action]");
-        if (!btn) return;
-
-        const { action, id } = btn.dataset;
-        const idx = carrito.findIndex((item) => item.id === id);
-        if (idx === -1) return;
-
-        if (action === "inc") {
-            const limite = carrito[idx].maxStock ?? 99;
-            if (carrito[idx].cantidad >= limite) {
-                mostrarToast(`Stock máximo disponible: ${limite} piezas`);
-                return;
-            }
-            carrito[idx].cantidad += 1;
-        } else if (action === "dec") {
-            carrito[idx].cantidad -= 1;
-            if (carrito[idx].cantidad <= 0) carrito.splice(idx, 1);
-        } else if (action === "remove") {
-            carrito.splice(idx, 1);
-        }
-
-        guardarCarrito();
-        renderizarCarrito();
-    });
-
-    cartClear?.addEventListener("click", () => {
-        carrito = [];
-        guardarCarrito();
-        renderizarCarrito();
-    });
-
-    // 5. Apertura y cierre de la bolsa lateral
     const abrirCarrito = () => {
         if (!cartDrawer || !cartBackdrop) return;
         cartBackdrop.hidden = false;
         cartDrawer.hidden = false;
-        document.body.style.overflow = "hidden";
-        btnCerrarCarrito?.focus();
+        document.body.style.overflow = 'hidden';
     };
 
     const cerrarCarrito = () => {
         if (!cartDrawer || !cartBackdrop) return;
         cartBackdrop.hidden = true;
         cartDrawer.hidden = true;
-        document.body.style.overflow = "";
+        document.body.style.overflow = '';
     };
 
-    btnAbrirCarrito?.addEventListener("click", abrirCarrito);
-    btnAbrirCarritoHero?.addEventListener("click", abrirCarrito);
-    btnCerrarCarrito?.addEventListener("click", cerrarCarrito);
-    cartBackdrop?.addEventListener("click", cerrarCarrito);
-
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && cartDrawer && !cartDrawer.hidden) {
-            cerrarCarrito();
-        }
+    filterContainer?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.b-filter-btn');
+        if (!btn) return;
+        categoriaActual = btn.dataset.filter || 'todos';
+        renderizarFiltros();
+        renderizarProductos();
     });
 
-    // Arranque inicial: detecta usuario, sincroniza con MySQL y renderiza
-    (async () => {
-        await detectarUsuarioSesion();
-        carrito = cargarCarrito();
-        await cargarProductosDesdeBD();
-        filtrarCatalogo();
+    inputBuscar?.addEventListener('input', (e) => {
+        textoBusqueda = e.target.value;
+        renderizarProductos();
+    });
+
+    document.getElementById('btn-limpiar-boutique')?.addEventListener('click', () => {
+        categoriaActual = 'todos';
+        textoBusqueda = '';
+        if (inputBuscar) inputBuscar.value = '';
+        renderizarFiltros();
+        renderizarProductos();
+    });
+
+    gridContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-agregar');
+        if (btn && !btn.disabled) agregarProducto(btn.dataset.id);
+    });
+
+    cartItemsList?.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const { action, id } = btn.dataset;
+        const idx = carrito.findIndex((i) => String(i.id) === String(id));
+        if (idx === -1) return;
+
+        if (action === 'inc') {
+            const lim = carrito[idx].maxStock ?? 99;
+            if (carrito[idx].cantidad >= lim) {
+                mostrarToast('boutique-toast', `Stock máximo disponible: ${lim} piezas`);
+                return;
+            }
+            carrito[idx].cantidad += 1;
+        } else if (action === 'dec') {
+            carrito[idx].cantidad -= 1;
+            if (carrito[idx].cantidad <= 0) carrito.splice(idx, 1);
+        } else if (action === 'remove') {
+            carrito.splice(idx, 1);
+        }
+        guardarCarrito();
         renderizarCarrito();
+    });
+
+    document.getElementById('cart-clear')?.addEventListener('click', () => {
+        carrito = [];
+        guardarCarrito();
+        renderizarCarrito();
+    });
+
+    document.getElementById('btn-abrir-carrito')?.addEventListener('click', abrirCarrito);
+    document.getElementById('btn-abrir-carrito-hero')?.addEventListener('click', abrirCarrito);
+    document.getElementById('cart-close')?.addEventListener('click', cerrarCarrito);
+    cartBackdrop?.addEventListener('click', cerrarCarrito);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && cartDrawer && !cartDrawer.hidden) cerrarCarrito();
+    });
+
+    (async () => {
+        gridContainer.innerHTML = `<div class="col-span-full text-center py-12 text-muted text-sm">Cargando productos de la boutique...</div>`;
+        try {
+            const auth = await obtenerSesionYPerfil();
+            if (auth?.perfil?.id) storageKey = `${BASE_STORAGE_KEY}_${auth.perfil.id}`;
+            carrito = cargarCarrito();
+
+            const { data, error } = await supabase
+                .from('productos')
+                .select('*')
+                .eq('activo', 1)
+                .order('id', { ascending: false });
+            if (error) throw error;
+
+            productosBD = data || [];
+            renderizarFiltros();
+            renderizarProductos();
+            renderizarCarrito();
+        } catch (err) {
+            gridContainer.innerHTML = `<div class="col-span-full text-center py-12 text-muted bg-white border border-line rounded-lg">No se pudieron cargar los productos: ${esc(err?.message || 'Error de conexión con Supabase.')}</div>`;
+        }
     })();
-})();
+}

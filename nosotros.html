@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,182 +7,93 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/nosotros.css">
-    <link rel="icon" type="image/png" href="img/logo2.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="icon" type="image/jpeg" href="img/logo2.jpg">
     <title>Nosotros | YADY ESTUDIO</title>
 </head>
-<body>
-    <!-- HEADER Y NAVEGACIÓN -->
-    <header class="navbar">
-        <div class="logo">
-            <a href="index.html">
-                <h1>YADY ESTUDIO</h1>
-                <span class="subtitle">Tu salón exclusivo en el centro de la ciudad</span>
-            </a>
-        </div>
-
-        <nav class="nav-menu" id="nav-menu">
-            <ul class="nav-links">
-                <li><a href="index.html">Inicio</a></li>
-                <li class="dropdown">
-                    <a href="servicios.html">Servicios</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="servicios.html" class="ver-todos">VER TODOS LOS SERVICIOS</a></li>
-                        <li><a href="servicios.html#corte-dama">CORTE DE DAMA</a></li>
-                        <li><a href="servicios.html#rayos">RAYOS</a></li>
-                        <li><a href="servicios.html#mechas">MECHAS</a></li>
-                        <li><a href="servicios.html#tratamientos">TRATAMIENTOS CAPILARES</a></li>
-                        <li><a href="servicios.html#tintes">TINTES</a></li>
-                        <li><a href="servicios.html#depilaciones">DEPILACIONES</a></li>
-                        <li><a href="servicios.html#pedicure">PEDICURE</a></li>
-                        <li><a href="servicios.html#maquillaje">DISEÑO DE MAQUILLAJE</a></li>
-                        <li><a href="servicios.html#peinados">PEINADOS PARA OCASIONES ESPECIALES</a></li>
-                    </ul>
-                </li>
-                <li><a href="lookbook.html">Lookbook</a></li>
-                <li><a href="boutique.html">Boutique</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-                <li><a href="nosotros.html" class="active">Nosotros</a></li>
-                <li class="nav-mobile-cta">
-                    <a href="contacto.html#reservar" class="btn btn-primary">Reservar Cita</a>
-                </li>
-            </ul>
-        </nav>
-
-        <div class="nav-actions">
-            <a href="login.html" class="icon-login" aria-label="Iniciar Sesión">
-                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-            </a>
-            <a href="contacto.html#reservar" class="btn btn-primary nav-desktop-cta">Reservar Cita</a>
-
-            <button
-                class="menu-toggle"
-                id="menu-toggle"
-                aria-label="Abrir menú"
-                aria-expanded="false"
-                aria-controls="nav-menu"
-                type="button">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </header>
+<body class="font-body bg-alabaster text-ink antialiased">
+    <header id="site-header"></header>
 
     <main>
-        <!-- PORTADA NOSOTROS -->
-        <section class="nosotros-hero">
-            <div class="nosotros-hero-content">
-                <span class="nosotros-kicker">Sobre el estudio</span>
-                <h2>Pasión por el arte de <em>realzar tu belleza</em></h2>
-                <p>Un espacio creado en el centro de Zitácuaro donde la técnica profesional, la calma y el trato cercano se unen en cada cita.</p>
+        <section class="py-20 px-4 text-center text-white"
+            style="background: linear-gradient(135deg, rgba(20,18,16,0.82), rgba(26,26,26,0.72)), url('img/salon.jpg') center/cover no-repeat;">
+            <div class="max-w-3xl mx-auto">
+                <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-light mb-3">Sobre el estudio</span>
+                <h2 class="font-heading text-4xl sm:text-5xl font-bold mb-4">Pasión por el arte de <em class="italic font-normal text-gold-light">realzar tu belleza</em></h2>
+                <p class="text-sm sm:text-base text-white/80 max-w-xl mx-auto">Un espacio creado en el centro de Zitácuaro donde la técnica profesional, la calma y el trato cercano se unen en cada cita.</p>
             </div>
         </section>
 
-        <!-- NUESTRA HISTORIA -->
-        <section class="nosotros-historia">
-            <div class="historia-grid">
-                <div class="historia-media">
-                    <img src="img/salon.jpg" alt="Instalaciones de YADY ESTUDIO">
+        <section class="py-16 px-4 bg-white border-b border-line">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="overflow-hidden rounded-lg border border-line shadow-md">
+                    <img src="img/salon.jpg" alt="Instalaciones de YADY ESTUDIO" class="w-full h-full object-cover aspect-[4/3]">
                 </div>
-                <div class="historia-texto">
-                    <span class="section-eyebrow">Nuestra esencia</span>
-                    <h3>Un refugio pensado para ti</h3>
-                    <p>En <strong>YADY ESTUDIO</strong> creemos que visitar el salón debe ser mucho más que un cambio de imagen: es una pausa para consentirte y renovar tu confianza.</p>
-                    <p>Especializados en colorimetría, diseño de corte, tratamientos capilares y maquillaje social, evaluamos cada detalle de tu cabello y estilo personal antes de iniciar cualquier procedimiento, garantizando resultados saludables y duraderos.</p>
-                    <div class="historia-firma">
-                        <span class="firma-nombre">Yadira Darío</span>
-                        <span class="firma-cargo">Fundadora &amp; Estilista Principal</span>
+                <div>
+                    <span class="block text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark mb-2">Nuestra esencia</span>
+                    <h3 class="font-heading text-3xl sm:text-4xl font-semibold text-noir mb-5">Un refugio pensado para ti</h3>
+                    <p class="text-sm sm:text-base text-muted leading-relaxed mb-4">
+                        En <strong class="text-noir">YADY ESTUDIO</strong> creemos que visitar el salón debe ser mucho más que un cambio de imagen: es una pausa para consentirte y renovar tu confianza.
+                    </p>
+                    <p class="text-sm sm:text-base text-muted leading-relaxed mb-8">
+                        Especializados en colorimetría, diseño de corte, tratamientos capilares y maquillaje social, evaluamos cada detalle de tu cabello y estilo personal antes de iniciar cualquier procedimiento, garantizando resultados saludables y duraderos.
+                    </p>
+                    <div class="pt-5 border-t border-line">
+                        <span class="block font-heading text-xl font-semibold text-noir">Yadira Darío</span>
+                        <span class="block text-xs uppercase tracking-[0.14em] text-gold-dark mt-0.5">Fundadora &amp; Estilista Principal</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- PILARES DEL ESTUDIO -->
-        <section class="nosotros-valores">
-            <div class="container">
-                <span class="section-eyebrow">Lo que nos distingue</span>
-                <h3>Nuestros pilares</h3>
-                <div class="valores-grid">
-                    <article class="valor-card">
-                        <div class="valor-icon">
-                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+        <section class="py-16 px-4">
+            <div class="max-w-6xl mx-auto text-center">
+                <span class="block text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark mb-2">Lo que nos distingue</span>
+                <h3 class="font-heading text-3xl font-semibold text-noir mb-10">Nuestros pilares</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                    <article class="bg-white border border-line rounded-lg p-7 shadow-sm">
+                        <div class="w-12 h-12 rounded-full bg-cream border border-line flex items-center justify-center text-gold-dark mb-5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-lg" aria-hidden="true"></i>
                         </div>
-                        <h4>Diagnóstico personalizado</h4>
-                        <p>Analizamos la estructura, porosidad e historial de tu cabello para recomendarte la técnica exacta que mejor te favorece.</p>
+                        <h4 class="font-heading text-xl font-semibold text-noir mb-2">Diagnóstico personalizado</h4>
+                        <p class="text-sm text-muted leading-relaxed">Analizamos la estructura, porosidad e historial de tu cabello para recomendarte la técnica exacta que mejor te favorece.</p>
                     </article>
 
-                    <article class="valor-card">
-                        <div class="valor-icon">
-                            <i class="fa-solid fa-gem" aria-hidden="true"></i>
+                    <article class="bg-white border border-line rounded-lg p-7 shadow-sm">
+                        <div class="w-12 h-12 rounded-full bg-cream border border-line flex items-center justify-center text-gold-dark mb-5">
+                            <i class="fa-solid fa-gem text-lg" aria-hidden="true"></i>
                         </div>
-                        <h4>Líneas de alta gama</h4>
-                        <p>Trabajamos exclusivamente con fórmulas profesionales de <strong>A.V.Y.N.A</strong> y <strong>Marcel Carré París</strong> para proteger la fibra capilar.</p>
+                        <h4 class="font-heading text-xl font-semibold text-noir mb-2">Líneas de alta gama</h4>
+                        <p class="text-sm text-muted leading-relaxed">Trabajamos exclusivamente con fórmulas profesionales de <strong class="text-noir">A.V.Y.N.A</strong> y <strong class="text-noir">Marcel Carré París</strong> para proteger la fibra capilar.</p>
                     </article>
 
-                    <article class="valor-card">
-                        <div class="valor-icon">
-                            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                    <article class="bg-white border border-line rounded-lg p-7 shadow-sm">
+                        <div class="w-12 h-12 rounded-full bg-cream border border-line flex items-center justify-center text-gold-dark mb-5">
+                            <i class="fa-solid fa-heart text-lg" aria-hidden="true"></i>
                         </div>
-                        <h4>Atención sin prisas</h4>
-                        <p>Agendamos cada cita con el tiempo necesario para brindarte comodidad, asesoría honesta y acabados impecables.</p>
+                        <h4 class="font-heading text-xl font-semibold text-noir mb-2">Atención sin prisas</h4>
+                        <p class="text-sm text-muted leading-relaxed">Agendamos cada cita con el tiempo necesario para brindarte comodidad, asesoría honesta y acabados impecables.</p>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- LLAMADO A LA ACCIÓN -->
-        <section class="nosotros-cta">
-            <div class="nosotros-cta-box">
-                <h3>¿Lista para vivir la experiencia YADY ESTUDIO?</h3>
-                <p>Agenda tu cita en el estudio o explora nuestro catálogo completo de servicios.</p>
-                <div class="cta-botones">
-                    <a href="contacto.html#reservar" class="btn btn-primary">Reservar cita</a>
-                    <a href="servicios.html" class="btn btn-ghost-dark">Ver servicios</a>
+        <section class="pb-16 px-4">
+            <div class="max-w-4xl mx-auto bg-white border border-line rounded-xl p-8 sm:p-12 text-center shadow-sm">
+                <h3 class="font-heading text-2xl sm:text-3xl font-semibold text-noir mb-3">¿Lista para vivir la experiencia YADY ESTUDIO?</h3>
+                <p class="text-sm text-muted mb-6">Agenda tu cita en el estudio o explora nuestro catálogo completo de servicios.</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="contacto.html#reservar" class="px-7 py-3 bg-noir text-white text-xs font-semibold uppercase tracking-[0.16em] rounded-sm hover:bg-gold-dark transition-colors">Reservar cita</a>
+                    <a href="servicios.html" class="px-7 py-3 border border-noir text-noir text-xs font-semibold uppercase tracking-[0.16em] rounded-sm hover:bg-noir hover:text-white transition-colors">Ver servicios</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- FOOTER -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-col">
-                <h4>YADY ESTUDIO</h4>
-                <p>Tu refugio de belleza en la ciudad.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Horarios</h4>
-                <p>Lun - Sáb: 10:00 AM - 8:00 PM</p>
-                <p>Dom: 11:00 AM - 5:00 PM</p>
-                <p>Contamos con servicio a domicilio</p>
-                <p>y citas fuera de horario sujetas a disponibilidad</p>
-            </div>
-            <div class="footer-col">
-                <h4>Contacto</h4>
-                <p>WhatsApp: +52 715-305-00-47</p>
+    <footer id="site-footer"></footer>
 
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    <a href="#" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
-                    <a href="#" aria-label="Snapchat"><i class="fab fa-snapchat-ghost"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 YADY ESTUDIO. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-
-    <script src="js/modernizr.js" defer></script>
-    <script src="js/main.js" defer></script>
-    <script src="js/navbar.js" defer></script>
+    <script type="module" src="js/layout.js"></script>
 </body>
 </html>
