@@ -1,4 +1,5 @@
 window.tailwind = window.tailwind || {};
+
 window.tailwind.config = {
     theme: {
         extend: {
@@ -27,9 +28,6 @@ window.tailwind.config = {
     },
 };
 
-(() => {
-    const s = document.createElement('style');
-    s.textContent = '[hidden]{display:none!important;}';
-    document.head.appendChild(s);
-})();
-
+const style = document.createElement('style');
+style.textContent = '[hidden]{display:none!important;}';
+document.head.appendChild(style);

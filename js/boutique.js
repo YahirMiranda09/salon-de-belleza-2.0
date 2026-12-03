@@ -63,7 +63,7 @@ if (gridContainer) {
             ])
         );
         const catNorm = normalizar(categoriaActual);
-        const btnBase = 'b-filter-btn px-4 py-2 rounded-full text-xs font-medium tracking-wide border transition-all cursor-pointer';
+        const btnBase = 'b-filter-btn px-3 sm:px-4 py-2 rounded-full text-xs font-medium tracking-wide border transition-all cursor-pointer';
         const btnAct = 'bg-noir text-white border-noir';
         const btnInact = 'bg-white text-ink border-line hover:border-gold-dark';
 
@@ -111,13 +111,13 @@ if (gridContainer) {
                         <span class="absolute top-3 left-3 z-10 px-3 py-1 bg-noir/85 text-gold-light text-[10px] font-semibold uppercase tracking-[0.14em] rounded-full">${esc(prod.marca)}</span>
                         <img src="${esc(imgUrl)}" onerror="this.src='${PLACEHOLDER_IMG}'" alt="${esc(prod.nombre)}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
                     </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                    <div class="min-w-0 p-4 sm:p-6 flex-1 flex flex-col justify-between gap-4">
                         <div>
                             <span class="block text-[11px] font-semibold tracking-[0.12em] text-gold-dark uppercase mb-1.5">${esc(meta)}</span>
                             <h4 class="font-heading text-lg font-semibold text-noir mb-2">${esc(prod.nombre)}</h4>
                             <p class="text-sm text-muted leading-relaxed">${esc(prod.descripcion || '')}</p>
                         </div>
-                        <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
+                        <div class="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
                             <span class="text-lg font-bold text-noir">$${Number(prod.precio).toLocaleString('es-MX')} <small class="text-xs font-normal text-muted">MXN</small></span>
                             <button type="button" data-id="${prod.id}" ${stock <= 0 ? 'disabled' : ''} class="btn-agregar px-4 py-2 rounded-sm text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
                                 stock <= 0
@@ -153,7 +153,7 @@ if (gridContainer) {
         cartItemsList.innerHTML = carrito
             .map(
                 (item) => `
-            <li class="flex items-center gap-3 p-3 bg-alabaster border border-line rounded-md">
+            <li class="flex min-w-0 items-center gap-2 sm:gap-3 p-3 bg-alabaster border border-line rounded-md">
                 <img src="${esc(item.img || PLACEHOLDER_IMG)}" onerror="this.src='${PLACEHOLDER_IMG}'" alt="${esc(item.nombre)}" class="w-16 h-16 rounded object-cover border border-line shrink-0">
                 <div class="flex-1 min-w-0">
                     <h4 class="text-sm font-semibold text-noir truncate">${esc(item.nombre)}</h4>

@@ -3,85 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="description" content="YADY ESTUDIO, salón de belleza profesional en el Centro de Zitácuaro. Especialistas en colorimetría, peluquería y cuidado personal.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
+
     <script src="js/tailwind-config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
     <link rel="icon" type="image/jpeg" href="img/logo2.jpg">
+
     <title>YADY ESTUDIO | Salón de Belleza Profesional</title>
 </head>
-<body class="font-body bg-alabaster text-ink antialiased">
+
+<body class="min-w-0 bg-alabaster font-body text-ink antialiased">
+
     <header id="site-header"></header>
 
-    <main>
-        <!-- SECCIÓN HERO -->
-        <section id="hero" class="relative min-h-[78vh] flex items-center justify-center text-center text-white px-4 py-20 bg-noir"
-            style="background: linear-gradient(135deg, rgba(20,18,16,0.78), rgba(26,26,26,0.68)), url('img/salon.jpg') center/cover no-repeat;">
-            <div class="max-w-3xl mx-auto">
-                <span class="inline-block px-4 py-1.5 mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-light border border-gold/40 rounded-full bg-noir/40 backdrop-blur-sm">
+    <main class="w-full min-w-0">
+
+        <!-- HERO -->
+        <section
+            id="hero"
+            class="relative flex min-h-[70vh] w-full items-center justify-center overflow-hidden bg-noir px-4 py-14 text-center text-white sm:min-h-[75vh] sm:px-6 sm:py-16 lg:min-h-[78vh] lg:py-20"
+            style="background: linear-gradient(135deg, rgba(20,18,16,0.78), rgba(26,26,26,0.68)), url('img/salon.jpg') center/cover no-repeat;"
+        >
+            <div class="mx-auto w-full min-w-0 max-w-3xl">
+
+                <span class="mb-5 inline-block max-w-full rounded-full border border-gold/40 bg-noir/40 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-light backdrop-blur-sm sm:text-[11px] sm:tracking-[0.22em]">
                     Centro, Zitácuaro
                 </span>
-                <h2 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-5">
+
+                <h1 class="mb-5 break-words font-heading text-3xl font-bold leading-tight sm:text-4xl md:text-5xl lg:text-6xl">
                     Descubre tu mejor versión
-                </h2>
-                <p class="text-base sm:text-lg text-white/85 max-w-2xl mx-auto mb-8 leading-relaxed">
+                </h1>
+
+                <p class="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base lg:text-lg">
                     Expertos en colorimetría, alta peluquería y cuidado personal. Una experiencia de lujo diseñada para ti.
                 </p>
 
-                <div class="flex flex-wrap items-center justify-center gap-4 mb-12">
-                    <a href="contacto.html#reservar" class="px-7 py-3.5 bg-gold text-noir text-xs font-bold uppercase tracking-[0.16em] rounded-sm hover:bg-gold-light transition-colors">
+                <div class="mx-auto mb-12 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:max-w-none sm:flex-row sm:gap-4">
+
+                    <a
+                        href="contacto.html#reservar"
+                        class="inline-flex w-full items-center justify-center rounded-sm bg-gold px-5 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-noir transition-colors hover:bg-gold-light sm:w-auto sm:px-7 sm:tracking-[0.16em]"
+                    >
                         Agenda tu cita
                     </a>
-                    <a href="lookbook.html" class="px-7 py-3.5 border border-white/60 text-white text-xs font-semibold uppercase tracking-[0.16em] rounded-sm hover:bg-white hover:text-noir transition-colors">
+
+                    <a
+                        href="lookbook.html"
+                        class="inline-flex w-full items-center justify-center rounded-sm border border-white/60 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-white hover:text-noir sm:w-auto sm:px-7 sm:tracking-[0.16em]"
+                    >
                         Ver nuestros trabajos
                     </a>
+
                 </div>
 
-                <div class="pt-6 border-t border-white/15">
-                    <p class="text-[11px] uppercase tracking-[0.18em] text-white/65 mb-2">Trabajamos con las mejores marcas:</p>
-                    <div class="flex flex-wrap justify-center gap-6 font-heading text-base tracking-[0.2em] text-gold-light">
+                <div class="border-t border-white/15 pt-6">
+
+                    <p class="mb-3 text-[10px] uppercase tracking-[0.14em] text-white/65 sm:text-[11px] sm:tracking-[0.18em]">
+                        Trabajamos con las mejores marcas:
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 font-heading text-sm tracking-[0.08em] text-gold-light sm:gap-6 sm:text-base sm:tracking-[0.2em]">
+
                         <span>A. V. Y. N. A</span>
                         <span>Marcel Carré París</span>
+
                     </div>
+
                 </div>
+
             </div>
         </section>
 
-        <!-- SECCIÓN NUESTRA ESENCIA -->
-        <section id="about" class="py-16 px-4 bg-white border-b border-line">
-            <div class="max-w-3xl mx-auto text-center">
-                <span class="block text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark mb-2">Nuestra esencia</span>
-                <h3 class="font-heading text-3xl sm:text-4xl font-semibold text-noir mb-4">El Arte de la Belleza</h3>
-                <p class="text-sm sm:text-base text-muted leading-relaxed">
+        <!-- NUESTRA ESENCIA -->
+        <section
+            id="about"
+            class="w-full border-b border-line bg-white px-4 py-12 sm:px-6 sm:py-16 lg:py-20"
+        >
+            <div class="mx-auto w-full max-w-3xl text-center">
+
+                <span class="mb-2 block text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark">
+                    Nuestra esencia
+                </span>
+
+                <h2 class="mb-4 font-heading text-2xl font-semibold text-noir sm:text-3xl lg:text-4xl">
+                    El Arte de la Belleza
+                </h2>
+
+                <p class="text-sm leading-relaxed text-muted sm:text-base">
                     En YADY ESTUDIO no solo transformamos tu imagen, creamos un momento de relajación y cuidado exclusivo usando los productos más premium del mercado.
                 </p>
+
             </div>
         </section>
 
-        <!-- SECCIÓN SERVICIOS DESTACADOS (Supabase) -->
-        <section id="servicios" class="py-16 px-4">
-            <div class="max-w-7xl mx-auto">
-                <div class="text-center mb-6">
-                    <span class="block text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark mb-2">Especialidades</span>
-                    <h3 class="font-heading text-3xl sm:text-4xl font-semibold text-noir">Nuestros Servicios</h3>
+        <!-- SERVICIOS DESTACADOS -->
+        <section
+            id="servicios"
+            class="w-full min-w-0 px-4 py-12 sm:px-6 sm:py-16 lg:py-20"
+        >
+            <div class="mx-auto w-full min-w-0 max-w-7xl">
+
+                <div class="mb-8 text-center sm:mb-10">
+
+                    <span class="mb-2 block text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark">
+                        Especialidades
+                    </span>
+
+                    <h2 class="font-heading text-2xl font-semibold text-noir sm:text-3xl lg:text-4xl">
+                        Nuestros Servicios
+                    </h2>
+
                 </div>
 
-                <div id="catalogo-servicios-dinamico" data-modo="destacados"></div>
+                <div
+                    id="catalogo-servicios-dinamico"
+                    data-modo="destacados"
+                    class="w-full min-w-0"
+                ></div>
 
-                <div class="text-center mt-8">
-                    <a href="servicios.html" class="inline-block px-7 py-3 border border-noir text-noir text-xs font-semibold uppercase tracking-[0.16em] rounded-sm hover:bg-noir hover:text-white transition-colors">
+                <div class="mt-8 text-center sm:mt-10">
+
+                    <a
+                        href="servicios.html"
+                        class="inline-flex w-full items-center justify-center rounded-sm border border-noir px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-noir transition-colors hover:bg-noir hover:text-white sm:w-auto sm:px-7 sm:tracking-[0.16em]"
+                    >
                         Ver menú completo de servicios
                     </a>
+
                 </div>
+
             </div>
         </section>
+
     </main>
 
+    <!-- FOOTER -->
     <footer id="site-footer"></footer>
 
     <script type="module" src="js/layout.js"></script>
     <script type="module" src="js/servicios.js"></script>
+
 </body>
 </html>

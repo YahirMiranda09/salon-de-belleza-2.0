@@ -113,7 +113,7 @@ if (contenedor) {
             return normalizar(e.categoria) === catNorm;
         });
 
-        const btnBase = 'px-4 py-2 rounded-full text-xs font-medium tracking-wide border transition-all cursor-pointer';
+        const btnBase = 'px-3 sm:px-4 py-2 rounded-full text-xs font-medium tracking-wide border transition-all cursor-pointer';
         const btnAct = 'bg-noir text-white border-noir shadow-sm';
         const btnInact = 'bg-white text-ink border-line hover:border-gold-dark';
 
@@ -141,7 +141,7 @@ if (contenedor) {
                                   <i class="${fav ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart text-noir'}"></i>
                               </button>
                           </div>
-                          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                          <div class="p-4 sm:p-6 flex-1 flex flex-col justify-between gap-4">
                               <div>
                                   <h3 class="font-heading text-xl font-semibold text-noir mb-2">${esc(item.titulo)}</h3>
                                   <p class="text-sm text-muted leading-relaxed mb-3">${esc(
@@ -154,7 +154,7 @@ if (contenedor) {
                                   }
                               </div>
                               <div class="pt-4 border-t border-line flex items-center gap-2">
-                                  <a href="${esc(construirUrlCita(item))}" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-noir text-white text-xs font-semibold uppercase tracking-[0.12em] rounded-sm hover:bg-gold-dark transition-colors">
+                                  <a href="${esc(construirUrlCita(item))}" class="min-w-0 flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 sm:px-4 bg-noir text-white text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] rounded-sm hover:bg-gold-dark transition-colors">
                                       <i class="fa-regular fa-calendar-check"></i> Quiero este estilo
                                   </a>
                                   <a href="https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msgWa)}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-sm border border-line flex items-center justify-center text-emerald-700 hover:bg-emerald-50 transition-colors" title="Preguntar por WhatsApp">
@@ -168,9 +168,9 @@ if (contenedor) {
             : `<p class="col-span-full text-center py-12 text-muted bg-white border border-line rounded-lg">No hay estilos disponibles en esta categoría por el momento.</p>`;
 
         contenedor.innerHTML = `
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-                <div class="flex flex-wrap justify-center gap-2.5 mb-10">${filtrosHtml}</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${cardsHtml}</div>
+            <div class="mx-auto w-full max-w-7xl min-w-0 px-4 py-6 sm:px-6 lg:px-8 sm:py-8">
+                <div class="mb-8 flex flex-wrap justify-center gap-2 sm:mb-10">${filtrosHtml}</div>
+                <div class="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">${cardsHtml}</div>
             </div>
         `;
 
