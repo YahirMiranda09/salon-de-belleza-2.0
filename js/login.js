@@ -126,7 +126,10 @@ if (canvas) {
     dibujarEscena();
 }
 
-// 4. Alertas y despedida
+// 4. Alertas, despedida y detección de recuperación
+const params = new URLSearchParams(window.location.search);
+const esRecuperacion = window.location.hash.includes('type=recovery') || params.get('type') === 'recovery';
+
 const alertBox = document.getElementById('auth-alert');
 const mostrarAlerta = (mensaje, tipo = 'error') => {
     if (!alertBox) return;
@@ -145,7 +148,7 @@ const despedida = sessionStorage.getItem('yadi_despedida');
 if (despedida) {
     mostrarAlerta(`¡Hasta pronto, ${despedida}! Tu sesión se cerró de forma segura.`, 'success');
     sessionStorage.removeItem('yadi_despedida');
-} else {
+} else if (!esRecuperacion) {
     obtenerSesionYPerfil().then((auth) => {
         if (auth?.perfil && Number(auth.perfil.activo ?? 1) === 1) {
             window.location.replace(rutaPorRol(auth.perfil.rol));
@@ -178,7 +181,6 @@ const activarModo = (modo) => {
 tabBtns.forEach((btn) => btn.addEventListener('click', () => activarModo(btn.dataset.tab)));
 document.querySelectorAll('[data-switch]').forEach((btn) => btn.addEventListener('click', () => activarModo(btn.dataset.switch)));
 
-const params = new URLSearchParams(window.location.search);
 if (params.get('modo') === 'registro' || window.location.hash === '#registro') activarModo('registro');
 
 document.querySelectorAll('.btn-toggle-pass').forEach((btn) => {
@@ -361,5 +363,91 @@ formRegistro?.addEventListener('submit', async (e) => {
         mostrarAlerta(err.message || 'Error al registrar la cuenta.');
         btn.disabled = false;
         txtSpan.textContent = txtOrig;
+    }
+});
+
+// 8. Recuperación de contraseña con Supabase
+const activarVistaNuevaPassword = () => {
+    activarModo('login');
+    ocultarAlerta();
+    if (!formLogin || document.getElementById('box-nueva-password')) return;
+
+    const box = document.createElement('div');
+    box.id = 'box-nueva-password';
+    box.className = 'mb-6 p-4 rounded-lg bg-white border border-amber-400/50 shadow-sm space-y-3';
+    box.innerHTML = `
+        <p class="text-xs font-semibold uppercase tracking-wider text-stone-900">Restablecer contraseña</p>
+        <p class="text-xs text-stone-500">Escribe tu nueva contraseña (mínimo 6 caracteres).</p>
+        <input type="password" id="nueva-pass-input" minlength="6" placeholder="Nueva contraseña"
+            class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-md text-sm text-stone-900 focus:outline-none focus:border-amber-600">
+        <button type="button" id="btn-guardar-nueva-pass"
+            class="w-full py-2.5 bg-neutral-900 text-white text-xs font-semibold uppercase tracking-[0.16em] rounded-md hover:bg-amber-700 transition-colors cursor-pointer">
+            GUARDAR NUEVA CONTRASEÑA
+        </button>
+    `;
+    formLogin.prepend(box);
+
+    document.getElementById('btn-guardar-nueva-pass')?.addEventListener('click', async () => {
+        const nuevaPass = document.getElementById('nueva-pass-input')?.value || '';
+        if (nuevaPass.length < 6) {
+            mostrarAlerta('La nueva contraseña debe tener al menos 6 caracteres.');
+            return;
+        }
+        const btnGuardar = document.getElementById('btn-guardar-nueva-pass');
+        btnGuardar.disabled = true;
+        btnGuardar.textContent = 'GUARDANDO...';
+
+        const { error } = await supabase.auth.updateUser({ password: nuevaPass });
+        if (error) {
+            mostrarAlerta('No se pudo actualizar la contraseña: ' + error.message);
+            btnGuardar.disabled = false;
+            btnGuardar.textContent = 'GUARDAR NUEVA CONTRASEÑA';
+        } else {
+            box.remove();
+            window.history.replaceState({}, document.title, window.location.pathname);
+            mostrarAlerta('¡Contraseña actualizada con éxito! Ya puedes iniciar sesión.', 'success');
+        }
+    });
+};
+
+if (esRecuperacion) {
+    activarVistaNuevaPassword();
+}
+
+supabase.auth.onAuthStateChange((event) => {
+    if (event === 'PASSWORD_RECOVERY') {
+        activarVistaNuevaPassword();
+    }
+});
+
+document.getElementById('btn-forgot-password')?.addEventListener('click', async () => {
+    ocultarAlerta();
+    const correoInput = document.getElementById('login-correo');
+    const correo = correoInput?.value.trim();
+
+    if (!correo || !correo.includes('@')) {
+        mostrarAlerta('Escribe tu correo electrónico en el campo de arriba para enviarte el enlace de recuperación.');
+        correoInput?.focus();
+        return;
+    }
+
+    const btnForgot = document.getElementById('btn-forgot-password');
+    const textoOriginal = btnForgot.textContent;
+    btnForgot.disabled = true;
+    btnForgot.textContent = 'Enviando enlace...';
+
+    try {
+        const { error } = await supabase.auth.resetPasswordForEmail(correo, {
+            redirectTo: `${window.location.origin}/login.html`,
+        });
+
+        if (error) {
+            mostrarAlerta('No se pudo enviar el correo de recuperación: ' + error.message);
+        } else {
+            mostrarAlerta('Te enviamos un enlace a tu correo para restablecer tu contraseña. Revisa tu bandeja o spam.', 'success');
+        }
+    } finally {
+        btnForgot.disabled = false;
+        btnForgot.textContent = textoOriginal;
     }
 });

@@ -9,53 +9,57 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <script src="js/tailwind-config.js"></script>
+    <!-- Primero se carga Tailwind CDN y después tu configuración personalizada -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
 </head>
-<body class="min-h-screen font-body bg-alabaster text-ink antialiased">
+<body class="min-h-screen font-body bg-stone-50 bg-alabaster text-stone-900 text-ink antialiased">
     <main class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
         <!-- LADO IZQUIERDO: ESCENARIO 3D EDITORIAL -->
         <section id="stage-3d" aria-label="Presentación visual Yady Estudio"
-            class="lg:col-span-6 relative overflow-hidden bg-noir-deep text-white flex items-center justify-center p-8 sm:p-12 min-h-[420px] lg:min-h-screen [perspective:1200px]">
+            class="lg:col-span-6 relative overflow-hidden bg-neutral-950 bg-noir-deep text-white flex items-center justify-center p-8 sm:p-12 min-h-[420px] lg:min-h-screen [perspective:1200px]">
             <canvas id="bg-3d-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(197,164,103,0.18),transparent_60%)] pointer-events-none" aria-hidden="true"></div>
 
             <div class="relative z-10 w-full max-w-md mx-auto">
                 <div id="mirror-3d-card" class="relative transition-transform duration-150 ease-out [transform-style:preserve-3d]">
-                    <div class="relative rounded-t-[200px] rounded-b-2xl overflow-hidden border border-gold-editorial/40 shadow-2xl aspect-[4/5] bg-noir-soft">
+                    <div class="relative rounded-t-[200px] rounded-b-2xl overflow-hidden border border-amber-400/40 border-gold-editorial/40 shadow-2xl aspect-[4/5] bg-neutral-900 bg-noir-soft">
                         <img
                             src="img/logo2.jpg"
                             onerror="this.src='https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85'"
                             alt="Interior de Yady Estudio en Zitácuaro"
                             class="w-full h-full object-cover"
                         >
-                        <div class="absolute inset-0 bg-gradient-to-t from-noir-deep/90 via-noir-deep/25 to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/90 from-noir-deep/90 via-neutral-950/25 via-noir-deep/25 to-transparent"></div>
                         <div id="mirror-glare" class="absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(226,201,146,0.22),transparent_55%)] pointer-events-none transition-transform duration-150"></div>
                     </div>
 
-                    <div class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-noir/85 border border-gold/30 backdrop-blur text-[10px] font-semibold tracking-[0.18em] text-gold-light absolute top-6 -left-4 shadow-lg">
+                    <!-- Etiqueta superior izquierda con fondo oscuro sólido para alto contraste -->
+                    <div class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-900/95 bg-noir/95 border border-amber-300/35 border-gold/35 backdrop-blur-md text-[10px] font-semibold tracking-[0.18em] text-amber-200 text-gold-light absolute top-6 -left-4 shadow-xl">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                         <span>ZITÁCUARO &bull; CENTRO</span>
                     </div>
 
-                    <div class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-noir/85 border border-gold/30 backdrop-blur text-[11px] font-medium text-white/90 absolute top-24 -right-4 shadow-lg">
-                        <i class="fa-solid fa-wand-magic-sparkles text-gold-light"></i>
+                    <!-- Etiqueta superior derecha con fondo oscuro sólido para alto contraste -->
+                    <div class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-900/95 bg-noir/95 border border-amber-300/35 border-gold/35 backdrop-blur-md text-[11px] font-medium text-white absolute top-24 -right-4 shadow-xl">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-200 text-gold-light"></i>
                         <span>Alta Peluquería &amp; Spa</span>
                     </div>
 
-                    <div id="quote-3d-card" class="mt-[-70px] mx-4 relative z-20 p-5 rounded-xl bg-noir/90 backdrop-blur-md border border-gold-editorial/35 shadow-2xl transition-all duration-200">
+                    <!-- Tarjeta de frase con fondo oscuro sólido para que no se pierda -->
+                    <div id="quote-3d-card" class="mt-[-70px] mx-4 relative z-20 p-5 rounded-xl bg-neutral-900/95 bg-noir/95 backdrop-blur-md border border-amber-400/40 border-gold-editorial/40 shadow-2xl transition-all duration-200">
                         <div class="flex items-center justify-between mb-1">
-                            <span class="font-heading text-3xl leading-none text-gold-light" aria-hidden="true">&ldquo;</span>
-                            <button type="button" id="btn-next-quote" title="Ver otra inspiración" class="w-7 h-7 rounded-full border border-white/15 flex items-center justify-center text-gold-light hover:bg-white/10 transition-colors">
+                            <span class="font-heading text-3xl leading-none text-amber-200 text-gold-light" aria-hidden="true">&ldquo;</span>
+                            <button type="button" id="btn-next-quote" title="Ver otra inspiración" class="w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-amber-200 text-gold-light hover:bg-white/10 transition-colors cursor-pointer">
                                 <i class="fa-solid fa-rotate text-xs"></i>
                             </button>
                         </div>
-                        <blockquote id="dynamic-quote-text" class="font-heading italic text-sm sm:text-base text-white/95 leading-relaxed mb-3">
+                        <blockquote id="dynamic-quote-text" class="font-heading italic text-sm sm:text-base text-white leading-relaxed mb-3">
                             &ldquo;Un espacio pensado para realzar tu esencia con calma, técnica y detalle.&rdquo;
                         </blockquote>
                         <div class="flex items-center gap-3">
-                            <span class="h-px flex-1 bg-gold/40"></span>
-                            <span id="dynamic-quote-brand" class="text-[10px] font-semibold tracking-[0.16em] text-gold-light uppercase">A.V.Y.N.A &bull; MARCEL CARRÉ PARÍS</span>
+                            <span class="h-px flex-1 bg-amber-300/40 bg-gold/40"></span>
+                            <span id="dynamic-quote-brand" class="text-[10px] font-semibold tracking-[0.16em] text-amber-200 text-gold-light uppercase">A.V.Y.N.A &bull; MARCEL CARRÉ PARÍS</span>
                         </div>
                     </div>
                 </div>
@@ -63,23 +67,23 @@
         </section>
 
         <!-- LADO DERECHO: CONSOLA DE ACCESO -->
-        <section class="lg:col-span-6 flex items-center justify-center p-6 sm:p-10 lg:p-14 bg-alabaster">
+        <section class="lg:col-span-6 flex items-center justify-center p-6 sm:p-10 lg:p-14 bg-stone-50 bg-alabaster">
             <div class="w-full max-w-md">
                 <header class="flex items-center justify-between mb-8">
-                    <a href="index.html" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted hover:text-noir transition-colors">
+                    <a href="index.html" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-stone-500 text-muted hover:text-stone-900 hover:text-noir transition-colors">
                         <i class="fa-solid fa-arrow-left"></i>
                         <span>VOLVER</span>
                     </a>
-                    <a href="index.html" class="font-heading text-base font-bold tracking-[0.18em] text-noir">YADY ESTUDIO</a>
+                    <a href="index.html" class="font-heading text-base font-bold tracking-[0.18em] text-stone-900 text-noir">YADY ESTUDIO</a>
                 </header>
 
                 <!-- Tabs -->
-                <div class="relative grid grid-cols-2 p-1 bg-cream border border-line rounded-lg mb-6" role="tablist" aria-label="Modo de acceso">
+                <div class="relative grid grid-cols-2 p-1 bg-stone-200/70 bg-cream border border-stone-300 border-line rounded-lg mb-6" role="tablist" aria-label="Modo de acceso">
                     <span id="auth-tab-indicator" class="absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] bg-white rounded-md shadow-sm transition-transform duration-200"></span>
-                    <button type="button" class="auth-tab relative z-10 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-noir transition-colors" data-tab="login" role="tab" aria-selected="true">
+                    <button type="button" class="auth-tab relative z-10 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-900 text-noir transition-colors cursor-pointer" data-tab="login" role="tab" aria-selected="true">
                         INICIAR SESIÓN
                     </button>
-                    <button type="button" class="auth-tab relative z-10 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted transition-colors" data-tab="registro" role="tab" aria-selected="false">
+                    <button type="button" class="auth-tab relative z-10 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500 text-muted transition-colors cursor-pointer" data-tab="registro" role="tab" aria-selected="false">
                         CREAR CUENTA
                     </button>
                 </div>
@@ -89,96 +93,106 @@
                 <!-- FORMULARIO LOGIN -->
                 <form id="form-login" class="space-y-4" autocomplete="on" novalidate>
                     <div class="mb-6">
-                        <h1 class="font-heading text-3xl font-semibold text-noir mb-1.5">Bienvenida <em class="italic font-normal text-gold-dark">de nuevo</em></h1>
-                        <p class="text-sm text-muted">Ingresa tus datos para gestionar tus citas, favoritos y servicios.</p>
+                        <h1 class="font-heading text-3xl font-semibold text-stone-900 text-noir mb-1.5">Bienvenida <em class="italic font-normal text-amber-700 text-gold-dark">de nuevo</em></h1>
+                        <p class="text-sm text-stone-500 text-muted">Ingresa tus datos para gestionar tus citas, favoritos y servicios.</p>
                     </div>
 
                     <div>
-                        <label for="login-correo" class="block text-[11px] font-semibold uppercase tracking-wider text-noir mb-1.5">CORREO ELECTRÓNICO</label>
+                        <label for="login-correo" class="block text-[11px] font-semibold uppercase tracking-wider text-stone-900 text-noir mb-1.5">CORREO ELECTRÓNICO</label>
                         <div class="relative">
-                            <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-muted text-sm"></i>
+                            <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-muted text-sm"></i>
                             <input type="email" id="login-correo" name="correo" placeholder="tu@correo.com" required autocomplete="email"
-                                class="w-full pl-10 pr-4 py-3 bg-white border border-line rounded-md text-sm focus:outline-none focus:border-gold">
+                                class="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 border-line rounded-md text-sm text-stone-900 focus:outline-none focus:border-amber-600 focus:border-gold">
                         </div>
                     </div>
 
                     <div>
-                        <label for="login-pass" class="block text-[11px] font-semibold uppercase tracking-wider text-noir mb-1.5">CONTRASEÑA</label>
+                        <label for="login-pass" class="block text-[11px] font-semibold uppercase tracking-wider text-stone-900 text-noir mb-1.5">CONTRASEÑA</label>
                         <div class="relative">
-                            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-muted text-sm"></i>
+                            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-muted text-sm"></i>
                             <input type="password" id="login-pass" name="contrasena" placeholder="••••••••" required autocomplete="current-password"
-                                class="w-full pl-10 pr-11 py-3 bg-white border border-line rounded-md text-sm focus:outline-none focus:border-gold">
-                            <button type="button" class="btn-toggle-pass absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-noir" data-target="login-pass" aria-label="Mostrar u ocultar contraseña">
+                                class="w-full pl-10 pr-11 py-3 bg-white border border-stone-300 border-line rounded-md text-sm text-stone-900 focus:outline-none focus:border-amber-600 focus:border-gold">
+                            <button type="button" class="btn-toggle-pass absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 text-muted hover:text-stone-900 hover:text-noir cursor-pointer" data-target="login-pass" aria-label="Mostrar u ocultar contraseña">
                                 <i class="fa-regular fa-eye"></i>
                             </button>
                         </div>
                     </div>
 
-                    <button type="submit" id="btn-submit-login" class="w-full py-3.5 bg-noir text-white text-xs font-semibold uppercase tracking-[0.18em] rounded-md hover:bg-gold-dark transition-colors shadow-sm">
+                    <!-- Enlace de recuperación de contraseña -->
+                    <div class="flex justify-end !mt-2">
+                        <button type="button" id="btn-forgot-password"
+                            class="text-xs font-medium text-stone-500 text-muted hover:text-amber-700 hover:text-gold-dark underline underline-offset-4 transition-colors cursor-pointer">
+                            ¿Olvidaste tu contraseña?
+                        </button>
+                    </div>
+
+                    <button type="submit" id="btn-submit-login"
+                        class="w-full py-3.5 bg-neutral-900 bg-noir text-white text-xs font-semibold uppercase tracking-[0.18em] rounded-md hover:bg-amber-700 hover:bg-gold-dark transition-colors shadow-md cursor-pointer">
                         <span class="btn-text">ENTRAR AL ESTUDIO</span>
                     </button>
 
-                    <p class="text-center text-xs text-muted pt-2">
+                    <p class="text-center text-xs text-stone-500 text-muted pt-2">
                         ¿Primera vez en YADY ESTUDIO?
-                        <button type="button" class="link-switch font-semibold text-gold-dark hover:underline" data-switch="registro">Regístrate aquí</button>
+                        <button type="button" class="link-switch font-semibold text-amber-700 text-gold-dark hover:underline cursor-pointer" data-switch="registro">Regístrate aquí</button>
                     </p>
                 </form>
 
                 <!-- FORMULARIO REGISTRO -->
                 <form id="form-registro" class="space-y-4" autocomplete="on" novalidate hidden>
                     <div class="mb-5">
-                        <h1 class="font-heading text-3xl font-semibold text-noir mb-1.5">Únete al <em class="italic font-normal text-gold-dark">estudio</em></h1>
-                        <p class="text-sm text-muted">Crea tu perfil personal para reservar citas en línea y guardar tus estilos.</p>
+                        <h1 class="font-heading text-3xl font-semibold text-stone-900 text-noir mb-1.5">Únete al <em class="italic font-normal text-amber-700 text-gold-dark">estudio</em></h1>
+                        <p class="text-sm text-stone-500 text-muted">Crea tu perfil personal para reservar citas en línea y guardar tus estilos.</p>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
-                            <label for="reg-nombre" class="block text-[11px] font-semibold uppercase tracking-wider text-noir mb-1">NOMBRE(S) *</label>
-                            <input type="text" id="reg-nombre" placeholder="Ej. Sofía" required class="w-full px-3.5 py-2.5 bg-white border border-line rounded-md text-sm focus:outline-none focus:border-gold">
+                            <label for="reg-nombre" class="block text-[11px] font-semibold uppercase tracking-wider text-stone-900 text-noir mb-1">NOMBRE(S) *</label>
+                            <input type="text" id="reg-nombre" placeholder="Ej. Sofía" required class="w-full px-3.5 py-2.5 bg-white border border-stone-300 border-line rounded-md text-sm text-stone-900 focus:outline-none focus:border-amber-600 focus:border-gold">
                         </div>
                         <div>
-                            <label for="reg-ap-paterno" class="block text-[11px] font-semibold uppercase tracking-wider text-noir mb-1">APELLIDO PATERNO *</label>
-                            <input type="text" id="reg-ap-paterno" placeholder="Ej. García" required class="w-full px-3.5 py-2.5 bg-white border border-line rounded-md text-sm focus:outline-none focus:border-gold">
+                            <label for="reg-ap-paterno" class="block text-[11px] font-semibold uppercase tracking-wider text-stone-900 text-noir mb-1">APELLIDO PATERNO *</label>
+                            <input type="text" id="reg-ap-paterno" placeholder="Ej. García" required class="w-full px-3.5 py-2.5 bg-white border border-stone-300 border-line rounded-md text-sm text-stone-900 focus:outline-none focus:border-amber-600 focus:border-gold">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
-                            <label for="reg-ap-materno" class="block text-[11px] font-semibold uppercase tracking-wider text-noir mb-1">APELLIDO MATERNO</label>
-                            <input type="text" id="reg-ap-materno" placeholder="Opcional" class="w-full px-3.5 py-2.5 bg-white border border-line rounded-md text-sm focus:outline-none focus:border-gold">
+                            <label for="reg-ap-materno" class="block text-[11px] font-semibold uppercase tracking-wider text-stone-900 text-noir mb-1">APELLIDO MATERNO</label>
+                            <input type="text" id="reg-ap-materno" placeholder="Opcional" class="w-full px-3.5 py-2.5 bg-white border border-stone-300 border-line rounded-md text-sm text-stone-900 focus:outline-none focus:border-amber-600 focus:border-gold">
                         </div>
                         <div>
-                            <label for="reg-telefono" class="block text-[11px] font-semibold uppercase tracking-wider text-noir mb-1">TELÉFONO (10 DÍGITOS) *</label>
-                            <input type="tel" id="reg-telefono" maxlength="10" placeholder="7150000000" required class="w-full px-3.5 py-2.5 bg-white border border-line rounded-md text-sm focus:outline-none focus:border-gold">
+                            <label for="reg-telefono" class="block text-[11px] font-semibold uppercase tracking-wider text-stone-900 text-noir mb-1">TELÉFONO (10 DÍGITOS) *</label>
+                            <input type="tel" id="reg-telefono" maxlength="10" placeholder="7150000000" required class="w-full px-3.5 py-2.5 bg-white border border-stone-300 border-line rounded-md text-sm text-stone-900 focus:outline-none focus:border-amber-600 focus:border-gold">
                         </div>
                     </div>
 
                     <div>
-                        <label for="reg-correo" class="block text-[11px] font-semibold uppercase tracking-wider text-noir mb-1">CORREO ELECTRÓNICO *</label>
+                        <label for="reg-correo" class="block text-[11px] font-semibold uppercase tracking-wider text-stone-900 text-noir mb-1">CORREO ELECTRÓNICO *</label>
                         <div class="relative">
-                            <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-muted text-sm"></i>
-                            <input type="email" id="reg-correo" placeholder="nombre@ejemplo.com" required class="w-full pl-10 pr-4 py-2.5 bg-white border border-line rounded-md text-sm focus:outline-none focus:border-gold">
+                            <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-muted text-sm"></i>
+                            <input type="email" id="reg-correo" placeholder="nombre@ejemplo.com" required class="w-full pl-10 pr-4 py-2.5 bg-white border border-stone-300 border-line rounded-md text-sm text-stone-900 focus:outline-none focus:border-amber-600 focus:border-gold">
                         </div>
                     </div>
 
                     <div>
-                        <label for="reg-pass" class="block text-[11px] font-semibold uppercase tracking-wider text-noir mb-1">CREA UNA CONTRASEÑA *</label>
+                        <label for="reg-pass" class="block text-[11px] font-semibold uppercase tracking-wider text-stone-900 text-noir mb-1">CREA UNA CONTRASEÑA *</label>
                         <div class="relative">
-                            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-muted text-sm"></i>
-                            <input type="password" id="reg-pass" minlength="6" placeholder="Mínimo 6 caracteres" required class="w-full pl-10 pr-11 py-2.5 bg-white border border-line rounded-md text-sm focus:outline-none focus:border-gold">
-                            <button type="button" class="btn-toggle-pass absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-noir" data-target="reg-pass" aria-label="Mostrar u ocultar contraseña">
+                            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-muted text-sm"></i>
+                            <input type="password" id="reg-pass" minlength="6" placeholder="Mínimo 6 caracteres" required class="w-full pl-10 pr-11 py-2.5 bg-white border border-stone-300 border-line rounded-md text-sm text-stone-900 focus:outline-none focus:border-amber-600 focus:border-gold">
+                            <button type="button" class="btn-toggle-pass absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 text-muted hover:text-stone-900 hover:text-noir cursor-pointer" data-target="reg-pass" aria-label="Mostrar u ocultar contraseña">
                                 <i class="fa-regular fa-eye"></i>
                             </button>
                         </div>
                     </div>
 
-                    <button type="submit" id="btn-submit-registro" class="w-full py-3.5 bg-noir text-white text-xs font-semibold uppercase tracking-[0.18em] rounded-md hover:bg-gold-dark transition-colors shadow-sm">
+                    <button type="submit" id="btn-submit-registro"
+                        class="w-full py-3.5 bg-neutral-900 bg-noir text-white text-xs font-semibold uppercase tracking-[0.18em] rounded-md hover:bg-amber-700 hover:bg-gold-dark transition-colors shadow-md cursor-pointer">
                         <span class="btn-text">CREAR MI CUENTA</span>
                     </button>
 
-                    <p class="text-center text-xs text-muted pt-2">
+                    <p class="text-center text-xs text-stone-500 text-muted pt-2">
                         ¿Ya tienes una cuenta registrada?
-                        <button type="button" class="link-switch font-semibold text-gold-dark hover:underline" data-switch="login">Inicia sesión</button>
+                        <button type="button" class="link-switch font-semibold text-amber-700 text-gold-dark hover:underline cursor-pointer" data-switch="login">Inicia sesión</button>
                     </p>
                 </form>
             </div>
